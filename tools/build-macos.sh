@@ -21,7 +21,10 @@ codesign --verify --deep --strict "$APP"
 VERSION="$("$PYTHON" -c 'import tomllib; print(tomllib.load(open("src/backend/pyproject.toml","rb"))["project"]["version"])')"
 ARCH="$(uname -m)"
 STAGE="$(mktemp -d "$PWD/storage/build/macos/dmg.XXXXXX")"
-trap 'rm -f "$STAGE/Applications"; rmdir "$STAGE" 2>/dev/null || true' EXIT
+cleanup_stage() {
+  case "$STAGE" in "$PWD"/storage/build/macos/dmg.*) rm -rf -- "$STAGE" ;; *) echo 'Unsafe staging path; preserved.' >&2 ;; esac
+}
+trap cleanup_stage EXIT
 # ditto preserves executable permissions and framework links inside the DMG.
 ditto "$APP" "$STAGE/Forma.app"
 ln -s /Applications "$STAGE/Applications"

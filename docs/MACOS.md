@@ -1,8 +1,6 @@
 # Forma для macOS
 
-Статус: исходники адаптированы; готовность пакета подтверждается только зелёной
-сборкой `Build macOS application` и файлом `native-smoke.json` с `passed: true`.
-Сборка на Windows не создаёт работоспособный Mac-пакет.
+27 октября 2026 года нативная сборка и проверка приложения прошли на Apple Silicon и Intel. [Пакеты и отчёты сборки](https://github.com/VadimSokolovGit/forma-converter/actions/runs/40572803014). Для обеих архитектур проверены семь конвертаций и настоящее окно Cocoa. Сборка на Windows не создаёт Mac-пакет.
 
 ## Получить приложение через GitHub
 

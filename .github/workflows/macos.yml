@@ -33,12 +33,12 @@ jobs:
         shell: bash
         run: |
           .venv/bin/python -m pytest tests/test_macos.py -c src/backend/pyproject.toml -q
-      - name: Build, sign locally and verify app and DMG
+      - name: Build and verify native application and Installer component
         shell: bash
         run: bash tools/build-macos.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Forma-macOS-${{ matrix.arch }}
+          name: macOS-component-${{ matrix.arch }}
           path: release/installers/macos/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
@@ -46,3 +46,79 @@ jobs:
         with:
           name: macOS-checks-${{ matrix.arch }}
           path: storage/macos-tests/
+  universal:
+    needs: macos
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: macOS-component-*
+          path: storage/macos-components
+          merge-multiple: true
+      - name: Build single universal PKG
+        shell: bash
+        run: |
+          python tools/package_macos.py universal --components storage/macos-components --output release/installers/macos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Forma-macOS-Installer
+          path: release/installers/macos/*.pkg
+          if-no-files-found: error
+  verify-installer:
+    needs: universal
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: Forma-macOS-Installer
+          path: packages
+      - name: Install test dependencies
+        shell: bash
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install Pillow==13.0.0 httpx==0.28.1 pywebview==6.2.1
+          mkdir -p storage/macos-tests
+      - name: Verify automatic CPU selection, install and launch
+        shell: bash
+        run: .venv/bin/python tools/test_macos_installer.py packages/*.pkg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macOS-installer-checks-${{ matrix.runner }}
+          path: storage/macos-tests/
+  publish:
+    needs: verify-installer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Forma-macOS-Installer
+          path: packages
+      - name: Publish one directly downloadable installer in the private repository
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("src/backend/pyproject.toml","rb"))["project"]["version"])')
+          tag="macos-installer-v$version"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title "Forma $version — установщик macOS" --notes 'Один автономный PKG для Apple Silicon и Intel. Требуется macOS 15+. Автоматический выбор процессора, установка в Программы. Подпись Developer ID и нотариализация Apple пока не настроены.'
+          fi
+          gh release upload "$tag" packages/*.pkg --clobber

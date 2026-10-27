@@ -16,21 +16,9 @@ ditto storage/engines/macos/calibre.app "$APP/Contents/Resources/calibre.app"
 cp docs/MACOS.md "$APP/Contents/Resources/README-macOS.md"
 codesign --force --sign "${FORMA_CODESIGN_IDENTITY:--}" "$APP"
 codesign --verify --deep --strict "$APP"
-# Test the finished app, including the nested native engine, before publishing a DMG.
+# Test the finished app, including the nested native engine, before building its Installer component.
 "$PYTHON" tools/test_macos.py --app "$APP"
 VERSION="$("$PYTHON" -c 'import tomllib; print(tomllib.load(open("src/backend/pyproject.toml","rb"))["project"]["version"])')"
 ARCH="$(uname -m)"
-STAGE="$(mktemp -d "$PWD/storage/build/macos/dmg.XXXXXX")"
-cleanup_stage() {
-  case "$STAGE" in "$PWD"/storage/build/macos/dmg.*) rm -rf -- "$STAGE" ;; *) echo 'Unsafe staging path; preserved.' >&2 ;; esac
-}
-trap cleanup_stage EXIT
-# ditto preserves executable permissions and framework links inside the DMG.
-ditto "$APP" "$STAGE/Forma.app"
-ln -s /Applications "$STAGE/Applications"
 mkdir -p release/installers/macos
-DMG="$PWD/release/installers/macos/Forma-$VERSION-macOS-$ARCH.dmg"
-hdiutil create -ov -volname Forma -srcfolder "$STAGE" -format UDZO "$DMG"
-hdiutil verify "$DMG"
-shasum -a 256 "$DMG" > "$DMG.sha256"
-echo "Ready: $DMG"
+"$PYTHON" tools/package_macos.py component --app "$APP" --architecture "$ARCH" --output release/installers/macos

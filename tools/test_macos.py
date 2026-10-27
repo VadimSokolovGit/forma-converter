@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -101,7 +102,11 @@ def main():
                     check=True,
                     timeout=180,
                 )
+                for log_file in (folder / "profile/logs").glob("*.log"):
+                    shutil.copyfile(log_file, reports / log_file.name)
                 converted = json.loads((control / "result.json").read_text("utf-8"))
+                if converted.get("error") or converted.get("failures"):
+                    print((reports / "conversion-worker.log").read_text("utf-8"), flush=True)
                 assert not converted.get("error") and not converted.get("failures"), converted
                 assert output.is_file() and output.stat().st_size, converted
                 if target == "jpg":

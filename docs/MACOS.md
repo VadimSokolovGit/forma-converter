@@ -50,3 +50,5 @@ bash tools/build-macos.sh
 Calibre закреплён по версии и SHA-256 в `config/macos-engines.json`;
 источник контрольной суммы — [официальный релиз Calibre](https://github.com/kovidgoyal/calibre/releases/tag/v9.17.0).
 Исходники Calibre/Pandoc и лицензии моделей включаются в ресурсы сборки.
+
+Для Intel закреплён rawpy 0.25.1 — последняя версия с нативным wheel для этой архитектуры. Apple Silicon использует rawpy 0.27.1. Это исключает скрытую компиляцию RAW-движка при установке зависимостей.

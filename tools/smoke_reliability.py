@@ -115,7 +115,7 @@ def main():
         "passed": True,
         "checks": checks,
         "exe_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
-        "clean_windows_installer": "not run: Sandbox unavailable, no GitHub remote",
+        "clean_windows_installer": "not run by this check: see installer-lifecycle CI or Sandbox report",
     }
     destination = ROOT / "docs/reports/1.2.14/frozen-check.json"
     destination.parent.mkdir(parents=True, exist_ok=True)

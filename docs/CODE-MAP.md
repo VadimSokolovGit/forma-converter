@@ -99,3 +99,5 @@ Mac-сборка с проверенными движками; `.github/workflow
 arm64 и Intel. `tools/test_macos.py` проверяет собранное приложение и окно.
 Платформенные отличия сосредоточены в `app/paths.py`, `app/dependencies.py`
 и `forma_desktop/{bridge,window,instance}.py`.
+
+Общий установщик Mac: `tools/package_macos.py` создаёт Distribution XML и PKG, `deploy/macos/installer` содержит приветствие/завершение, `tools/test_macos_installer.py` проверяет фактическую установку на чистых Mac.

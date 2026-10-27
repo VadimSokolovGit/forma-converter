@@ -1,6 +1,6 @@
 # Forma — локальный конвертер файлов
 
-Один Mac-установщик PKG автоматически выбирает Apple Silicon или Intel; сборка и установка проверяются в [GitHub Actions](https://github.com/VadimSokolovGit/forma-converter/actions/runs/40572803014). Минимальная система — macOS 15; [установка и ограничения подписи](docs/MACOS.md).
+Один Mac-установщик PKG автоматически выбирает Apple Silicon или Intel; сборка и установка проверяются в [GitHub Actions](https://github.com/VadimSokolovGit/forma-converter/actions/runs/40579887104). [Скачать PKG](https://github.com/VadimSokolovGit/forma-converter/releases/download/macos-installer-v1.2.14/Forma-Setup-1.2.14-macOS.pkg). Минимальная система — macOS 15; [установка и ограничения подписи](docs/MACOS.md).
 
 Версия 1.2.14 использует один автономный MSI: системный мастер Windows, выбор компонентов, восстановление и удаление. [Подробнее](docs/MSI-INSTALLER.md).
 

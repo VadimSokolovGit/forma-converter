@@ -32,7 +32,7 @@ jobs:
       - name: Check platform integration
         shell: bash
         run: |
-          .venv/bin/python -m pytest tests/test_macos.py -q
+          .venv/bin/python -m pytest tests/test_macos.py -c src/backend/pyproject.toml -q
       - name: Build, sign locally and verify app and DMG
         shell: bash
         run: bash tools/build-macos.sh

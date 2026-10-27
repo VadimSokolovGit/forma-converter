@@ -1,0 +1,12 @@
+services:
+  forma:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - forma-data:/app/storage/jobs
+    restart: unless-stopped
+volumes:
+  forma-data:

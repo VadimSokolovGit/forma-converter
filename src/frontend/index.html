@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f1117" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Forma — конвертер файлов</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/styles/layout.css" />
+    <link rel="stylesheet" href="/styles/appearance.css" />
+    <link rel="stylesheet" href="/styles/desktop.css" />
+    <link rel="stylesheet" href="/styles/tasks.css" />
+    <link rel="stylesheet" href="/styles/compact.css" />
+    <link rel="stylesheet" href="/styles/workflow.css" />
+    <link rel="stylesheet" href="/styles/format-preview.css" />
+    <link rel="stylesheet" href="/styles/calm.css" />
+    <link rel="stylesheet" href="/styles/adaptive.css" />
+    <script src="/js/theme.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body class="converter-open">
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="Forma — главная"
+        ><img src="/assets/logo.svg" alt="" width="28" height="28" />Forma</a
+      >
+      <nav aria-label="Основная навигация">
+        <button class="nav-item active" data-view="converter">Конвертер</button>
+        <button class="nav-item" data-view="history">
+          История <span id="history-count" class="nav-count">0</span>
+        </button>
+        <button class="nav-item" data-view="formats">Форматы</button>
+        <button class="nav-item" data-view="settings" id="desktop-settings-nav" hidden>Настройки</button>
+      </nav>
+      <span class="header-tools"
+        ><span class="local-badge"><span class="status-dot"></span>Локально</span
+        ><button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Переключить тему" title="Тема: авто / светлая / тёмная"></button
+      ></span>
+    </header>
+    <main>
+      <section id="converter-view" class="view">
+        <div class="page-intro">
+          <div class="intro-copy">
+            <h1>Конвертер файлов</h1>
+            <p>Фото, PDF, Office, аудио и видео. Всё на вашем компьютере.</p>
+          </div>
+
+        </div>
+        <p id="job-announcement" class="sr-only" role="status"></p>
+        <div class="category-bar" id="categories" aria-label="Тип файлов"></div>
+        <section id="active-job" class="active-job panel" hidden tabindex="-1" aria-label="Текущее задание"></section>
+        <div class="workspace">
+          <section class="upload-panel panel" aria-labelledby="upload-heading">
+            <div class="panel-heading">
+              <h2 id="upload-heading">Файлы</h2>
+              <span id="file-counter" class="muted">До 20 файлов</span>
+            </div>
+            <p id="accepted-formats" class="accepted-formats" aria-live="polite"></p>
+            <p class="paste-hint" id="paste-hint">Можно вставить изображение из буфера: Ctrl+V</p>
+            <p class="field-help" id="desktop-saving-hint" hidden></p>
+            <p id="upload-error" class="job-error upload-error" role="alert" hidden></p>
+            <input type="file" id="file-input" multiple hidden />
+            <button id="drop-zone" class="drop-zone" type="button">
+              <span class="upload-art" data-icon="upload"></span><strong>Перетащите файлы сюда</strong>
+              <span>или <em>выберите на компьютере</em></span
+              ><small id="upload-limits">До 100 МБ на файл · до 500 МБ за раз</small>
+            </button>
+            <div id="file-list" class="file-list" aria-label="Выбранные файлы"></div>
+            <div class="upload-bottom">
+              <span data-icon="lock"></span><span>Обрабатываются на вашем компьютере</span
+              ><button id="clear-files" class="text-button" hidden>Очистить</button>
+            </div>
+          </section>
+          <section class="settings-panel panel" aria-labelledby="settings-heading">
+            <div class="panel-heading">
+              <h2 id="settings-heading">Результат</h2>
+            </div>
+            <div class="preset-controls">
+              <label class="field-label" for="task-preset">Профиль настроек</label>
+              <select id="task-preset" aria-describedby="preset-hint">
+                <option value="">Вручную</option>
+              </select>
+              <p id="preset-hint" class="field-help" role="status">Выберите задачу или настройте параметры самостоятельно.</p>
+              <div class="preset-actions">
+                <button type="button" id="save-preset" class="text-button">Сохранить настройки</button>
+                <button type="button" id="delete-preset" class="text-button" hidden>Удалить профиль</button>
+              </div>
+              <form id="preset-form" hidden>
+                <label class="field-label" for="preset-name">Название нового профиля</label>
+                <input id="preset-name" type="text" maxlength="60" required autocomplete="off" placeholder="Например, Фото для каталога">
+                <div class="preset-actions">
+                  <button type="submit" id="confirm-preset" class="text-button">Сохранить</button>
+                  <button type="button" id="cancel-preset" class="text-button">Отмена</button>
+                </div>
+                <p id="preset-error" class="job-error" role="alert" hidden></p>
+              </form>
+            </div>
+            <label class="field-label" for="format-trigger">Выходной формат</label>
+            <button type="button" id="format-trigger" class="format-trigger" aria-haspopup="dialog" aria-controls="format-picker" aria-describedby="format-hint" disabled>
+              <span id="target-badge" class="format-badge">PDF</span
+              ><span id="format-choice-label">Документ для просмотра и печати</span><span data-icon="chevron"></span>
+            </button>
+            <select id="target-format" hidden tabindex="-1" aria-hidden="true"><option value="pdf">PDF</option></select>
+            <p id="format-hint" class="field-help">Выберите формат и добавьте файлы.</p>
+            <details class="advanced-options" id="advanced-options">
+              <summary><span class="settings-overview"><span class="field-label">Параметры</span><strong id="settings-summary">PDF</strong></span><span class="settings-edit">Изменить</span></summary>
+              <div class="advanced-content">
+                <p class="field-help" id="preset-description" hidden></p>
+                <div class="option-block" id="sheet-control" hidden>
+                  <label class="field-label" for="sheet-mode">Листы XLSX</label>
+                  <select id="sheet-mode">
+                    <option value="single">Один лист</option>
+                    <option value="all">Все листы — отдельными файлами</option>
+                  </select>
+                  <label class="field-label" for="sheet-name">Лист для экспорта</label>
+                  <select id="sheet-name"><option value="">Первый лист каждой книги</option></select>
+                  <p class="field-help" id="sheet-help" role="status">Список листов загружается после добавления XLSX.</p>
+                </div>
+                <div class="option-block" id="csv-control" hidden>
+                  <div id="csv-delimiter-control">
+                    <label class="field-label" for="csv-delimiter">Разделитель CSV</label>
+                    <select id="csv-delimiter">
+                      <option value=",">Запятая (,)</option>
+                      <option value=";">Точка с запятой (;)</option>
+                      <option value="tab">Табуляция</option>
+                      <option value="|">Вертикальная черта (|)</option>
+                    </select>
+                  </div>
+                  <label class="field-label" for="csv-encoding">Кодировка результата</label>
+                  <select id="csv-encoding">
+                    <option value="utf-8-sig">UTF-8 с BOM — для Excel</option>
+                    <option value="utf-8">UTF-8 без BOM</option>
+                    <option value="cp1251">Windows-1251 — старые программы</option>
+                    <option value="utf-16">UTF-16</option>
+                  </select>
+                  <p class="field-help">Для TSV разделитель всегда табуляция. Если часть символов не помещается в кодировку, выберите UTF-8.</p>
+                </div>
+                <div class="option-block" id="ocr-control" hidden>
+                  <label class="field-label" for="ocr-mode">Распознавание текста — OCR</label>
+                  <select id="ocr-mode">
+                    <option value="auto">Автоматически — страницы со сканами</option>
+                    <option value="always">Распознать весь документ</option>
+                    <option value="off">Выключено — только готовый текст</option>
+                  </select>
+                  <label class="field-label" for="ocr-language">Язык текста</label>
+                  <select id="ocr-language">
+                    <option value="rus+eng">Русский и английский</option>
+                    <option value="rus">Русский</option>
+                    <option value="eng">Английский</option>
+                  </select>
+                  <label class="field-label" for="ocr-profile">Режим OCR</label>
+                  <select id="ocr-profile">
+                    <option value="quality">Точный — 300 DPI, определение поворота</option>
+                    <option value="fast">Быстрый — 200 DPI, ровные страницы</option>
+                  </select>
+                  <p class="field-help">Быстрый режим подходит для чётких ровных сканов. Мелкий текст и повороты лучше распознавать в точном.</p>
+                  <p class="field-help">Работает на вашем компьютере. После распознавания проверьте текст.</p>
+                </div>
+                <div class="option-block" id="video-control" hidden>
+                  <label class="field-label" for="video-mode">Обработка видео</label>
+                  <select id="video-mode">
+                    <option value="auto">Автоматически — копировать совместимые потоки</option>
+                    <option value="copy">Без перекодирования — сохранить качество</option>
+                    <option value="encode">Перекодировать — изменить качество и скорость</option>
+                  </select>
+                  <div id="video-encoding-options" hidden>
+                    <label class="field-label" for="video-speed">Скорость кодирования</label>
+                    <select id="video-speed">
+                      <option value="fast">Быстро</option>
+                      <option value="balanced" selected>Баланс</option>
+                      <option value="quality">Качество — медленнее</option>
+                    </select>
+                    <div id="video-encoder-control">
+                      <label class="field-label" for="video-encoder">Кодировщик</label>
+                      <select id="video-encoder">
+                        <option value="cpu">Процессор</option>
+                        <option value="auto">GPU, если доступен — иначе процессор</option>
+                      </select>
+                      <p class="field-help">Поддержка GPU проверяется при конвертации. Качество и размер могут отличаться от кодирования процессором.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="option-block" id="media-control" hidden>
+                  <div id="audio-bitrate-control">
+                    <label class="field-label" for="audio-bitrate">Битрейт звука, кбит/с</label>
+                    <select id="audio-bitrate">
+                      <option value="64">64 — речь</option><option value="96">96</option>
+                      <option value="128">128 — компактно</option><option value="192" selected>192 — баланс</option>
+                      <option value="256">256</option><option value="320">320 — больше деталей</option>
+                    </select>
+                  </div>
+                  <div id="video-dimensions-control">
+                    <label class="field-label" for="video-max-height">Максимальная высота видео</label>
+                    <select id="video-max-height">
+                      <option value="">Исходная</option><option value="480">480 px</option>
+                      <option value="720">720 px</option><option value="1080">1080 px</option>
+                      <option value="2160">2160 px</option>
+                    </select>
+                    <label class="field-label" for="video-fps">Частота кадров</label>
+                    <select id="video-fps">
+                      <option value="">Исходная · для GIF — 12 кадров/с</option>
+                      <option value="12">12 кадров/с</option><option value="24">24 кадра/с</option>
+                      <option value="25">25 кадров/с</option><option value="30">30 кадров/с</option>
+                      <option value="60">60 кадров/с</option>
+                    </select>
+                  </div>
+                  <p class="field-help">В автоматическом режиме изменение качества, битрейта, размера или частоты кадров включает перекодирование. Режим «Без перекодирования» сохраняет исходные параметры. Маленькое видео не увеличивается.</p>
+                </div>
+                <div class="option-block" id="quality-control">
+                  <label for="quality">Качество <output id="quality-value" for="quality">90%</output></label
+                  ><input type="range" id="quality" min="20" max="100" value="90" />
+                  <div class="range-labels"><span>Меньше размер</span><span>Больше деталей</span></div>
+                </div>
+                <div class="option-block" id="dpi-control" hidden>
+                  <label class="field-label" for="dpi">Разрешение страниц</label
+                  ><select id="dpi">
+                    <option value="72">72 DPI — компактно</option>
+                    <option value="150" selected>150 DPI — оптимально</option>
+                    <option value="300">300 DPI — для печати</option>
+                  </select>
+                </div>
+                <div class="option-block" id="resize-control" hidden>
+                  <label class="field-label" for="max-side">Размер изображения</label
+                  ><select id="max-side">
+                    <option value="">Оригинальный</option>
+                    <option value="3840">До 3840 px — 4K</option>
+                    <option value="1920">До 1920 px — Full HD</option>
+                    <option value="1280">До 1280 px — для сайта</option>
+                    <option value="800">До 800 px — для почты</option>
+                  </select>
+                </div>
+                <label class="toggle-row" id="merge-control"
+                  ><span><strong>Объединить в один PDF</strong><small>В порядке файлов в списке</small></span
+                  ><input id="merge" type="checkbox" role="switch" /><span
+                    class="toggle"
+                    aria-hidden="true"
+                  ></span
+                ></label>
+              </div>
+            </details>
+
+          </section>
+        </div>
+        <div class="conversion-bar" id="conversion-bar" role="region" aria-label="Запуск конвертации">
+          <div class="conversion-bar-inner">
+            <div class="conversion-bar-info">
+              <div class="conversion-bar-selection"><strong id="bar-file-count">Файлы не выбраны</strong><span aria-hidden="true">→</span><button type="button" id="bar-format" class="text-button" aria-label="Изменить выходной формат" disabled>PDF</button></div>
+              <p class="convert-caption" id="convert-caption">Добавьте файлы для конвертации.</p>
+            <aside id="conversion-warnings" class="conversion-warnings" aria-label="Возможные потери при конвертации" hidden>
+              <p id="warning-brief"></p><details id="warning-details"><summary>Подробнее</summary><ul id="warning-list"></ul></details>
+            </aside>
+            </div>
+            <button id="convert-button" class="primary-button" aria-describedby="convert-caption" disabled>
+              <span>Конвертировать</span><span data-icon="arrow"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="history-view" class="view" hidden>
+        <div class="page-intro">
+          <h1>История</h1>
+          <p id="history-help">Скачайте результаты повторно или удалите их. Срок хранения — один час.</p>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+      <section id="formats-view" class="view" hidden>
+        <div class="page-intro">
+          <h1>Поддерживаемые форматы</h1>
+          <p id="format-summary">Доступные направления конвертации.</p>
+        </div>
+        <details class="engine-details">
+          <summary>Подключённые инструменты</summary>
+          <div id="engine-list" class="engine-list"></div>
+        </details>
+        <label class="search-field"
+          ><span data-icon="search"></span
+          ><input
+            id="format-search"
+            type="search"
+            placeholder="Найти формат, например DOCX или MP3"
+            aria-label="Найти формат"
+        /></label>
+        <div id="formats-list" class="formats-list"></div>
+        <details class="format-notes">
+          <summary>Ограничения и распознавание текста</summary>
+          <ul>
+            <li><strong>PDF → Word:</strong> восстанавливаются текст, таблицы, изображения и расположение блоков. На сканах OCR создаёт редактируемый текст; сложная вёрстка может отличаться.</li>
+            <li>
+              <strong>OCR:</strong> фотографии и сканы распознаются на русском и английском без
+              интернета. Результат можно сохранить в TXT или Word. Рукопись и сложные таблицы могут
+              распознаваться неточно.
+            </li>
+            <li><strong>XLSX → CSV, TSV, JSON:</strong> выберите один лист или экспортируйте все отдельными файлами. Формулы используют сохранённые значения.</li>
+            <li>
+              <strong>SVG и RAW:</strong> экспорт в растровые изображения или PDF. Обратная векторизация и запись RAW не выполняются.
+            </li>
+            <li><strong>Архивы:</strong> ZIP, 7Z, TAR, TGZ, GZ, BZ2 и XZ перепаковываются с сохранением файлов и папок. GZ/BZ2/XZ на выходе содержат TAR. Максимум 2000 элементов и 500 МБ после распаковки; ссылки, пароли и RAR не поддерживаются.</li>
+            <li><strong>Книги и разметка:</strong> EPUB, FB2, MOBI, AZW3, HTML и Markdown. DRM не снимается. Сложные стили могут отличаться; внешние ресурсы и сценарии HTML не переносятся.</li>
+          </ul>
+        </details>
+      </section>
+      <section id="settings-view" class="view" hidden>
+        <div class="page-intro"><div class="intro-copy">
+          <h1>Настройки</h1><p>Сохраняйте результаты там, где удобно работать с файлами.</p>
+        </div></div>
+        <section class="panel desktop-settings-panel" aria-labelledby="saving-heading">
+          <h2 id="saving-heading">Сохранение файлов</h2>
+          <label class="field-label" for="results-folder">Папка результатов</label>
+          <div class="folder-picker">
+            <input id="results-folder" type="text" readonly aria-label="Папка результатов" />
+            <button id="choose-results-folder" class="secondary-button" type="button">Выбрать папку</button>
+          </div>
+          <button id="open-results-folder" class="text-button" type="button">Открыть папку результатов</button>
+          <label class="toggle-row auto-save-row"><span>
+            <strong>Автоматически сохранять результаты</strong>
+            <small>После завершения конвертации</small>
+          </span><input id="auto-save" type="checkbox" role="switch" /><span class="toggle" aria-hidden="true"></span></label>
+          <p class="field-help">При совпадении имён добавится номер. Существующие файлы сохранятся.</p>
+          <p class="field-help">Файлы в этой папке остаются у вас. Очистка временных результатов через час их не затрагивает.</p>
+        </section>
+      </section>
+      <footer class="main-footer">
+        <span>Forma · Локальный конвертер</span
+        ><a href="/docs" target="_blank" rel="noopener">Документация API<span data-icon="external"></span></a>
+      </footer>
+    </main>
+    <dialog id="format-picker" aria-labelledby="format-picker-title">
+      <div class="format-picker-heading"><h2 id="format-picker-title">Выходной формат</h2><button type="button" id="close-format-picker" class="icon-button" aria-label="Закрыть выбор формата">×</button></div>
+      <label class="field-label" for="format-query">Поиск по формату или назначению</label>
+      <input type="search" id="format-query" placeholder="Например, PNG, Word или звук" autocomplete="off" />
+      <div id="format-groups" role="group" aria-label="Группы форматов"></div>
+      <p id="format-picker-count" class="field-help" role="status"></p><div id="format-results"></div>
+    </dialog>
+    <dialog id="preview-dialog" aria-labelledby="preview-name">
+      <div class="preview-heading"><div><h2 id="preview-name"></h2><p id="preview-info"></p></div>
+        <button id="close-preview" class="icon-button" aria-label="Закрыть предпросмотр">×</button>
+      </div><div id="preview-pages"></div>
+    </dialog>
+    <div id="toast" class="toast" role="alert" hidden></div>
+  </body>
+</html>

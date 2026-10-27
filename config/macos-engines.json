@@ -1,0 +1,19 @@
+{
+  "calibre": {
+    "version": "9.17.0",
+    "url": "https://github.com/kovidgoyal/calibre/releases/download/v9.17.0/calibre-9.17.0.dmg",
+    "sha256": "fdab4bd1400996c381845b7a95026f96bd9f68bfec68cf3d49afd458b4717842"
+  },
+  "sources": [
+    {
+      "name": "calibre-9.17.0.tar.xz",
+      "url": "https://github.com/kovidgoyal/calibre/releases/download/v9.17.0/calibre-9.17.0.tar.xz",
+      "sha256": "07507ea8ace5f8a0f768c13afdb799ad685a636c1cdbd8b11162ddb419743be5"
+    },
+    {
+      "name": "pandoc-3.9.tar.gz",
+      "url": "https://github.com/jgm/pandoc/archive/refs/tags/3.9.tar.gz",
+      "sha256": "d8da16e1ad1f685123fbc1a5a83b74766bcfd939dc6989484822f023bb70438f"
+    }
+  ]
+}

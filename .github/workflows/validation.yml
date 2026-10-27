@@ -1,0 +1,129 @@
+name: Check code and validate Windows release
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_release:
+        type: boolean
+        default: false
+        description: Build installers and test install/upgrade/uninstall on a fresh runner
+      version:
+        default: '1.2.14'
+        description: Installer version for a manual release check
+      baseline_url:
+        description: HTTPS URL of an older Base installer; alternatively set FORMA_BASELINE_URL repository variable
+      baseline_sha256:
+        description: SHA256 of that installer; alternatively set FORMA_BASELINE_SHA256 repository variable
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned test dependencies and engines
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          ./.venv/Scripts/python.exe -m pip install -r requirements/requirements-desktop-lock.txt
+          if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+          ./.venv/Scripts/python.exe tools/prepare_calibre.py
+          if ($LASTEXITCODE) { throw 'Calibre preparation failed' }
+          ./.venv/Scripts/python.exe tools/fetch_ocr_models.py
+          if ($LASTEXITCODE) { throw 'OCR model preparation failed' }
+          npm install --prefix config/ui-tests --ignore-scripts
+          if ($LASTEXITCODE) { throw 'Browser test dependencies failed' }
+          ./config/ui-tests/node_modules/.bin/playwright.cmd install chromium
+          if ($LASTEXITCODE) { throw 'Browser installation failed' }
+      - name: Python and JavaScript tests
+        shell: pwsh
+        run: ./tools/check.ps1
+      - name: Browser regression tests
+        shell: pwsh
+        env:
+          FORMA_TEST_PYTHON: .venv/Scripts/python.exe
+        run: |
+          $env:NODE_PATH = Join-Path $PWD 'config/ui-tests/node_modules'
+          node tools/test-ui.cjs
+          if ($LASTEXITCODE) { throw 'Browser regression tests failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-test-results
+          path: storage/ui-tests/
+  build:
+    needs: checks
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.build_release
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare and build application
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          ./.venv/Scripts/python.exe -m pip install -r requirements/requirements-desktop-lock.txt
+          if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+          ./tools/build-desktop.ps1
+      - name: Verify packaged code and frozen conversions
+        shell: pwsh
+        run: |
+          ./.venv/Scripts/python.exe tools/smoke_reliability.py
+          if ($LASTEXITCODE) { throw 'Packaged application verification failed' }
+      - name: Build installers
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          MANUAL_VERSION: ${{ inputs.version }}
+        run: |
+          $version = if ($env:RELEASE_TAG -match '^v(\d+\.\d+\.\d+)$') { $Matches[1] } else { $env:MANUAL_VERSION }
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'A valid release version is required' }
+          ./tools/build-installer.ps1 -Version $version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installers
+          path: ../Установщик/
+          if-no-files-found: error
+  installer-lifecycle:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installers
+          path: packages
+      - name: Verify upgrade baseline
+        shell: pwsh
+        env:
+          BASELINE_URL: ${{ inputs.baseline_url || vars.FORMA_BASELINE_URL }}
+          BASELINE_SHA: ${{ inputs.baseline_sha256 || vars.FORMA_BASELINE_SHA256 }}
+        run: |
+          if ($env:BASELINE_SHA -notmatch '^[a-fA-F0-9]{64}$' -or ([Uri]$env:BASELINE_URL).Scheme -ne 'https') { throw 'Configure an older Base installer HTTPS URL and SHA256 to validate this release' }
+          Invoke-WebRequest -Uri $env:BASELINE_URL -OutFile baseline.exe
+          if ((Get-FileHash baseline.exe -Algorithm SHA256).Hash -ne $env:BASELINE_SHA) { throw 'Baseline SHA256 mismatch' }
+      - name: Install, launch, convert, upgrade, uninstall on clean Windows
+        shell: pwsh
+        run: |
+          $installer = @(Get-ChildItem -LiteralPath packages -Filter 'Forma-Setup-*-x64.msi')
+          if ($installer.Count -ne 1) { throw 'Expected exactly one current offline installer' }
+          ./tools/test-installer.ps1 -DisposableWindows -Installer $installer[0].FullName -Baseline baseline.exe -ReportDirectory reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installer-lifecycle-results
+          path: reports/

@@ -1,0 +1,14 @@
+Use case: ads-marketing.
+Create ONE finished Russian-language Kwork marketplace cover advertising a ready-made file-converter website called Forma. This is a promotional raster image, NOT a website UI redesign.
+Output composition: landscape 3:2 aspect ratio, preferably 1536 x 1024 px. Opaque background. Designed to remain readable at 660 x 440 px.
+Reference image role: the provided image is a screenshot of the ACTUAL website being sold. Use it as the supporting product screenshot in a browser-window mockup, preserving its dark teal UI, Forma branding, upload area and output selector. Do not include the marketplace upload form.
+Art direction: premium software product advertising, confident editorial typography, carefully composed product mockup, restrained polished 3D file icons. Deep charcoal / dark teal (#0d1418), off-white text and soft mint green (#9aebc7), with tiny coral and warm amber accents only on file icons. Soft directional studio lighting, nuanced shadows, crisp details, very subtle background technical grid. Avoid excessive glowing neon or clutter.
+Composition: left side is bold clear typography; right side is a large slightly angled browser-window product mockup showing the referenced application. Three substantial floating file cards labeled PDF, DOCX and JPG sit near the front edge of the mockup, connected by one elegant conversion-arrow motif. Keep the interface recognizable and the advertising headline much larger than any UI text.
+Typography: immaculate real Cyrillic, modern bold sans serif, never stretched. Safe margins at least 6% on every edge. Clear hierarchy with only the following advertising copy, exactly spelled:
+- small upper-left mint label: "ГОТОВЫЙ САЙТ"
+- very large headline on two lines: "КОНВЕРТЕР" / "ФАЙЛОВ"
+- two compact supporting labels below the headline: "46 форматов" and "Исходный код"
+- bottom format strip: "PDF · DOCX · JPG · MP3 · MP4"
+The brand "Forma" may appear subtly on the browser mockup, matching the reference.
+The overall image must look like a commercially designed marketplace thumbnail, not a generic AI poster. Give the product mockup real volume without hiding the headline. Keep all text and important content comfortably within the frame.
+Do not add prices, contact information, URLs, watermarks, people, hands, robots, fake review scores, unsupported OCR claims, 'all formats' claims, or extra advertising text.

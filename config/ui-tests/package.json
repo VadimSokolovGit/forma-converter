@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Browser regression tests; no runtime dependency for the app",
+  "devDependencies": { "playwright": "1.62.1" }
+}

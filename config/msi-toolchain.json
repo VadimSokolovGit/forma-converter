@@ -1,0 +1,24 @@
+{
+  "runtime": {
+    "name": "dotnet-runtime-win-x64.zip",
+    "rid": "win-x64",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/8.0.33/dotnet-runtime-8.0.33-win-x64.zip",
+    "hash": "ceb56fa91c15aa7c465db8cd42ee4e978589c58885cd1f164f8fcde7231ea15c3cfc0bcddb2e6b452238b3687a3e2bcb3683349b8b92a7172e03154ed280be67"
+  },
+  "runtime_version": "8.0.33",
+  "wix_version": "4.0.6",
+  "packages": [
+    {
+      "id": "wix",
+      "version": "4.0.6",
+      "url": "https://api.nuget.org/v3-flatcontainer/wix/4.0.6/wix.4.0.6.nupkg",
+      "sha512": "f704dc5ccb9646d5848f671c095267eaf90b5e78d32564c9f9ddee229cc562e6233ecc846cdf6c0502f0cce491b334392152b8c1d043a21d0c84271d609eb5cb"
+    },
+    {
+      "id": "wixtoolset.ui.wixext",
+      "version": "4.0.6",
+      "url": "https://api.nuget.org/v3-flatcontainer/wixtoolset.ui.wixext/4.0.6/wixtoolset.ui.wixext.4.0.6.nupkg",
+      "sha512": "004e77134efe70d3cca52bb7c315810eb673b44206c7ad9d54e64d91c4a5452b324d1065e39aa9587a908ed00d0cc48abcb92231cf43e45a6ee219bba0cd6334"
+    }
+  ]
+}

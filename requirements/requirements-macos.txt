@@ -1,0 +1,6 @@
+# Python 3.12, macOS 15+, native arm64 or x86_64 environment.
+# Common direct dependencies are pinned; the resolved CI environment is kept in artifacts.
+-r requirements-desktop.txt
+pytest==9.1.1
+httpx==0.28.1
+ruff==0.17.1

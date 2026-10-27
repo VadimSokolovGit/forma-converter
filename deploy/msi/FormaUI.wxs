@@ -1,0 +1,89 @@
+<!-- Adapted from WiX WixUI_FeatureTree, copyright .NET Foundation and contributors,
+     Microsoft Reciprocal License. Standard dialogs come from WixToolset.UI.wixext. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <UI Id="FormaUI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Segoe UI" Size="9" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="13" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="10" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="BrowseDlg" />
+      <Dialog Id="FormaFeaturesDlg" Width="370" Height="300" Title="Установка Forma">
+        <Control Id="Title" Type="Text" X="15" Y="12" Width="340" Height="20" Transparent="yes" NoPrefix="yes" Text="{\WixUI_Font_Bigger}Компоненты Forma" />
+        <Control Id="Subtitle" Type="Text" X="15" Y="38" Width="340" Height="26" Text="Все файлы уже внутри MSI. Выберите возможности — интернет не требуется." />
+        <Control Id="Core" Type="Text" X="20" Y="72" Width="325" Height="20" Text="Основное приложение — изображения, PDF, таблицы и архивы" />
+        <Control Id="Media" Type="CheckBox" X="20" Y="101" Width="325" Height="18" Property="OPT_MEDIA" CheckBoxValue="1" Text="Аудио и видео — FFmpeg" />
+        <Control Id="Markup" Type="CheckBox" X="20" Y="125" Width="325" Height="18" Property="OPT_MARKUP" CheckBoxValue="1" Text="Документы и разметка — Pandoc" />
+        <Control Id="OCR" Type="CheckBox" X="20" Y="149" Width="325" Height="18" Property="OPT_OCR" CheckBoxValue="1" Text="OCR — русский и английский текст" />
+        <Control Id="Books" Type="CheckBox" X="20" Y="173" Width="325" Height="18" Property="OPT_BOOKS" CheckBoxValue="1" Text="Электронные книги — Calibre" />
+        <Control Id="All" Type="PushButton" X="20" Y="201" Width="105" Height="18" Text="Выбрать всё">
+          <Publish Property="OPT_MEDIA" Value="1" />
+          <Publish Property="OPT_MARKUP" Value="1" />
+          <Publish Property="OPT_OCR" Value="1" />
+          <Publish Property="OPT_BOOKS" Value="1" />
+        </Control>
+        <Control Id="Path" Type="PathEdit" X="20" Y="234" Width="280" Height="18" Property="INSTALLFOLDER" />
+        <Control Id="Browse" Type="PushButton" X="305" Y="234" Width="45" Height="18" Text="Обзор">
+          <Publish Property="_BrowseProperty" Value="INSTALLFOLDER" Order="1" />
+          <Publish Event="SpawnDialog" Value="BrowseDlg" Order="2" />
+        </Control>
+        <Control Id="BottomLine" Type="Line" X="0" Y="264" Width="370" Height="0" />
+        <Control Id="Back" Type="PushButton" X="180" Y="273" Width="56" Height="17" Text="Назад" />
+        <Control Id="Next" Type="PushButton" X="236" Y="273" Width="56" Height="17" Default="yes" Text="Далее" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="273" Width="56" Height="17" Cancel="yes" Text="Отмена">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+      <Dialog Id="FormaLegacyDlg" Width="370" Height="270" Title="Переход на новую Forma">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="30" Text="{\WixUI_Font_Bigger}Обнаружена прежняя EXE-версия" />
+        <Control Id="Description" Type="Text" X="20" Y="60" Width="330" Height="108" Text="Перед установкой MSI нужно удалить прежнюю программу. Закройте Forma, затем нажмите кнопку ниже. История, настройки и сохранённые результаты останутся в пользовательской папке.&#13;&#10;&#13;&#10;После удаления мастер продолжит установку новой версии." />
+        <Control Id="Remove" Type="PushButton" X="20" Y="181" Width="330" Height="25" Text="Удалить прежнюю программу и продолжить">
+          <Publish Event="DoAction" Value="RemoveLegacy" Order="1" />
+          <Publish Event="DoAction" Value="ClearLegacy" Order="2" />
+          <Publish Event="DoAction" Value="AppSearch" Order="3" />
+          <Publish Event="NewDialog" Value="FormaFeaturesDlg" Order="4" Condition="NOT LEGACYINNO" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="233" Width="56" Height="17" Cancel="yes" Text="Отмена">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="FormaFeaturesDlg" Condition="NOT Installed AND NOT LEGACYINNO" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="FormaLegacyDlg" Condition="NOT Installed AND LEGACYINNO" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Condition="Installed AND PATCH" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="1" Condition="Installed" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" Condition="NOT Installed" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="SetTargetPath" Value="INSTALLFOLDER" Order="1" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="AddLocal" Value="media" Order="2" Condition="OPT_MEDIA = &quot;1&quot;" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="Remove" Value="media" Order="3" Condition="OPT_MEDIA &lt;&gt; &quot;1&quot;" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="AddLocal" Value="markup" Order="4" Condition="OPT_MARKUP = &quot;1&quot;" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="Remove" Value="markup" Order="5" Condition="OPT_MARKUP &lt;&gt; &quot;1&quot;" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="AddLocal" Value="ocr" Order="6" Condition="OPT_OCR = &quot;1&quot;" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="Remove" Value="ocr" Order="7" Condition="OPT_OCR &lt;&gt; &quot;1&quot;" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="AddLocal" Value="books" Order="8" Condition="OPT_BOOKS = &quot;1&quot;" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="Remove" Value="books" Order="9" Condition="OPT_BOOKS &lt;&gt; &quot;1&quot;" />
+      <Publish Dialog="FormaFeaturesDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="10" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="FormaFeaturesDlg" Order="1" Condition="NOT Installed OR WixUI_InstallMode = &quot;Change&quot;" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="2" Condition="Installed AND NOT PATCH" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="3" Condition="Installed AND PATCH" />
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="ChangeButton" Property="OPT_MEDIA" Value="1" Order="1" Condition="!media = 3" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="ChangeButton" Property="OPT_MARKUP" Value="1" Order="2" Condition="!markup = 3" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="ChangeButton" Property="OPT_OCR" Value="1" Order="3" Condition="!ocr = 3" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="ChangeButton" Property="OPT_BOOKS" Value="1" Order="4" Condition="!books = 3" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="ChangeButton" Event="NewDialog" Value="FormaFeaturesDlg" Order="10" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+    </UI>
+    <UIRef Id="WixUI_Common" />
+  </Fragment>
+</Wix>

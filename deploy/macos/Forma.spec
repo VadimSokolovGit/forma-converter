@@ -1,0 +1,48 @@
+# Native macOS build; never mix Windows DLLs or Windows-only requirements here.
+import os
+import platform
+import tomllib
+from pathlib import Path
+
+from PyInstaller.config import CONF
+from PyInstaller.utils.hooks import collect_all, collect_submodules
+
+root = Path(SPECPATH).resolve().parents[1]
+version = tomllib.loads((root / 'src/backend/pyproject.toml').read_text('utf-8'))['project']['version']
+datas = [(str(root / 'src/frontend'), 'frontend'),
+         (str(root / 'src/backend/resources'), 'resources')]
+binaries = []
+imports = ['webview.platforms.cocoa', 'uvicorn.logging', 'uvicorn.loops.auto',
+           'uvicorn.protocols.http.h11_impl', 'uvicorn.lifespan.on']
+for package in ('webview', 'imageio_ffmpeg', 'pillow_heif', 'pypdfium2_raw', 'pdf2docx',
+                'pymupdf', 'fontTools', 'tesserocr', 'docxcompose', 'resvg_py', 'rawpy',
+                'py7zr', 'pypandoc'):
+    package_data, package_binaries, package_imports = collect_all(package)
+    datas += package_data
+    binaries += package_binaries
+    imports += package_imports
+imports += collect_submodules('PIL')
+imports += collect_submodules('app.converters')
+imports += ['app.conversion_worker', 'app.ocr_worker', 'app.pdf_word_worker', 'app.pdf_text']
+analysis = Analysis([str(root / 'src/backend/desktop.py')],
+    pathex=[str(root / 'src/backend')], binaries=binaries, datas=datas, hiddenimports=imports,
+    excludes=['pythonnet', 'clr', 'win32com', 'pythoncom', 'pywintypes', 'webview.platforms.winforms',
+              'webview.platforms.edgechromium', 'PyQt5', 'PyQt6', 'PySide2', 'PySide6',
+              'tkinter', 'pytest', 'matplotlib', 'scipy'], noarchive=False)
+cache = CONF['code_cache'].get(id(analysis.pure), {})
+for name in tuple(cache):
+    if name.startswith(('app.', 'forma_desktop.')):
+        cache.pop(name)
+pyz = PYZ(analysis.pure)
+identity = os.environ.get('FORMA_CODESIGN_IDENTITY') or None
+exe = EXE(pyz, analysis.scripts, [], exclude_binaries=True, name='Forma',
+    console=False, strip=False, upx=False, argv_emulation=False,
+    target_arch=platform.machine(), codesign_identity=identity)
+collection = COLLECT(exe, analysis.binaries, analysis.datas, strip=False, upx=False, name='Forma')
+app = BUNDLE(collection, name='Forma.app',
+    icon=str(root / 'storage/build/macos/Forma.icns'),
+    bundle_identifier='local.forma.converter', version=version,
+    codesign_identity=identity,
+    info_plist={'CFBundleDisplayName': 'Forma', 'CFBundleShortVersionString': version,
+                'LSMinimumSystemVersion': '15.0', 'NSHighResolutionCapable': True,
+                'NSPrincipalClass': 'NSApplication'})

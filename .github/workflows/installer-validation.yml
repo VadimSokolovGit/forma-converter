@@ -1,0 +1,48 @@
+name: Windows installer lifecycle
+on:
+  workflow_dispatch:
+    inputs:
+      installer_url:
+        description: URL of the current Forma offline MSI installer
+        required: true
+      installer_sha256:
+        description: Expected SHA256 of the current installer
+        required: true
+      baseline_url:
+        description: URL of an older Base installer (1.2.6 or newer)
+        required: true
+      baseline_sha256:
+        description: Expected SHA256 of the older installer
+        required: true
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify test packages
+        shell: pwsh
+        env:
+          CURRENT_URL: ${{ inputs.installer_url }}
+          CURRENT_SHA: ${{ inputs.installer_sha256 }}
+          BASELINE_URL: ${{ inputs.baseline_url }}
+          BASELINE_SHA: ${{ inputs.baseline_sha256 }}
+        run: |
+          New-Item -ItemType Directory packages,reports -Force | Out-Null
+          foreach ($entry in @(@($env:CURRENT_URL,$env:CURRENT_SHA,'current.msi'),@($env:BASELINE_URL,$env:BASELINE_SHA,'baseline.exe'))) {
+            if ($entry[1] -notmatch '^[a-fA-F0-9]{64}$' -or ([Uri]$entry[0]).Scheme -ne 'https') { throw 'HTTPS URL and SHA256 are required.' }
+            $path = Join-Path packages $entry[2]
+            Invoke-WebRequest -Uri $entry[0] -OutFile $path
+            if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $entry[1]) { throw 'Installer hash mismatch.' }
+          }
+      - name: Install, convert, upgrade, uninstall in the disposable runner
+        shell: pwsh
+        run: ./tools/test-installer.ps1 -DisposableWindows -Installer packages/current.msi -Baseline packages/baseline.exe -ReportDirectory reports
+      - name: Preserve logs and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-lifecycle
+          path: reports/

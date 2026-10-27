@@ -1,0 +1,41 @@
+[project]
+name = "forma-converter"
+version = "1.2.14"
+description = "Локальный конвертер популярных форматов на готовых движках"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20,<1",
+  "Pillow>=11.3,<14", "pillow-heif>=1,<2", "pypdf>=6,<7",
+  "pypdfium2>=4.30,<6", "imageio-ffmpeg>=0.6,<1", "openpyxl>=3.1,<4",
+  "python-docx>=1.2,<2", "pywin32>=310; sys_platform == 'win32'",
+  "filetype>=1.2,<2",
+  "pdf2docx==0.5.13", "PyMuPDF==1.26.7", "numpy==2.2.6", "opencv-python-headless==4.12.0.88",
+  "tesserocr==2.12.0", "docxcompose==2.2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
+desktop = ["pywebview>=6.2,<7", "pyinstaller>=6.22,<7"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*", "forma_desktop*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../../tests"]
+pythonpath = ["."]
+cache_dir = "../../storage/cache/pytest"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+cache-dir = "storage/cache/ruff"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]

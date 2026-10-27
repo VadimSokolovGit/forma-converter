@@ -1,0 +1,53 @@
+"""Один предварительный анализ PDF для текста, вёрстки и OCR. Только worker."""
+
+from dataclasses import dataclass
+
+import pymupdf
+
+from app.config import MAX_PAGES
+from app.errors import ConversionError
+from app.execution import report
+
+
+@dataclass
+class PageAnalysis:
+    texts: list[str]
+    scans: list[bool]
+
+
+def analyze(document, force=False):
+    if document.is_encrypted and not document.authenticate(""):
+        raise ConversionError("PDF защищён паролем. Сначала сохраните копию без пароля.")
+    if not 0 < len(document) <= MAX_PAGES:
+        raise ConversionError(f"В PDF допускается от 1 до {MAX_PAGES} страниц.")
+    texts, scans = [], []
+    for index, page in enumerate(document):
+        report(None, f"Анализ PDF · страница {index + 1}/{len(document)}")
+        text = "" if force else page.get_text(sort=True).strip()
+        texts.append(text)
+        # Пустая страница без содержимого не требует распознавания.
+        scans.append(force or (not text and bool(page.get_contents() or page.first_annot is not None)))
+    return PageAnalysis(texts, scans)
+
+
+def convert(source, output, target, options):
+    with pymupdf.open(source) as document:
+        analysis = analyze(document, options.ocr_mode == "always")
+        use_ocr = options.ocr_mode != "off" and any(analysis.scans)
+        if use_ocr:
+            from app.ocr_resources import INSTALL_HINT, available
+
+            if not available():
+                raise ConversionError("OCR недоступен. " + INSTALL_HINT)
+            from app.ocr_worker import process_pdf
+
+            process_pdf(document, analysis, output, target, options.ocr_language, options.ocr_profile)
+        elif not any(analysis.texts):
+            raise ConversionError("В PDF нет текстового слоя. Включите OCR для распознавания скана.")
+        elif target == "txt":
+            output.write_text("\n\n".join(analysis.texts), encoding="utf-8")
+        else:
+            from app.pdf_word_worker import convert_document
+
+            convert_document(document, output)
+    return [output]

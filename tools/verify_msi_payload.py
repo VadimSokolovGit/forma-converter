@@ -60,8 +60,14 @@ def main():
         work = Path(temporary)
         cabinet = work / "webview.cab"
         extract_stream(arguments.package, "webview.cab", cabinet)
-        subprocess.run(["expand.exe", "-F:*", str(cabinet), str(work)], check=True, stdout=subprocess.DEVNULL)
-        payload = work / "WebviewOfflineFile"
+        extracted = work / "extracted"
+        extracted.mkdir()
+        subprocess.run(
+            ["expand.exe", str(cabinet), "-F:*", str(extracted)], check=True, stdout=subprocess.DEVNULL
+        )
+        files = list(extracted.iterdir())
+        assert len(files) == 1 and files[0].is_file(), "Unexpected WebView2 cabinet members"
+        payload = files[0]
         with payload.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         assert digest == manifest["sha256"], "Embedded WebView2 hash mismatch"

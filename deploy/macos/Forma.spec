@@ -22,7 +22,9 @@ for package in ('webview', 'imageio_ffmpeg', 'pillow_heif', 'pypdfium2_raw', 'pd
     binaries += package_binaries
     imports += package_imports
 imports += collect_submodules('PIL')
-imports += collect_submodules('app.converters')
+imports += ['app.converters.' + name for name in
+            ('images', 'pdf', 'ocr', 'pdf_word', 'data', 'media', 'office',
+             'archives', 'markup', 'ebooks')]
 imports += ['app.conversion_worker', 'app.ocr_worker', 'app.pdf_word_worker', 'app.pdf_text']
 analysis = Analysis([str(root / 'src/backend/desktop.py')],
     pathex=[str(root / 'src/backend')], binaries=binaries, datas=datas, hiddenimports=imports,

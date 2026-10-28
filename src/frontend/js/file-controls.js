@@ -44,6 +44,7 @@ export function createFilesController(state, renderTargets, setAccept) {
       if (slot.dataset.presentation === signature) return;
       slot.dataset.presentation = signature;
       slot.dataset.status = presentation.status;
+      slot.hidden = presentation.status === 'selected';
       slot.title = [presentation.label, presentation.description].filter(Boolean).join(' · ');
       slot.replaceChildren();
       const label = document.createElement('span'); label.className = 'input-state-label';

@@ -14,14 +14,26 @@ from PyInstaller.archive.readers import CArchiveReader
 
 
 def main():
-    path = ROOT.parent / "Установщик/Forma-Setup-1.2.17-x64.msi"
+    path = ROOT.parent / "Установщик/Forma-Setup-1.2.18-x64.msi"
     database = msilib.OpenDatabase(str(path), msilib.MSIDBOPEN_READONLY)
     rows = values(
         database, "SELECT `Root`, `Key`, `Name`, `Value`, `Component_` FROM `Registry`"
     )
     shell = [r for r in rows if r[4] == "FormaShellIntegration"]
-    assert len(shell) == 15, shell
+    assert len(shell) == 16, shell
     assert all(r[0] == "1" and r[1].startswith("Software\\Classes\\") for r in shell)
+    openwith = [r for r in rows if r[4] == "FormaOpenWith"]
+    assert openwith and all(r[0] == "1" for r in openwith)
+    assert not any("UserChoice" in r[1] for r in openwith)
+    assert any(
+        r[1].endswith(r"Applications\Forma.exe") and r[2] == "FriendlyAppName"
+        for r in openwith
+    )
+    assert any(
+        r[1] == r"Software\Classes\.docx\OpenWithProgids" and r[2] == "Forma.File"
+        for r in openwith
+    )
+    assert not any(r[1] == r"Software\Classes\.docx" for r in openwith)
     commands = [r[3] for r in shell if r[1].endswith("\\command")]
     assert len(commands) == 4 and all(' -- "%1"' in command for command in commands)
     file_ids = {row[0] for row in values(database, "SELECT `File` FROM `File`")}
@@ -43,6 +55,8 @@ def main():
             {
                 "passed": True,
                 "registry_rows": len(shell),
+                "openwith_rows": len(openwith),
+                "docx_openwith": True,
                 "commands": len(commands),
                 "scope": "HKCU",
                 "feature": links[0][0],

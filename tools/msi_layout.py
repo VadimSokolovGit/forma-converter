@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from installer_layout import inventory
-from shell_integrations import windows_entries
+from shell_integrations import windows_entries, windows_openwith_entries
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = "http://wixtoolset.org/schemas/v4/wxs"
@@ -372,6 +372,31 @@ def generate(version: str, test: bool):
         node(
             package.find(f"{{{NS}}}Feature"), "ComponentRef", Id="FormaShellIntegration"
         )
+    if not test:
+        import sys
+
+        sys.path.insert(0, str(ROOT / "src/backend"))
+        from app.inspection import SUPPORTED_INPUTS
+
+        openwith = node(
+            install,
+            "Component",
+            Id="FormaOpenWith",
+            Guid="02825A09-A5A5-4FEC-B311-F578A93EE305",
+            Bitness="always64",
+        )
+        for index, (key, name, value) in enumerate(
+            windows_openwith_entries(
+                "[#" + file_ids["Forma.exe"] + "]", SUPPORTED_INPUTS
+            )
+        ):
+            attributes = {"Root": "HKCU", "Key": key, "Value": value, "Type": "string"}
+            if name is not None:
+                attributes["Name"] = name
+            if index == 0:
+                attributes["KeyPath"] = "yes"
+            node(openwith, "RegistryValue", **attributes)
+        node(package.find(f"{{{NS}}}Feature"), "ComponentRef", Id="FormaOpenWith")
     if not test:
         icon = ROOT / "src/frontend/assets/forma.ico"
         node(package, "Icon", Id="FormaIcon", SourceFile=icon)

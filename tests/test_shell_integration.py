@@ -8,7 +8,7 @@ from forma_desktop.inputs import InputService
 from forma_desktop.shell_intake import drain, enqueue
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from shell_integrations import mac_info, windows_entries
+from shell_integrations import mac_info, windows_entries, windows_openwith_entries
 
 
 def mature(folder):
@@ -82,3 +82,16 @@ def test_native_cocoa_policy_is_scoped_to_desktop(client, monkeypatch):
     monkeypatch.setenv("FORMA_DESKTOP", "1")
     monkeypatch.setattr(sys, "platform", "win32")
     assert "'unsafe-eval'" not in client.get("/").headers["content-security-policy"]
+
+
+def test_openwith_adds_candidates_without_changing_defaults():
+    rows = windows_openwith_entries("[#FormaExecutable]", ["docx", "pdf", "png"])
+    assert (
+        "Software\\Classes\\Applications\\Forma.exe",
+        "FriendlyAppName",
+        "Forma",
+    ) in rows
+    assert ("Software\\Classes\\.docx\\OpenWithProgids", "Forma.File", "") in rows
+    assert not any(key.endswith(".docx") and name is None for key, name, _ in rows)
+    assert not any("UserChoice" in key for key, _, _ in rows)
+    assert len([value for key, name, value in rows if key.endswith("\\command")]) == 2

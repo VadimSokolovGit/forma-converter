@@ -1,8 +1,10 @@
 """HTTP-слой. За конвертацию отвечает JobStore, за форматы — formats.py."""
 
 import asyncio
+import os
 import re
 import shutil
+import sys
 from contextlib import asynccontextmanager, contextmanager, suppress
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -119,9 +121,16 @@ async def local_requests(request: Request, call_next):
         response.headers["Cache-Control"] = "no-cache"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
+    # WKWebView enforces CSP on pywebview's eval-based native bridge.
+    # Keep browser and Windows policies strict; allow this only in the local Cocoa app.
+    scripts = (
+        "'self' 'unsafe-eval'"
+        if sys.platform == "darwin" and os.environ.get("FORMA_DESKTOP") == "1"
+        else "'self'"
+    )
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; img-src 'self' blob: data:; style-src 'self'; "
-        "script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        f"script-src {scripts}; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     )
     return response
 

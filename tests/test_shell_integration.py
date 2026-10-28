@@ -69,3 +69,16 @@ def test_os_manifests_quote_paths_and_preserve_default_apps():
         "pdf",
         "photo",
     }
+
+
+def test_native_cocoa_policy_is_scoped_to_desktop(client, monkeypatch):
+    import sys
+
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setenv("FORMA_DESKTOP", "1")
+    assert "'unsafe-eval'" in client.get("/").headers["content-security-policy"]
+    monkeypatch.delenv("FORMA_DESKTOP")
+    assert "'unsafe-eval'" not in client.get("/").headers["content-security-policy"]
+    monkeypatch.setenv("FORMA_DESKTOP", "1")
+    monkeypatch.setattr(sys, "platform", "win32")
+    assert "'unsafe-eval'" not in client.get("/").headers["content-security-policy"]

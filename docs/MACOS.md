@@ -1,13 +1,13 @@
 # Forma для macOS
 
-27 октября 2026 года общий PKG прошёл реальную установку и восемь проверок установленного приложения на чистых Apple Silicon и Intel. [Отчёт CI](https://github.com/VadimSokolovGit/forma-converter/actions/runs/40579887104). [Пакеты и отчёты сборки](https://github.com/VadimSokolovGit/forma-converter/actions/runs/40572803014). Для обеих архитектур проверены семь конвертаций и настоящее окно Cocoa. Сборка на Windows не создаёт Mac-пакет.
+29 октября 2026 года общий PKG прошёл реальную установку и десять проверок установленного приложения на чистых Apple Silicon и Intel. [Отчёт CI](https://github.com/VadimSokolovGit/forma-converter/actions/runs/40766725503). [Пакеты и отчёты сборки](https://github.com/VadimSokolovGit/forma-converter/actions/runs/40766725503). Для обеих архитектур проверены семь конвертаций и настоящее окно Cocoa. Сборка на Windows не создаёт Mac-пакет.
 
 ## Простой установщик
 
-Один файл **Forma-Setup-1.2.17-macOS.pkg** подходит и для Apple Silicon, и для Intel.
+Один файл **Forma-Setup-1.2.19-macOS.pkg** подходит и для Apple Silicon, и для Intel.
 Архитектура выбирается автоматически. Приложение устанавливается в `/Applications/Forma.app`.
 
-1. Скачать PKG из [выпуска для macOS](https://github.com/VadimSokolovGit/forma-converter/releases/tag/macos-installer-v1.2.17).
+1. Скачать PKG из [выпуска для macOS](https://github.com/VadimSokolovGit/forma-converter/releases/tag/macos-installer-v1.2.19).
 2. Открыть PKG двойным щелчком.
 3. Нажать «Продолжить» → «Установить», при запросе подтвердить установку паролем Mac.
 4. Запустить Forma из папки «Программы».

@@ -82,7 +82,19 @@ def convert_many(items, target, options, on_progress):
                             fractions[position] = max(fractions[position], min(1.0, max(0.0, fraction)))
                         on_progress({**value, "index": position, "overall": sum(fractions) / len(items)})
 
-                paths = _convert_group([items[index] for index in indices], target, options, progress)
+                grouped_options = (
+                    options.model_copy(
+                        update={
+                            "input_rotations": [
+                                options.input_rotations[index] if index < len(options.input_rotations) else 0
+                                for index in indices
+                            ]
+                        }
+                    )
+                    if options.input_rotations
+                    else options
+                )
+                paths = _convert_group([items[index] for index in indices], target, grouped_options, progress)
                 with progress_lock:
                     failures.extend(
                         {**item, "index": indices[item["index"]]} for item in getattr(paths, "failures", [])

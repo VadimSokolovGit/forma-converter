@@ -89,7 +89,7 @@ export function createHistoryController(state, renderTargets, showView, currentO
       const job = await api.convert(
         submitted.map((item) => item.file),
         state.target,
-        currentOptions()
+          { ...currentOptions(), input_rotations: submitted.map((item) => item.rotation || 0) }
       );
       state.active = job.id;
       trackJob(job, submitted);

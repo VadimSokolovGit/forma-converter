@@ -27,8 +27,10 @@ def worker_command(source: Path, output: Path, target: str, options: Options) ->
         options.ocr_language,
         options.ocr_mode,
     ]
-    if options.ocr_profile != "quality":
+    if options.ocr_profile != "quality" or options.rotation:
         command.append(options.ocr_profile)
+    if options.rotation:
+        command.append(str(options.rotation))
     return command
 
 
@@ -51,6 +53,7 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
                         str(source.resolve()), str(output.resolve()), target,
                         options.ocr_language, options.ocr_mode,
                         options.ocr_profile,
+                        *([options.rotation] if options.rotation else []),
                     )
                     if code:
                         raise ConversionError("OCR не смог обработать файл.")

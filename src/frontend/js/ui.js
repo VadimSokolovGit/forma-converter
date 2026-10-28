@@ -1,6 +1,7 @@
 import { durationText, inputRecords, progressPresentation } from './input-progress.js';
 /** Небольшие функции отображения. Имена загруженных файлов всегда экранируются. */
 const paths = {
+  rotate: '<path d="M20 7v5h-5m5 0a8 8 0 1 0-2 6M20 3v4h-4"/>',
   convert: '<path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4 4-4-4 4-4"/>',
   history: '<path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7M12 7v5l3 2"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',

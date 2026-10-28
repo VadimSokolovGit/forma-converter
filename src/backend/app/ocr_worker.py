@@ -206,12 +206,18 @@ def process_pdf(pdf, analysis, output, target, language, profile="quality"):
         os.chdir(previous_directory)
 
 
-def process(source: Path, output: Path, target: str, language: str, mode: str, profile="quality") -> dict:
+def process(
+    source: Path, output: Path, target: str, language: str, mode: str, profile="quality", rotation=0
+) -> dict:
+    from app.converters.input_rotation import rotate_frames
+
+    rotation = int(rotation)
     if (
         target not in ("txt", "docx")
         or language not in ("rus", "eng", "rus+eng")
         or mode not in ("auto", "always", "off")
         or profile not in ("quality", "fast")
+        or rotation not in (0, 90, 180, 270)
     ):
         raise OcrError("Недопустимый формат, язык или режим OCR.")
     if profile == "fast":
@@ -231,7 +237,7 @@ def process(source: Path, output: Path, target: str, language: str, mode: str, p
     recognizer = None
     frames = []
     try:
-        frames = load_frames(source, all_frames=True)
+        frames = rotate_frames(load_frames(source, all_frames=True), rotation)
         recognizer = Recognizer(language, profile)
         documents, texts = [], []
         for index, frame in enumerate(frames):
@@ -253,11 +259,13 @@ def process(source: Path, output: Path, target: str, language: str, mode: str, p
         os.chdir(previous_directory)
 
 
-def main(source: str, output: str, target: str, language: str, mode: str, profile="quality") -> int:
+def main(
+    source: str, output: str, target: str, language: str, mode: str, profile="quality", rotation=0
+) -> int:
     destination = Path(output)
     status = destination.with_suffix(destination.suffix + ".ocr.json")
     try:
-        result = process(Path(source), destination, target, language, mode, profile)
+        result = process(Path(source), destination, target, language, mode, profile, rotation)
     except Exception as exc:
         logger.exception("OCR worker failed")
         result = {

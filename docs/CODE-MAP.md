@@ -118,3 +118,7 @@ Options.operation отделяет конвертацию от compress/pack/ext
 ## Цвет и метаданные фотографий
 
 `app/converters/photo_settings.py` управляет ICC через Pillow/LittleCMS и переносом стандартных EXIF. `images.py` применяет настройки при экспорте, `preview.py` готовит sRGB-предпросмотр. [Политика метаданных и ограничения](PHOTO-SETTINGS.md).
+
+## Карточки файлов
+
+`js/file-card.js` — разметка карточки; `js/file-rotation.js` — поворот предпросмотра. Файлы и их порядок управляются `file-controls.js`; серверный `converters/input_rotation.py` применяет угол без изменения исходника. [Интерфейс и проверки](FILE-GRID.md).

@@ -20,6 +20,7 @@
     <script type="module" src="/js/app.js"></script>
   <link rel="stylesheet" href="/styles/compression.css" />
 <link rel="stylesheet" href="/styles/pdf-editor.css" />
+<link rel="stylesheet" href="/styles/file-grid.css" />
 </head>
   <body class="converter-open">
     <header class="app-header">
@@ -64,12 +65,14 @@
             <p class="field-help" id="desktop-saving-hint" hidden></p>
             <p id="upload-error" class="job-error upload-error" role="alert" hidden></p>
             <input type="file" id="file-input" multiple hidden />
+            <div id="file-area" class="file-area">
             <button id="drop-zone" class="drop-zone" type="button">
               <span class="upload-art" data-icon="upload"></span><strong>Перетащите файлы сюда</strong>
               <span>или <em>выберите на компьютере</em></span
               ><small id="upload-limits">До 100 МБ на файл · до 500 МБ за раз</small>
             </button>
-            <div id="file-list" class="file-list" aria-label="Выбранные файлы"></div>
+            <div id="file-list" class="file-list" role="list" aria-label="Выбранные файлы"></div>
+            </div>
             <div class="upload-bottom">
               <span data-icon="lock"></span><span>Обрабатываются на вашем компьютере</span
               ><button id="clear-files" class="text-button" hidden>Очистить</button>

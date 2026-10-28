@@ -110,8 +110,10 @@ def save_image(image: Image.Image, output: Path, target: str, options: Options) 
 
 
 def convert(source: Path, output: Path, target: str, options: Options) -> list[Path]:
+    from app.converters.input_rotation import rotate_frames
+
     preserve_frames = target in ("gif", "webp", "tiff", "pdf")
-    frames = load_frames(source, all_frames=preserve_frames)
+    frames = rotate_frames(load_frames(source, all_frames=preserve_frames), options.rotation)
     if options.max_side:
         frames = [fit(frame, options.max_side) for frame in frames]
     try:

@@ -1,0 +1,109 @@
+/* Files stay inside one drop surface; only the add tile opens the picker. */
+.upload-panel .file-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 240px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+.file-area.dragging { border-color: var(--accent); background: var(--subtle); }
+.file-area .drop-zone {
+  width: 100%;
+  min-height: 240px;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.file-area .file-list:empty { display: none; }
+.upload-panel .file-area.has-files {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+.file-area.has-files .drop-zone.compact {
+  flex: none;
+  order: 1;
+  height: auto;
+  min-height: 52px;
+  padding: 10px;
+  border: 1px dashed var(--border);
+}
+.file-area.has-files .drop-zone > span:not(.upload-art) { display: none; }
+.file-area.has-files .drop-zone:disabled { opacity: .5; cursor: default; }
+.file-area .file-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  max-height: min(62vh, 720px);
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+}
+.file-area .file-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 44px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: grab;
+}
+.file-area .file-row.is-dragging { opacity: .45; cursor: grabbing; }
+.file-area .file-row.drop-before { border-left: 3px solid var(--accent); }
+.file-area .file-row.drop-after { border-right: 3px solid var(--accent); }
+.file-rotation-badge { position: absolute; left: 12px; top: 44px; font-size: 12px; color: var(--text); background: var(--surface); border-radius: 4px; padding: 2px 4px; pointer-events: none; }
+.file-area .file-actions { transition: opacity 120ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .file-area .file-actions { opacity: 0; }
+  .file-area .file-row:hover .file-actions, .file-area .file-row:focus-within .file-actions { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .file-area .file-actions { transition: none; } }
+.file-area .file-thumbnail {
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  flex: 1 1 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--background);
+}
+.file-area .file-thumbnail img { object-fit: contain; }
+.file-area .file-thumbnail svg { width: 28px; height: 28px; }
+.file-area .file-info { flex: none; }
+.file-area .file-info strong { font-size: 13px; }
+.file-area .file-info small { margin-top: 3px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-area .input-state { margin-top: 4px; gap: 0; font-size: 12px; }
+.file-area .input-state-detail {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+}
+.file-area .file-actions {
+  position: absolute;
+  inset: 4px 4px auto;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.file-area .file-actions .icon-button { width: 32px; height: 32px; }
+@media (min-width: 1280px) {
+  .upload-panel .file-area:not(.has-files) { display: flex; }
+  .upload-panel .file-area:not(.has-files) .drop-zone { height: auto; }
+}
+@media (max-width: 679px) {
+  .upload-panel .file-area.has-files { padding: 10px; }
+  .file-area .file-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); gap: 8px; }
+  .file-area .file-row { padding: 40px 8px 8px; gap: 4px; }
+}

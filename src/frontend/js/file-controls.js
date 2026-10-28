@@ -4,11 +4,24 @@ import { desktop } from './desktop.js';
 import { showPreview } from './previews.js';
 import { prepareFile } from './file-inspection.js';
 import { PreviewQueue } from './preview-queue.js';
+import { rotatePreview } from './file-rotation.js';
 import { inputRecords, progressPresentation } from './input-progress.js';
-import { escape, extension, fileClass, icon, size, toast } from './ui.js';
+import { extension, size, toast } from './ui.js';
+import { fileCard } from './file-card.js';
 const $ = (selector) => document.querySelector(selector);
 export function createFilesController(state, renderTargets, setAccept) {
   const pendingFiles = [];
+  let draggingItem = null;
+  async function refreshRotation(item) {
+    const angle = item.rotation || 0;
+    const data = item.previewData;
+    try {
+      const rotated = await rotatePreview(data, angle);
+      if (!state.files.includes(item) || angle !== (item.rotation || 0) || data !== item.previewData) return;
+      item.rotatedPreview = rotated;
+      if (!draggingItem) renderFiles();
+    } catch { toast('Не удалось повернуть миниатюру. Поворот файла сохранён для конвертации.'); }
+  }
   window.addEventListener('forma:catalogready', () => {
     if (pendingFiles.length) addFiles(pendingFiles.splice(0));
   });
@@ -31,6 +44,7 @@ export function createFilesController(state, renderTargets, setAccept) {
       if (slot.dataset.presentation === signature) return;
       slot.dataset.presentation = signature;
       slot.dataset.status = presentation.status;
+      slot.title = [presentation.label, presentation.description].filter(Boolean).join(' · ');
       slot.replaceChildren();
       const label = document.createElement('span'); label.className = 'input-state-label';
       label.textContent = presentation.label + (presentation.percent != null ? ` · ${presentation.percent}%` : '');
@@ -46,25 +60,28 @@ export function createFilesController(state, renderTargets, setAccept) {
     item.previewData = data;
     item.preview = data?.pages[0]?.image;
     item.previewError = error;
-    renderFiles();
+    if (item.rotation) refreshRotation(item);
+    else if (!draggingItem) renderFiles();
   }, (item) => state.files.includes(item));
+  function canRotate(item) {
+    const ext = extension(item.file.name);
+    return ext === 'pdf' || state.catalog?.groups.find((group) => group.id === 'images').extensions.includes(ext);
+  }
   function renderFiles() {
     $('#file-counter').textContent = state.files.length
       ? `${state.files.length} / 20 · ${size(state.files.reduce((sum, item) => sum + item.file.size, 0))}`
       : 'До 20 файлов';
     $('#clear-files').hidden = !state.files.length;
     $('#drop-zone').classList.toggle('compact', Boolean(state.files.length));
-    $('#file-list').innerHTML = state.files
-      .map(
-        (item, index) =>
-          `<div class="file-row"><button type="button" class="file-thumbnail ${fileClass(extension(item.file.name))}" data-preview-input="${index}" ${item.preview ? '' : 'disabled'} aria-label="Предпросмотр ${escape(item.file.name)}">${item.preview ? `<img src="${item.preview}" alt="">` : icon('document')}</button><div class="file-info"><strong title="${escape(item.file.name)}">${escape(item.file.name)}</strong><small>${extension(item.file.name).toUpperCase()} · ${size(item.file.size)}${item.previewData?.kind === 'pdf' ? ` · ${item.previewData.page_count} стр.` : item.previewData ? ` · ${item.previewData.pages[0].width} × ${item.previewData.pages[0].height} px` : ''}</small>${item.previewLoading ? '<small role="status">Готовим миниатюру…</small>' : ''}${item.previewError ? `<small class="preview-unavailable" title="${escape(item.previewError)}">Предпросмотр недоступен</small>` : ''}<div class="input-state" data-input-state="${index}"></div></div><div class="file-actions"><button class="icon-button" data-move="${index}" data-direction="-1" ${index === 0 ? 'disabled' : ''} aria-label="Переместить выше">${icon('up')}</button><button class="icon-button" data-move="${index}" data-direction="1" ${index === state.files.length - 1 ? 'disabled' : ''} aria-label="Переместить ниже">${icon('down')}</button><button class="icon-button" data-remove="${index}" aria-label="Убрать файл ${escape(item.file.name)}">${icon('close')}</button></div></div>`
-      )
-      .join('');
+    $('#file-area').classList.toggle('has-files', Boolean(state.files.length));
+    $('#drop-zone strong').textContent = state.files.length ? 'Добавить файлы' : 'Перетащите файлы сюда';
+    $('#drop-zone').disabled = state.files.length >= 20;
+    $('#file-list').innerHTML = state.files.map((item, index) => fileCard(item, index, state.files.length, canRotate(item))).join('');
     $('#file-list').querySelectorAll('[data-preview-input]').forEach((button) =>
-      button.addEventListener('click', () => {
+      button.addEventListener('click', async () => {
         const item = state.files[Number(button.dataset.previewInput)];
-        if (item?.previewData) showPreview(item.file.name, item.previewData,
-          (page, zoom) => api.preview(item.file, undefined, page, zoom));
+        if (item?.previewData) showPreview(item.file.name, await rotatePreview(item.previewData, item.rotation || 0),
+          async (page, zoom) => rotatePreview(await api.preview(item.file, undefined, page, zoom), item.rotation || 0));
       })
     );
     $('#file-list')
@@ -88,6 +105,14 @@ export function createFilesController(state, renderTargets, setAccept) {
           renderFiles();
         })
       );
+    $('#file-list').querySelectorAll('[data-rotate]').forEach((button) => button.addEventListener('click', () => {
+      const item = state.files[Number(button.dataset.rotate)];
+      item.rotation = ((item.rotation || 0) + 90) % 360;
+      item.rotatedPreview = null;
+      renderFiles();
+      if (item.previewData) refreshRotation(item);
+      requestAnimationFrame(() => $('#file-list').querySelector(`[data-rotate="${state.files.indexOf(item)}"]`)?.focus({ preventScroll: true }));
+    }));
     paintProgress();
     renderTargets();
   }
@@ -162,6 +187,49 @@ export function createFilesController(state, renderTargets, setAccept) {
   }
   window.addEventListener('forma:nativefiles', (event) => receiveNative(event.detail));
   $('#drop-zone').addEventListener('click', chooseFiles);
+  const fileList = $('#file-list');
+  fileList.addEventListener('dragstart', (event) => {
+    const card = event.target.closest('[data-file-index]');
+    if (!card || event.target.closest('.file-actions')) { event.preventDefault(); return; }
+    draggingItem = state.files[Number(card.dataset.fileIndex)];
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('application/x-forma-file', card.dataset.fileIndex);
+    card.classList.add('is-dragging');
+  });
+  fileList.addEventListener('dragover', (event) => {
+    if (!draggingItem) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.dataTransfer.dropEffect = 'move';
+    fileList.querySelectorAll('.drop-before, .drop-after').forEach((card) => card.classList.remove('drop-before', 'drop-after'));
+    const card = event.target.closest('[data-file-index]');
+    if (card && state.files[Number(card.dataset.fileIndex)] !== draggingItem) {
+      const rect = card.getBoundingClientRect();
+      card.classList.add(event.clientX < rect.x + rect.width / 2 ? 'drop-before' : 'drop-after');
+    }
+  });
+  fileList.addEventListener('drop', (event) => {
+    if (!draggingItem) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const card = event.target.closest('[data-file-index]');
+    if (card) {
+      const target = state.files[Number(card.dataset.fileIndex)];
+      const after = card.classList.contains('drop-after');
+      if (target !== draggingItem) {
+        state.files.splice(state.files.indexOf(draggingItem), 1);
+        state.files.splice(state.files.indexOf(target) + Number(after), 0, draggingItem);
+      }
+    }
+    draggingItem = null;
+    $('#file-area').classList.remove('dragging');
+    renderFiles();
+  });
+  fileList.addEventListener('dragend', () => {
+    draggingItem = null;
+    $('#file-area').classList.remove('dragging');
+    renderFiles();
+  });
   $('#sheet-mode').addEventListener('change', renderTargets);
   $('#ocr-mode').addEventListener('change', renderTargets);
   $('#video-mode').addEventListener('change', renderTargets);
@@ -170,7 +238,7 @@ export function createFilesController(state, renderTargets, setAccept) {
     event.target.value = '';
     setAccept();
   });
-  const dropZone = $('#drop-zone');
+  const dropZone = $('#file-area');
   ['dragenter', 'dragover'].forEach((event) =>
     dropZone.addEventListener(event, (e) => {
       e.preventDefault();

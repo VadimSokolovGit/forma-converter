@@ -9,6 +9,8 @@ class PdfPageEdit(BaseModel):
 
 
 class Options(BaseModel):
+    input_rotations: list[Literal[0, 90, 180, 270]] = Field(default_factory=list, max_length=20)
+    rotation: Literal[0, 90, 180, 270] = 0
     operation: Literal["convert", "compress", "pack", "extract", "pdfedit"] = "convert"
     pdf_pages: list[PdfPageEdit] | None = Field(default=None, max_length=2000)
     pdf_split: bool = False

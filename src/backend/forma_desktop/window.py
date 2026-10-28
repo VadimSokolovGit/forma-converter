@@ -83,6 +83,8 @@ def create_window(server, storage, icon):
         from webview.dom import DOMEventHandler
 
         def dropped(event):
+            if not event.get("dataTransfer", {}).get("files"):
+                return  # Reordering cards is handled entirely by the frontend.
             paths = [item["pywebviewFullPath"] for item in event.get("dataTransfer", {}).get("files", [])
                      if item.get("pywebviewFullPath")]
             payload = inputs.register(paths) if paths else {
@@ -91,7 +93,7 @@ def create_window(server, storage, icon):
             window.evaluate_js("window.dispatchEvent(new CustomEvent('forma:nativefiles', {detail: "
                                + json.dumps(payload, ensure_ascii=True) + "}));")
 
-        window.dom.get_element("#drop-zone").on("drop", DOMEventHandler(dropped, prevent_default=True))
+        window.dom.get_element("#file-area").on("drop", DOMEventHandler(dropped, prevent_default=True))
 
     window.events.loaded += wire_drop
     window.events.before_show += lambda: dark_titlebar(window)

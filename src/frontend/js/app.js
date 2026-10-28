@@ -19,7 +19,6 @@ const state = {
   presets: [],
   preset: '',
   files: [],
-  category: 'all',
   target: 'pdf',
   pdfFormatChosen: false,
   active: null,
@@ -80,38 +79,12 @@ document
   .querySelectorAll('[data-view]')
   .forEach((el) => el.addEventListener('click', () => showView(el.dataset.view)));
 
-function renderCategories() {
-  $('#categories').innerHTML = [{ id: 'all', name: 'Все файлы' }, ...state.catalog.groups]
-    .map(
-      (group) =>
-        `<button type="button" data-category="${group.id}" aria-pressed="${group.id === state.category}" title="Тип файлов: ${group.name}" class="category ${group.id === state.category ? 'selected' : ''}">${icon(categoryIcons[group.id])}${group.name}</button>`
-    )
-    .join('');
-  $('#categories')
-    .querySelectorAll('button')
-    .forEach((button) =>
-      button.addEventListener('click', () => {
-        state.category = button.dataset.category;
-        state.pdfFormatChosen = false;
-        renderCategories();
-        setAccept();
-        renderTargets();
-      })
-    );
-}
-
 function setAccept(extensions) {
   if (!state.catalog) return;
-  const group = state.catalog.groups.find((group) => group.id === state.category);
-  const accepted = extensions || (group ? group.extensions : Object.keys(state.catalog.conversions));
+  const accepted = extensions || Object.keys(state.catalog.conversions);
   $('#file-input').accept = accepted.map((ext) => `.${ext}`).join(',');
-  $('#upload-heading').textContent = group?.name || 'Файлы';
-  $('#accepted-formats').textContent = group
-    ? `${accepted
-        .slice(0, 5)
-        .map((ext) => ext.toUpperCase())
-        .join(' · ')}${accepted.length > 5 ? ' и другие' : ''}`
-    : `${accepted.length} поддерживаемых расширений`;
+  $('#upload-heading').textContent = 'Файлы';
+  $('#accepted-formats').textContent = `${accepted.length} поддерживаемых расширений`;
 }
 
 const { renderFiles, addFiles, trackJob, updateProgress } = createFilesController(state, renderTargets, setAccept);
@@ -127,7 +100,7 @@ function renderTargets() {
   if (!state.catalog) return;
   const sources = state.files.map((item) => extension(item.file.name));
   const selectedPreset = allPresets().find((item) => item.id === state.preset);
-  const targets = targetOptions(state.catalog, sources, selectedPreset && !sources.length ? 'all' : state.category);
+  const targets = targetOptions(state.catalog, sources);
   if (selectedPreset && presetAvailable(selectedPreset, state.catalog, sources) &&
       sources.length && !targets.some((item) => item.extension === selectedPreset.target) &&
       sources.every((source) => ['images', 'video'].some((id) =>
@@ -138,9 +111,9 @@ function renderTargets() {
     const video = state.catalog.groups.find((group) => group.id === 'video').extensions;
     const audio = state.catalog.groups.find((group) => group.id === 'audio').extensions;
     const preferred =
-      state.category === 'video' || (sources.length && sources.every((source) => video.includes(source)))
+      sources.length && sources.every((source) => video.includes(source))
         ? ['mp4', 'webm', 'mov', 'mkv', 'mp3']
-        : state.category === 'audio' || (sources.length && sources.every((source) => audio.includes(source)))
+        : sources.length && sources.every((source) => audio.includes(source))
           ? ['mp3', 'm4a', 'wav', 'flac']
           : ['pdf', 'docx', 'xlsx', 'jpg', 'png'];
     state.target =
@@ -270,7 +243,7 @@ function renderTargets() {
     !sources.length ||
     !targets.some((item) => item.extension === state.target && item.available);
   $('#convert-button > span:first-child').textContent = state.busy ? 'Обработка…' : 'Конвертировать';
-  pdfEditor.update(state.files.map(item => item.file), state.target, state.activeJob, state.category === "pdf" || state.pdfFormatChosen || Boolean(state.preset));
+  pdfEditor.update(state.files.map(item => item.file), state.target, state.activeJob, state.pdfFormatChosen || Boolean(state.preset));
 }
 
 // Reserve the bar's actual height, including caption wrapping and system font scaling.
@@ -301,7 +274,7 @@ const { allPresets, currentOptions, renderPresets } = createPresetControls(state
 
 const { refreshHistory, renderActive, pollJob } = createHistoryController(state, renderTargets, showView, currentOptions, trackJob, updateProgress);
 
-createShellIntake({state, addFiles, renderTargets, showView, resetCategory: () => { state.category = "all"; renderCategories(); setAccept(); }});
+createShellIntake({state, addFiles, renderTargets, showView, resetCategory: () => setAccept()});
 
 function renderFormats() {
   const query = $('#format-search').value.toLowerCase().trim().replace(/^\./, '');
@@ -326,7 +299,6 @@ async function initialize() {
     const extensions = Object.keys(state.catalog.conversions).length;
     const routes = Object.values(state.catalog.conversions).reduce((sum, targets) => sum + targets.length, 0);
     $('#format-summary').textContent = `Расширений: ${extensions} · Направлений конвертации: ${routes}`;
-    renderCategories();
     setAccept();
     renderTargets();
     renderFormats();

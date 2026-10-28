@@ -45,12 +45,8 @@ async function main() {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(ready.url);
     await page.waitForFunction(() => document.querySelector('#target-format').options.length > 4);
-    let fileChooser = false;
-    page.on('filechooser', () => { fileChooser = true; });
-    await page.getByRole('button', { name: 'Видео', exact: true }).click();
-    await page.waitForTimeout(100);
-    assert.equal(fileChooser, false);
-    checks.push('Category buttons filter formats without opening a file picker');
+    assert.equal(await page.locator('#categories').count(), 0);
+    checks.push('Input categories removed; actual files determine compatible formats');
 
     await page.locator('#file-input').setInputFiles(path.join(ready.fixtures, 'six.pdf'));
     await chooseFormat(page, 'png');

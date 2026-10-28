@@ -101,3 +101,12 @@ arm64 и Intel. `tools/test_macos.py` проверяет собранное пр
 и `forma_desktop/{bridge,window,instance}.py`.
 
 Общий установщик Mac: `tools/package_macos.py` создаёт Distribution XML и PKG, `deploy/macos/installer` содержит приветствие/завершение, `tools/test_macos_installer.py` проверяет фактическую установку на чистых Mac.
+
+## Инструменты и сжатие (1.2.15)
+
+Options.operation отделяет конвертацию от compress/pack/extract. compression.py реализует операции через Pillow, pypdf, FFmpeg, py7zr и стандартные архивные библиотеки. compression-controls.js — отдельный интерфейс; очередь, отмена, история и публикация результатов общие. Новые инструменты добавляются секциями data-view.
+
+
+## Редактор страниц PDF (1.2.16)
+
+Под конвертером доступен редактор страниц и создание поискового PDF. [Описание]( PDF-EDITOR.md ).

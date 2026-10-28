@@ -8,6 +8,8 @@ from PyInstaller.config import CONF
 from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 root = Path(SPECPATH).resolve().parents[1]
+import sys
+sys.path.insert(0, str(root / 'tools'))
 version = tomllib.loads((root / 'src/backend/pyproject.toml').read_text('utf-8'))['project']['version']
 datas = [(str(root / 'src/frontend'), 'frontend'),
          (str(root / 'src/backend/resources'), 'resources')]
@@ -24,7 +26,7 @@ for package in ('webview', 'imageio_ffmpeg', 'pillow_heif', 'pypdfium2_raw', 'pd
 imports += collect_submodules('PIL')
 imports += ['app.converters.' + name for name in
             ('images', 'pdf', 'ocr', 'pdf_word', 'data', 'media', 'office',
-             'archives', 'markup', 'ebooks')]
+             'pdf_editor', 'compression', 'archives', 'markup', 'ebooks')]
 imports += ['app.conversion_worker', 'app.ocr_worker', 'app.pdf_word_worker', 'app.pdf_text']
 analysis = Analysis([str(root / 'src/backend/desktop.py')],
     pathex=[str(root / 'src/backend')], binaries=binaries, datas=datas, hiddenimports=imports,
@@ -45,6 +47,6 @@ app = BUNDLE(collection, name='Forma.app',
     icon=str(root / 'storage/build/macos/Forma.icns'),
     bundle_identifier='local.forma.converter', version=version,
     codesign_identity=identity,
-    info_plist={'CFBundleDisplayName': 'Forma', 'CFBundleShortVersionString': version,
+    info_plist={**__import__('shell_integrations').mac_info(), 'CFBundleDisplayName': 'Forma', 'CFBundleShortVersionString': version,
                 'LSMinimumSystemVersion': '15.0', 'NSHighResolutionCapable': True,
                 'NSPrincipalClass': 'NSApplication'})

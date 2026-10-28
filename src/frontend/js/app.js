@@ -1,3 +1,6 @@
+import { createShellIntake } from './shell-intake.js';
+import { createPdfEditor } from './pdf-editor.js';
+import './compression-controls.js';
 import { conversionWarnings, warningSummary } from './conversion-warnings.js';
 import { createFormatPicker } from './format-picker.js';
 import { presetAvailable } from './presets.js';
@@ -18,6 +21,7 @@ const state = {
   files: [],
   category: 'all',
   target: 'pdf',
+  pdfFormatChosen: false,
   active: null,
   activeJob: null,
   jobs: [],
@@ -60,6 +64,7 @@ const labels = {
 };
 
 mountIcons();
+const pdfEditor = createPdfEditor();
 
 function showView(view) {
   document.body.classList.toggle('converter-open', view === 'converter');
@@ -87,6 +92,7 @@ function renderCategories() {
     .forEach((button) =>
       button.addEventListener('click', () => {
         state.category = button.dataset.category;
+        state.pdfFormatChosen = false;
         renderCategories();
         setAccept();
         renderTargets();
@@ -108,7 +114,10 @@ function setAccept(extensions) {
     : `${accepted.length} поддерживаемых расширений`;
 }
 
-const { renderFiles, trackJob, updateProgress } = createFilesController(state, renderTargets, setAccept);
+const { renderFiles, addFiles, trackJob, updateProgress } = createFilesController(state, renderTargets, setAccept);
+$('#target-format').addEventListener('change', () => {
+  state.pdfFormatChosen = $('#target-format').value === 'pdf';
+}, {capture: true});
 const formatPicker = createFormatPicker((extension) => {
   $('#target-format').value = extension;
   $('#target-format').dispatchEvent(new Event('change'));
@@ -258,6 +267,7 @@ function renderTargets() {
     !sources.length ||
     !targets.some((item) => item.extension === state.target && item.available);
   $('#convert-button > span:first-child').textContent = state.busy ? 'Обработка…' : 'Конвертировать';
+  pdfEditor.update(state.files.map(item => item.file), state.target, state.activeJob, state.category === "pdf" || state.pdfFormatChosen || Boolean(state.preset));
 }
 
 // Reserve the bar's actual height, including caption wrapping and system font scaling.
@@ -287,6 +297,8 @@ function imageExtsForDpi() {
 const { allPresets, currentOptions, renderPresets } = createPresetControls(state, renderTargets);
 
 const { refreshHistory, renderActive, pollJob } = createHistoryController(state, renderTargets, showView, currentOptions, trackJob, updateProgress);
+
+createShellIntake({state, addFiles, renderTargets, showView, resetCategory: () => { state.category = "all"; renderCategories(); setAccept(); }});
 
 function renderFormats() {
   const query = $('#format-search').value.toLowerCase().trim().replace(/^\./, '');

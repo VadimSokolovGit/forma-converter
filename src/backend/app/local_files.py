@@ -25,8 +25,13 @@ def fingerprint(path):
     stat = path.stat()
     if not path.is_file():
         raise ConversionError("Выберите обычный файл, а не папку.")
-    return {"path": str(path.resolve()), "size": stat.st_size, "mtime": stat.st_mtime_ns,
-            "device": stat.st_dev, "inode": stat.st_ino}
+    return {
+        "path": str(path.resolve()),
+        "size": stat.st_size,
+        "mtime": stat.st_mtime_ns,
+        "device": stat.st_dev,
+        "inode": stat.st_ino,
+    }
 
 
 def validate_originals(records):
@@ -49,7 +54,11 @@ def check_admission(records, names, target, options, output_folder):
         limit = file_limit(extension)
         if not record["size"] or record["size"] > limit:
             raise ConversionError(f"«{name}»: допустим непустой файл до {limit // MIB} МБ для этого типа.")
-        if not engine_for(extension, target):
+        if options.operation != "convert":
+            from app.converters.compression import validate
+
+            validate(extension, target, options)
+        elif not engine_for(extension, target):
             raise ConversionError(f"Преобразование {extension.upper()} → {target.upper()} не поддерживается.")
         total += record["size"]
     if total > 64 * GIB:

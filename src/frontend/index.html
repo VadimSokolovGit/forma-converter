@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f1117" />
     <meta name="color-scheme" content="light dark" />
-    <title>Forma — конвертер файлов</title>
+    <title>Forma — инструменты для файлов</title>
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
     <link rel="stylesheet" href="/styles/layout.css" />
     <link rel="stylesheet" href="/styles/appearance.css" />
@@ -18,14 +18,17 @@
     <link rel="stylesheet" href="/styles/adaptive.css" />
     <script src="/js/theme.js"></script>
     <script type="module" src="/js/app.js"></script>
-  </head>
+  <link rel="stylesheet" href="/styles/compression.css" />
+<link rel="stylesheet" href="/styles/pdf-editor.css" />
+</head>
   <body class="converter-open">
     <header class="app-header">
       <a class="brand" href="/" aria-label="Forma — главная"
         ><img src="/assets/logo.svg" alt="" width="28" height="28" />Forma</a
       >
       <nav aria-label="Основная навигация">
-        <button class="nav-item active" data-view="converter">Конвертер</button>
+        <button class="nav-item active" data-view="converter">Конвертация</button>
+        <button class="nav-item" data-view="compression">Сжатие и архивы</button>
         <button class="nav-item" data-view="history">
           История <span id="history-count" class="nav-count">0</span>
         </button>
@@ -46,6 +49,7 @@
           </div>
 
         </div>
+        <button id="pdf-editor-jump" class="text-button" type="button" hidden>Редактор страниц PDF ниже ↓</button>
         <p id="job-announcement" class="sr-only" role="status"></p>
         <div class="category-bar" id="categories" aria-label="Тип файлов"></div>
         <section id="active-job" class="active-job panel" hidden tabindex="-1" aria-label="Текущее задание"></section>
@@ -255,6 +259,25 @@
             </button>
           </div>
         </div>
+        <section id="pdf-editor" class="panel pdf-editor" aria-labelledby="pdf-editor-heading" hidden>
+          <div class="pdf-editor-heading"><div><h2 id="pdf-editor-heading" tabindex="-1">Редактор страниц PDF</h2><p>Поворот, порядок и выбор страниц. Изменения сохраняются в новую копию.</p></div><button id="pdf-editor-pick" type="button" class="secondary-button">Открыть PDF</button><input id="pdf-editor-file" type="file" accept="application/pdf,.pdf" hidden /></div>
+          <label class="field-label" for="pdf-editor-source">Документ</label><select id="pdf-editor-source" aria-label="Документ для редактирования"></select>
+          <div id="pdf-editor-ready-row" class="pdf-range" hidden><label for="pdf-editor-ready">Готовые PDF</label><select id="pdf-editor-ready"></select><button id="pdf-editor-ready-open" type="button" class="secondary-button">Открыть в редакторе</button></div>
+          <p id="pdf-editor-status" role="status">Добавьте PDF или выберите документ из списка файлов выше.</p>
+          <div id="pdf-editor-controls" hidden>
+            <div class="pdf-editor-toolbar" role="group" aria-label="Действия со страницами">
+              <button type="button" id="pdf-quick-save" class="secondary-button">Сохранить PDF</button><button type="button" id="pdf-select-all">Выбрать все</button><button type="button" id="pdf-select-none">Снять выбор</button><button type="button" id="pdf-rotate">Повернуть на 90°</button><button type="button" id="pdf-delete">Удалить выбранные</button><button type="button" id="pdf-undo">Отменить изменение</button><button type="button" id="pdf-reset">Вернуть оригинал</button>
+            </div>
+            <label class="field-label" for="pdf-page-range">Выбрать по исходным номерам страниц</label><div class="pdf-range"><input id="pdf-page-range" placeholder="Например: 1, 3–5" /><button id="pdf-range-apply" type="button" class="secondary-button">Выбрать</button></div>
+            <p id="pdf-editor-count" aria-live="polite"></p><p class="field-help">Стрелки на карточке меняют порядок. Номер под миниатюрой — страница оригинала.</p>
+            <div id="pdf-editor-pages" class="pdf-editor-pages"></div>
+            <div class="pdf-editor-save"><label><input id="pdf-searchable" type="checkbox" /> Добавить поиск и копирование текста (OCR)</label><p class="field-help">Русский и английский. Распознаются только страницы без текста, внешний вид сохраняется. OCR требует установленного компонента.</p>
+              <p class="field-help">Пересохранение PDF может нарушить цифровые подписи и межстраничные ссылки.</p>
+              <div class="pdf-editor-actions"><button id="pdf-save" type="button" class="primary-button">Сохранить PDF</button><button id="pdf-extract" type="button" class="secondary-button">Извлечь выбранные</button><button id="pdf-split" type="button" class="secondary-button">Каждую страницу в отдельный PDF</button><button id="pdf-cancel" type="button" class="secondary-button" hidden>Отменить обработку</button></div>
+            </div>
+          </div>
+          <div id="pdf-editor-result" aria-live="polite"></div>
+        </section>
       </section>
       <section id="history-view" class="view" hidden>
         <div class="page-intro">
@@ -298,6 +321,26 @@
             <li><strong>Книги и разметка:</strong> EPUB, FB2, MOBI, AZW3, HTML и Markdown. DRM не снимается. Сложные стили могут отличаться; внешние ресурсы и сценарии HTML не переносятся.</li>
           </ul>
         </details>
+      </section>
+      <section id="compression-view" class="view" hidden>
+        <div class="page-intro"><div class="intro-copy"><h1>Сжатие и архивы</h1><p>Уменьшайте файлы, создавайте архивы и извлекайте содержимое.</p></div></div>
+        <form id="compression-form" class="panel compression-workspace">
+          <div class="compression-inputs"><h2>Файлы</h2>
+            <label class="field-label" for="compression-files">Выберите до 20 файлов</label>
+            <input id="compression-files" type="file" multiple /><button id="compression-native" type="button" class="secondary-button" hidden>Выбрать с диска</button>
+            <p class="field-help">До 100 МБ на файл. Каждый файл обрабатывается отдельно. Оригиналы сохраняются.</p>
+            <ul id="compression-selection"></ul>
+          </div>
+          <div class="compression-settings"><h2>Действие</h2>
+            <label class="field-label" for="compression-action">Что сделать</label>
+            <select id="compression-action"><option value="compress">Уменьшить размер файла</option><option value="pack">Создать архив для каждого файла</option><option value="extract">Распаковать архивы</option></select>
+            <div id="compression-format-row"><label class="field-label" for="compression-format">Формат архива</label><select id="compression-format"><option value="zip">ZIP — совместимость</option><option value="7z">7Z / LZMA2 — плотное сжатие</option><option value="tgz">TAR.GZ — скорость и совместимость</option><option value="xz">TAR.XZ — плотное сжатие</option></select></div>
+            <div id="compression-level-row"><label class="field-label" for="compression-level">Приоритет</label><select id="compression-level"><option value="fast">Скорость</option><option value="balanced" selected>Баланс</option><option value="small">Меньший размер</option></select></div>
+            <p id="compression-help" class="field-help"></p>
+            <button class="primary-button" id="compression-submit" type="submit">Уменьшить размер</button>
+          </div>
+        </form>
+        <section class="panel compression-result" aria-live="polite"><h2>Результат</h2><p id="compression-status">Добавьте файлы и выберите действие.</p><button id="compression-cancel" type="button" class="secondary-button" hidden>Отменить</button><div id="compression-results"></div></section>
       </section>
       <section id="settings-view" class="view" hidden>
         <div class="page-intro"><div class="intro-copy">

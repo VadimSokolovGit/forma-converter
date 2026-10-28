@@ -17,7 +17,7 @@ const catalog = {
 };
 
 test('built-in tasks carry complete settings and explicit encoding/OCR modes', () => {
-  assert.equal(builtins.length, 4);
+  assert.equal(builtins.length, 5);
   for (const preset of builtins) assert.deepEqual(Object.keys(preset.options), Object.keys(defaults));
   assert.equal(builtins.find((p) => p.id === 'video').options.video_mode, 'encode');
   assert.equal(builtins.find((p) => p.id === 'ocr').options.ocr_mode, 'always');
@@ -36,7 +36,7 @@ test('profiles require all selected inputs and the actual engine', () => {
 });
 
 test('manual changes are recognized, while profile options remain unchanged', () => {
-  const photo = builtins[0];
+  const photo = builtins.find(preset => preset.id === 'photo');
   assert.ok(sameSettings(photo, 'jpg', {...photo.options}));
   assert.ok(!sameSettings(photo, 'jpg', {...photo.options, quality: 90}));
   assert.ok(!sameSettings(photo, 'png', photo.options));

@@ -21,17 +21,24 @@ class InputService:
         self.lock = threading.RLock()
         self.files = {}
 
-    def register(self, paths):
+    def register(self, paths, allow_unknown=False):
         files, errors = [], []
         for value in paths[:20]:
             try:
                 path = Path(value).resolve(strict=True)
                 extension = source_extension(path)
-                if extension not in SUPPORTED_INPUTS:
+                if extension not in SUPPORTED_INPUTS and not allow_unknown:
                     raise ConversionError("Добавьте поддерживаемое расширение к имени файла.")
                 record = fingerprint(path)
-                record["name"] = (path.stem if path.suffix[1:].lower() in SUPPORTED_INPUTS
-                                  else path.name)[:100] + "." + extension
+                record["name"] = (
+                    (path.stem if path.suffix[1:].lower() in SUPPORTED_INPUTS else path.name)[:100]
+                    + "."
+                    + extension
+                )
+                if allow_unknown:
+                    from app.main import safe_name
+
+                    record["name"] = safe_name(path.name)
                 limit = file_limit(extension)
                 if not record["size"] or record["size"] > limit:
                     raise ConversionError(f"Для этого типа допустим непустой файл до {limit // MIB} МБ.")
@@ -40,8 +47,14 @@ class InputService:
                     if len(self.files) >= 200:
                         raise ConversionError("Очистите список файлов перед добавлением новых.")
                     self.files[identifier] = record
-                files.append({"nativeId": identifier, "name": record["name"],
-                              "size": record["size"], "lastModified": record["mtime"] // 1_000_000})
+                files.append(
+                    {
+                        "nativeId": identifier,
+                        "name": record["name"],
+                        "size": record["size"],
+                        "lastModified": record["mtime"] // 1_000_000,
+                    }
+                )
             except (OSError, ConversionError) as exc:
                 errors.append(f"«{Path(value).name}»: {exc}")
         return {"files": files, "errors": errors}
@@ -89,6 +102,11 @@ class InputService:
         engines = capabilities()
         for name in names:
             engine = engine_for(Path(name).suffix[1:], target)
+            if options.operation != "convert":
+                from app.converters.compression import validate
+
+                validate(Path(name).suffix[1:], target, options)
+                continue
             if not engine:
                 raise ConversionError("Выбранное преобразование не поддерживается.")
             if not engines[engine]["available"]:

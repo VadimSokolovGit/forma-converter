@@ -81,7 +81,7 @@ class JobExecution:
             if local:
                 validate_originals(self._local_records(identifier))
             for source in sources:
-                engine = engine_for(source.suffix[1:], target)
+                engine = engine_for(source.suffix[1:], target) if options.operation == "convert" else None
                 if engine in ("markup", "ebooks"):
                     warnings.append(
                         "Структура и текст преобразованы. Сложные стили, интерактивные элементы "

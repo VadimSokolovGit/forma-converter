@@ -49,12 +49,17 @@ class DesktopApi:
     def settings(self):
         return self._call(self._service.settings)
 
-    def choose_files(self):
+    def take_open_requests(self):
+        from forma_desktop.shell_intake import drain
+
+        return self._call(drain, self._shell_storage, self._inputs)
+
+    def choose_files(self, archive_tool=False):
         import webview
 
         def choose():
             paths = self._window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=True)
-            return self._inputs.register(list(paths or []))
+            return self._inputs.register(list(paths or []), allow_unknown=bool(archive_tool))
 
         return self._call(choose)
 

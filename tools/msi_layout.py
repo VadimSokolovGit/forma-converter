@@ -8,6 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from installer_layout import inventory
+from shell_integrations import windows_entries
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = "http://wixtoolset.org/schemas/v4/wxs"
@@ -15,16 +16,30 @@ ET.register_namespace("", NS)
 UPGRADE = "BA3B5AF1-23E8-4C1B-9A2D-578B1531B852"
 TEST_UPGRADE = "AF59219D-CC39-4AB7-8C59-C86DDA059668"
 LABELS = {
-    "core": ("Основное приложение", "Изображения, PDF, таблицы и архивы. Обязательная часть."),
-    "media": ("Аудио и видео — FFmpeg", "Преобразование аудио и видео, изменение размера и качества."),
-    "markup": ("Документы и разметка — Pandoc", "Markdown, HTML, EPUB и другие направления Pandoc."),
-    "ocr": ("OCR — распознавание текста", "Распознавание русского и английского текста в фотографиях и PDF."),
+    "core": (
+        "Основное приложение",
+        "Изображения, PDF, таблицы и архивы. Обязательная часть.",
+    ),
+    "media": (
+        "Аудио и видео — FFmpeg",
+        "Преобразование аудио и видео, изменение размера и качества.",
+    ),
+    "markup": (
+        "Документы и разметка — Pandoc",
+        "Markdown, HTML, EPUB и другие направления Pandoc.",
+    ),
+    "ocr": (
+        "OCR — распознавание текста",
+        "Распознавание русского и английского текста в фотографиях и PDF.",
+    ),
     "books": ("Электронные книги — Calibre", "MOBI, AZW3 и другие форматы Calibre."),
 }
 
 
 def node(parent, tag, **attributes):
-    return ET.SubElement(parent, f"{{{NS}}}{tag}", {key: str(value) for key, value in attributes.items()})
+    return ET.SubElement(
+        parent, f"{{{NS}}}{tag}", {key: str(value) for key, value in attributes.items()}
+    )
 
 
 def identity(text):
@@ -98,7 +113,11 @@ def generate(version: str, test: bool):
             Type="raw",
             Bitness=bitness,
         )
-    helper = ROOT / "storage/build/msi" / ("InstallerHelperTest.exe" if test else "InstallerHelper.exe")
+    helper = (
+        ROOT
+        / "storage/build/msi"
+        / ("InstallerHelperTest.exe" if test else "InstallerHelper.exe")
+    )
     node(package, "Binary", Id="InstallerHelper", SourceFile=helper)
     node(
         package,
@@ -123,7 +142,12 @@ def generate(version: str, test: bool):
     sequence = node(package, "InstallExecuteSequence")
     runtime_missing = " AND ".join(
         f'(NOT {name} OR {name} = "0.0.0.0")'
-        for name in ("WEBVIEWUSER32", "WEBVIEWUSER64", "WEBVIEWMACHINE32", "WEBVIEWMACHINE64")
+        for name in (
+            "WEBVIEWUSER32",
+            "WEBVIEWUSER64",
+            "WEBVIEWMACHINE32",
+            "WEBVIEWMACHINE64",
+        )
     )
     node(
         sequence,
@@ -149,9 +173,21 @@ def generate(version: str, test: bool):
         Condition='NOT REMOVE~="ALL" AND $WebviewStageComponent = 3',
     )
     # CABs are stripped from Windows Installer's cached database; a large Binary is not.
-    node(package, "Media", Id="6", Cabinet="webview.cab", EmbedCab="yes", CompressionLevel="mszip")
+    node(
+        package,
+        "Media",
+        Id="6",
+        Cabinet="webview.cab",
+        EmbedCab="yes",
+        CompressionLevel="mszip",
+    )
     temp = node(package, "StandardDirectory", Id="TempFolder")
-    stage = node(temp, "Directory", Id="WebviewStageFolder", Name=f"Forma-WebView2-{version}-{scope}")
+    stage = node(
+        temp,
+        "Directory",
+        Id="WebviewStageFolder",
+        Name=f"Forma-WebView2-{version}-{scope}",
+    )
     prerequisite = node(
         stage,
         "Component",
@@ -166,20 +202,27 @@ def generate(version: str, test: bool):
         "File",
         Id="WebviewOfflineFile",
         DiskId="6",
-        Source=ROOT / "storage/installer-assets/MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+        Source=ROOT
+        / "storage/installer-assets/MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
     )
     node(
         prerequisite,
         "RegistryValue",
         Root="HKCU",
-        Key="Software\\Forma\\Installer" if not test else "Software\\Forma\\InstallerTests",
+        Key="Software\\Forma\\Installer"
+        if not test
+        else "Software\\Forma\\InstallerTests",
         Name="WebviewStage",
         Value=version,
         Type="string",
         KeyPath="yes",
     )
     node(
-        prerequisite, "RemoveFolder", Id="RemoveWebviewStage", Directory="WebviewStageFolder", On="uninstall"
+        prerequisite,
+        "RemoveFolder",
+        Id="RemoveWebviewStage",
+        Directory="WebviewStageFolder",
+        On="uninstall",
     )
     node(
         package,
@@ -190,13 +233,23 @@ def generate(version: str, test: bool):
             "и подтвердите переход на MSI."
         ),
     )
-    node(package, "Launch", Condition="VersionNT64", Message="Для Forma нужна 64-битная Windows.")
+    node(
+        package,
+        "Launch",
+        Condition="VersionNT64",
+        Message="Для Forma нужна 64-битная Windows.",
+    )
     local = node(package, "StandardDirectory", Id="LocalAppDataFolder")
     programs = node(local, "Directory", Id="FormaPrograms", Name="Programs")
     install = node(
-        programs, "Directory", Id="INSTALLFOLDER", Name="Forma" if not test else "FormaInstallerTest"
+        programs,
+        "Directory",
+        Id="INSTALLFOLDER",
+        Name="Forma" if not test else "FormaInstallerTest",
     )
-    install_key = "Software\\Forma\\Installer" if not test else "Software\\Forma\\InstallerTests"
+    install_key = (
+        "Software\\Forma\\Installer" if not test else "Software\\Forma\\InstallerTests"
+    )
     location = node(package, "Property", Id="INSTALLFOLDER", Secure="yes")
     node(
         location,
@@ -231,12 +284,21 @@ def generate(version: str, test: bool):
         key = relative.as_posix()
         if key not in directories:
             parent = directory(relative.parent)
-            directories[key] = node(parent, "Directory", Id="D" + identity(key), Name=relative.name)
+            directories[key] = node(
+                parent, "Directory", Id="D" + identity(key), Name=relative.name
+            )
         return directories[key]
 
     file_ids = {}
     for disk, (name, entries) in enumerate(groups.items(), 1):
-        node(package, "Media", Id=disk, Cabinet=name + ".cab", EmbedCab="yes", CompressionLevel="mszip")
+        node(
+            package,
+            "Media",
+            Id=disk,
+            Cabinet=name + ".cab",
+            EmbedCab="yes",
+            CompressionLevel="mszip",
+        )
         title, description = LABELS[name]
         feature = node(
             package,
@@ -258,11 +320,17 @@ def generate(version: str, test: bool):
                 directory(path.parent),
                 "Component",
                 Id=component_id,
-                Guid=str(uuid.uuid5(uuid.NAMESPACE_URL, f"forma:{scope}:{entry['path']}")),
+                Guid=str(
+                    uuid.uuid5(uuid.NAMESPACE_URL, f"forma:{scope}:{entry['path']}")
+                ),
                 Bitness="always64",
             )
             node(component, "File", Id=file_id, Source=folder / path, DiskId=disk)
-            registry = "Software\\Forma\\Installer" if not test else "Software\\Forma\\InstallerTests"
+            registry = (
+                "Software\\Forma\\Installer"
+                if not test
+                else "Software\\Forma\\InstallerTests"
+            )
             node(
                 component,
                 "RegistryValue",
@@ -285,6 +353,26 @@ def generate(version: str, test: bool):
     node(package.find(f"{{{NS}}}Feature"), "ComponentRef", Id="FormaLocation")
     node(package.find(f"{{{NS}}}Feature"), "ComponentRef", Id="WebviewStageComponent")
     if not test:
+        integration = node(
+            install,
+            "Component",
+            Id="FormaShellIntegration",
+            Guid="C9F68137-4C70-4F6A-819B-F24BFB11BE90",
+            Bitness="always64",
+        )
+        for index, (key, name, value) in enumerate(
+            windows_entries("[#" + file_ids["Forma.exe"] + "]")
+        ):
+            attributes = {"Root": "HKCU", "Key": key, "Value": value, "Type": "string"}
+            if name is not None:
+                attributes["Name"] = name
+            if index == 0:
+                attributes["KeyPath"] = "yes"
+            node(integration, "RegistryValue", **attributes)
+        node(
+            package.find(f"{{{NS}}}Feature"), "ComponentRef", Id="FormaShellIntegration"
+        )
+    if not test:
         icon = ROOT / "src/frontend/assets/forma.ico"
         node(package, "Icon", Id="FormaIcon", SourceFile=icon)
         node(package, "Property", Id="ARPPRODUCTICON", Value="FormaIcon")
@@ -306,7 +394,13 @@ def generate(version: str, test: bool):
             WorkingDirectory="INSTALLFOLDER",
             Icon="FormaIcon",
         )
-        node(shortcuts, "RemoveFolder", Id="FormaMenuCleanup", Directory="FormaMenu", On="uninstall")
+        node(
+            shortcuts,
+            "RemoveFolder",
+            Id="FormaMenuCleanup",
+            Directory="FormaMenu",
+            On="uninstall",
+        )
         node(
             shortcuts,
             "RegistryValue",
@@ -345,7 +439,9 @@ def generate(version: str, test: bool):
             Type="string",
             KeyPath="yes",
         )
-        node(package.find(f"{{{NS}}}Feature"), "ComponentRef", Id="FormaDesktopShortcut")
+        node(
+            package.find(f"{{{NS}}}Feature"), "ComponentRef", Id="FormaDesktopShortcut"
+        )
     node(package, "UIRef", Id="FormaUI")
     destination = ROOT / "storage/build/msi"
     destination.mkdir(parents=True, exist_ok=True)
@@ -362,7 +458,9 @@ def generate(version: str, test: bool):
             for key, entries in groups.items()
         },
     }
-    source.with_suffix(".json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    source.with_suffix(".json").write_text(
+        json.dumps(metadata, indent=2), encoding="utf-8"
+    )
     print(json.dumps(metadata, indent=2))
 
 

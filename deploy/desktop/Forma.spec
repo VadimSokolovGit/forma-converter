@@ -29,7 +29,7 @@ hiddenimports += ['app.pdf_word_worker', 'app.ocr_worker', 'app.conversion_worke
                   'app.pdf_text', 'app.converters.images', 'app.converters.pdf',
                   'app.converters.ocr', 'app.converters.pdf_word',
                   'app.converters.data', 'app.converters.media', 'app.converters.office',
-                  'app.converters.archives', 'app.converters.markup', 'app.converters.ebooks']
+                  'app.converters.pdf_editor', 'app.converters.compression', 'app.converters.archives', 'app.converters.markup', 'app.converters.ebooks']
 for package in ('pdf2docx', 'pymupdf', 'fontTools', 'tesserocr', 'docxcompose'):
     package_datas, package_binaries, package_imports = collect_all(package)
     datas += package_datas

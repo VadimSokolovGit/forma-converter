@@ -4,6 +4,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version.' }
 $directory = [IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $projectRoot) 'Установщик'))
 $current = Join-Path $directory "Forma-Setup-$Version-x64.msi"
+$webLauncher = Join-Path $directory "Запустить веб-сайт.cmd"
 $file = Get-Item -LiteralPath $current
 $info = (& (Join-Path $projectRoot '.venv/Scripts/python.exe') (Join-Path $projectRoot 'tools/msi_info.py') $current | ConvertFrom-Json)
 if ($LASTEXITCODE -ne 0 -or $info.name -ne 'Forma' -or $info.version -ne $Version -or -not $info.embedded_only -or $file.Length -lt 100000000) {
@@ -11,7 +12,7 @@ if ($LASTEXITCODE -ne 0 -or $info.name -ne 'Forma' -or $info.version -ne $Versio
 }
 $metadata = [ordered]@{name=$file.Name;bytes=$file.Length;version=$info.version;product_code=$info.product_code;format='MSI';sha256=(Get-FileHash -LiteralPath $current -Algorithm SHA256).Hash.ToLower();offline=$true;external_payload_files=0}
 foreach ($old in Get-ChildItem -LiteralPath $directory -Recurse -File) {
-    if ($old.FullName -eq $current) { continue }
+    if ($old.FullName -eq $current -or $old.FullName -eq $webLauncher) { continue }
     if ($old.Name -notmatch '^Forma-(?:Base-Setup|Full-Setup|OCR|Books|Setup)-\d+\.\d+\.\d+-x64\.(exe|msi)$') {
         throw "Unexpected file in the installer directory; preserved: $($old.FullName)"
     }
@@ -26,7 +27,7 @@ foreach ($name in @('Компоненты', 'Полная версия')) {
         Remove-Item -LiteralPath $oldDirectory
     }
 }
-$remaining = @(Get-ChildItem -LiteralPath $directory -Force)
+$remaining = @(Get-ChildItem -LiteralPath $directory -Force | Where-Object { $_.FullName -ne $webLauncher })
 if ($remaining.Count -ne 1 -or $remaining[0].FullName -ne $current) { throw 'Expected exactly one public installer.' }
 $reports = Join-Path $projectRoot "docs/reports/$Version"
 New-Item -ItemType Directory -Force -Path $reports | Out-Null

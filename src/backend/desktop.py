@@ -81,6 +81,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Forma Desktop")
     parser.add_argument("--data-dir", type=Path, help="Папка истории, результатов и журналов")
     parser.add_argument("--debug", action="store_true")
+    parser.add_argument("--shell-profile", choices=["open", "jpeg", "pdf", "photo"], default="open")
+    parser.add_argument("files", nargs="*", help="Files selected in Explorer or Finder")
     arguments = parser.parse_args()
     storage = (arguments.data_dir or user_data_dir()).resolve()
     os.environ["FORMA_DESKTOP"] = "1"
@@ -90,18 +92,25 @@ def main() -> int:
     from forma_desktop.instance import SingleInstance
     from forma_desktop.window import create_window, run_window, show_error
 
+    if arguments.files:
+        from forma_desktop.shell_intake import enqueue
+
+        enqueue(storage, arguments.files, arguments.shell_profile)
     instance = SingleInstance(storage)
     if not instance.primary:
         instance.focus_existing()
         instance.close()
         return 0
+    if sys.platform == "darwin":
+        from forma_desktop.macos_services import install
+
+        install(storage)
     server = None
     runtime_path = storage / "runtime.json"
     try:
-        from forma_desktop.server import LocalServer
-
         from app.config import FRONTEND_DIR
         from app.main import app
+        from forma_desktop.server import LocalServer
 
         server = LocalServer(app)
         server.start()

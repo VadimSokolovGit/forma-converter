@@ -29,7 +29,11 @@ def main(request_file: str) -> int:
         for index, item in enumerate(items):
             os.environ["FORMA_PROGRESS_INDEX"] = str(index)
             source, output = Path(item["source"]), Path(item["output"])
-            engine = engine_for(source_extension(source), request["target"])
+            engine = (
+                "compression"
+                if options.operation != "convert"
+                else engine_for(source_extension(source), request["target"])
+            )
             office = engine in ("document", "spreadsheet", "presentation")
             report(0, "Читаем исходный файл", state="running")
             take_warnings()

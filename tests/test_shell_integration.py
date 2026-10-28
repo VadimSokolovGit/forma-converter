@@ -1,0 +1,71 @@
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+from forma_desktop.inputs import InputService
+from forma_desktop.shell_intake import drain, enqueue
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from shell_integrations import mac_info, windows_entries
+
+
+def mature(folder):
+    for path in (folder / "shell-inbox").glob("*.json"):
+        os.utime(path, (1, 1))
+
+
+def test_multiple_invocations_coalesce_and_grant_ids(tmp_path):
+    a, b = tmp_path / "файл 1.txt", tmp_path / "file2.txt"
+    a.write_text("hello")
+    b.write_text("world")
+    enqueue(tmp_path, [a])
+    enqueue(tmp_path, [b])
+    enqueue(tmp_path, [a])
+    mature(tmp_path)
+    requests = drain(tmp_path, InputService(None))
+    assert len(requests) == 1 and len(requests[0]["files"]) == 2
+    assert all("nativeId" in f for f in requests[0]["files"])
+    assert requests[0]["profile"] == "open"
+    assert drain(tmp_path, InputService(None)) == []
+
+
+def test_cold_start_and_actions_are_separate(tmp_path):
+    source = tmp_path / "file.txt"
+    source.write_text("test")
+    enqueue(tmp_path, [source], "pdf")
+    enqueue(tmp_path, [source], "photo")
+    mature(tmp_path)
+    requests = drain(tmp_path, InputService(None))
+    assert [r["profile"] for r in requests] == ["pdf", "photo"]
+
+
+def test_bad_requests_do_not_grant_files(tmp_path):
+    enqueue(tmp_path, [tmp_path / "missing.txt"])
+    mature(tmp_path)
+    requests = drain(tmp_path, InputService(None))
+    assert not requests[0]["files"] and requests[0]["errors"]
+    with pytest.raises(ValueError):
+        enqueue(tmp_path, ["file"], "run-command")
+    folder = tmp_path / "shell-inbox"
+    (folder / "bad.json").write_text(
+        json.dumps({"profile": "open", "paths": "not a list", "created": 0})
+    )
+    mature(tmp_path)
+    assert drain(tmp_path, InputService(None)) == []
+
+
+def test_os_manifests_quote_paths_and_preserve_default_apps():
+    entries = windows_entries("[#FormaExecutable]")
+    commands = [value for key, name, value in entries if key.endswith("\\command")]
+    assert len(commands) == 4 and all('-- "%1"' in c for c in commands)
+    assert all(key.startswith("Software\\Classes\\") for key, _, _ in entries)
+    info = mac_info()
+    assert info["CFBundleDocumentTypes"][0]["LSHandlerRank"] == "Alternate"
+    assert {s["NSUserData"] for s in info["NSServices"]} == {
+        "open",
+        "jpeg",
+        "pdf",
+        "photo",
+    }

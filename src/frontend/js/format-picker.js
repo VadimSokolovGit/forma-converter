@@ -28,15 +28,13 @@ export function pickerGroups(catalog, targets, sources, query = '', category = '
       `${item.extension} ${formatDescriptions[item.extension] || ''} ${group?.name || ''}`.toLowerCase().includes(needle);
   });
   const result = [], used = new Set();
-  if (sources.length && !needle && category === 'all') {
-    const inGroup = (id) => sources.every((source) => catalog.groups.find((group) => group.id === id)?.extensions.includes(source));
-    const preference = inGroup('images') ? ['jpg', 'png', 'webp', 'pdf'] : inGroup('video') ? ['mp4', 'mkv', 'webm', 'mp3']
-      : inGroup('audio') ? ['mp3', 'flac', 'wav', 'm4a'] : inGroup('spreadsheets') ? ['xlsx', 'csv', 'json', 'pdf']
-        : sources.every((source) => source === 'pdf') ? ['docx', 'pdf', 'png', 'txt'] : ['pdf', 'docx', 'txt', 'epub'];
-    const recommended = preference.map((ext) => candidates.find((item) => item.extension === ext && item.available)).filter(Boolean);
-    if (recommended.length) {
-      result.push({id: 'recommended', name: 'Для выбранных файлов', items: recommended});
-      recommended.forEach((item) => used.add(item.extension));
+  if (!needle && category === 'all') {
+    const popular = ['pdf', 'jpg', 'png', 'docx', 'xlsx', 'mp4', 'mp3']
+      .map((extension) => candidates.find((item) => item.extension === extension))
+      .filter(Boolean);
+    if (popular.length) {
+      result.push({id: 'popular', name: 'Популярные', items: popular});
+      popular.forEach((item) => used.add(item.extension));
     }
   }
   for (const group of catalog.groups) {

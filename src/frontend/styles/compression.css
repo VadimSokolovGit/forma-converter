@@ -1,0 +1,9 @@
+.compression-workspace { display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:32px;padding:28px; }
+.compression-workspace h2,.compression-result h2 { font-size:18px;margin:0 0 20px; }
+.compression-workspace select { width:100%;padding:12px;margin:8px 0 18px;background:var(--surface,#20232d);color:inherit;border:1px solid var(--border,#454854);border-radius:8px; }
+.compression-workspace input[type=file] { width:100%;padding:24px 0; }
+.compression-workspace li { margin:12px 0;overflow-wrap:anywhere; }
+.compression-workspace button { min-height:44px;padding:12px 24px; }
+.compression-result { margin-top:24px;padding:28px;overflow-wrap:anywhere; }
+.compression-result a { color:inherit;text-decoration:underline; }
+@media(max-width:760px) { .compression-workspace { grid-template-columns:1fr;padding:20px;gap:24px; } }

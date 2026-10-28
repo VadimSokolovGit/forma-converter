@@ -24,7 +24,11 @@ def main():
     arguments = parser.parse_args()
     if sys.platform != "darwin":
         raise SystemExit("The native smoke test requires macOS.")
-    from Quartz import CGWindowListCopyWindowInfo, kCGNullWindowID, kCGWindowListOptionAll
+    from Quartz import (
+        CGWindowListCopyWindowInfo,
+        kCGNullWindowID,
+        kCGWindowListOptionAll,
+    )
 
     executable = arguments.app.resolve() / "Contents/MacOS/Forma"
     reports = ROOT / "storage/macos-tests"
@@ -66,9 +70,13 @@ def main():
                 stream.writeframes(b"\0\0" * 8000)
             scan = folder / "scan.png"
             image = Image.new("RGB", (1600, 500), "white")
-            font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 56)
+            font = ImageFont.truetype(
+                "/System/Library/Fonts/Supplemental/Arial.ttf", 56
+            )
             drawing = ImageDraw.Draw(image)
-            drawing.text((80, 70), "Русский текст документа 12345", font=font, fill="black")
+            drawing.text(
+                (80, 70), "Русский текст документа 12345", font=font, fill="black"
+            )
             drawing.text((80, 200), "English document 67890", font=font, fill="black")
             image.save(scan)
             for index, (source, target) in enumerate(
@@ -106,15 +114,23 @@ def main():
                     shutil.copyfile(log_file, reports / log_file.name)
                 converted = json.loads((control / "result.json").read_text("utf-8"))
                 if converted.get("error") or converted.get("failures"):
-                    print((reports / "conversion-worker.log").read_text("utf-8"), flush=True)
-                assert not converted.get("error") and not converted.get("failures"), converted
+                    print(
+                        (reports / "conversion-worker.log").read_text("utf-8"),
+                        flush=True,
+                    )
+                assert not converted.get("error") and not converted.get("failures"), (
+                    converted
+                )
                 assert output.is_file() and output.stat().st_size, converted
                 if target == "jpg":
                     assert Image.open(output).size == (96, 64)
                 elif target == "pdf":
                     assert output.read_bytes().startswith(b"%PDF-")
                 elif target == "json":
-                    assert json.loads(output.read_text("utf-8")) == [["a", "b"], ["1", "2"]]
+                    assert json.loads(output.read_text("utf-8")) == [
+                        ["a", "b"],
+                        ["1", "2"],
+                    ]
                 elif target == "txt":
                     text = output.read_text("utf-8")
                     assert "Русский" in text and "English" in text, text
@@ -122,7 +138,15 @@ def main():
             log = reports / "launch-output.log"
             with log.open("wb") as stream:
                 process = subprocess.Popen(
-                    [str(executable), "--data-dir", str(folder / "gui")],
+                    [
+                        str(executable),
+                        "--data-dir",
+                        str(folder / "gui"),
+                        "--shell-profile",
+                        "jpeg",
+                        "--",
+                        str(photo),
+                    ],
                     env=environment,
                     stdout=stream,
                     stderr=stream,
@@ -132,8 +156,12 @@ def main():
                     deadline = time.monotonic() + 90
                     while time.monotonic() < deadline:
                         if process.poll() is not None:
-                            raise RuntimeError(f"Forma exited before opening: {process.returncode}")
-                        windows = CGWindowListCopyWindowInfo(kCGWindowListOptionAll, kCGNullWindowID)
+                            raise RuntimeError(
+                                f"Forma exited before opening: {process.returncode}"
+                            )
+                        windows = CGWindowListCopyWindowInfo(
+                            kCGWindowListOptionAll, kCGNullWindowID
+                        )
                         window = any(
                             int(item.get("kCGWindowOwnerPID", 0)) == process.pid
                             and int(item.get("kCGWindowLayer", -1)) == 0
@@ -147,11 +175,70 @@ def main():
                                 response = client.get(address)
                                 response.raise_for_status()
                                 assert "Forma" in response.text
-                            checks.append("Native Cocoa window and bundled frontend on loopback")
+                            checks.append(
+                                "Native Cocoa window and bundled frontend on loopback"
+                            )
                             break
                         time.sleep(0.2)
                     else:
-                        raise RuntimeError("Cocoa window did not appear within 90 seconds")
+                        raise RuntimeError(
+                            "Cocoa window did not appear within 90 seconds"
+                        )
+
+                    def wait_shell_job(profile, count):
+                        limit = time.monotonic() + 90
+                        while time.monotonic() < limit:
+                            with httpx.Client(trust_env=False) as client:
+                                jobs = client.get(
+                                    address.rstrip("/") + "/api/jobs"
+                                ).json()
+                            if len(jobs) >= count:
+                                matching = [
+                                    job
+                                    for job in jobs
+                                    if job["status"] == "done"
+                                    and job["target"] == "jpg"
+                                ]
+                                if len(matching) >= count:
+                                    return matching
+                                failed = [
+                                    job
+                                    for job in jobs
+                                    if job["status"] in ("failed", "partial")
+                                ]
+                                assert not failed, failed
+                            time.sleep(0.3)
+                        raise RuntimeError(
+                            f"Shell action {profile} did not finish: {jobs}"
+                        )
+
+                    wait_shell_job("jpeg", 1)
+                    checks.append(
+                        "Cold CLI file-open automatically converts selected photo to JPEG"
+                    )
+                    subprocess.run(
+                        [
+                            str(executable),
+                            "--data-dir",
+                            str(folder / "gui"),
+                            "--shell-profile",
+                            "photo",
+                            "--",
+                            str(scan),
+                        ],
+                        env=environment,
+                        check=True,
+                        timeout=30,
+                    )
+                    jobs = wait_shell_job("photo", 2)
+                    assert any(
+                        job["options"]["quality"] == 80
+                        and job["options"]["max_side"] == 1920
+                        for job in jobs
+                    )
+                    checks.append(
+                        "Hot CLI file-open reuses Cocoa window and runs photo preset"
+                    )
                 finally:
                     if process.poll() is None:
                         os.killpg(process.pid, signal.SIGTERM)

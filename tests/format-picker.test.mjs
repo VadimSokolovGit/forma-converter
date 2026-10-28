@@ -16,11 +16,14 @@ test('picker groups and searches by purpose, extension and category', () => {
   assert.deepEqual(pickerGroups(catalog, targets, [], '', 'audio')[0].items.map((i) => i.extension), ['mp3']);
   assert.equal(pickerGroups(catalog, targets, [], 'ничего').length, 0);
 });
-test('recommendations only contain available targets and are not duplicated in groups', () => {
+test('popular formats lead the list, preserve engine availability and are not duplicated', () => {
   const groups = pickerGroups(catalog, targets, ['png']);
-  assert.equal(groups[0].id, 'recommended');
-  assert.deepEqual(groups[0].items.map((i) => i.extension), ['jpg', 'png', 'webp', 'pdf']);
+  assert.equal(groups[0].id, 'popular');
+  assert.deepEqual(groups[0].items.map((i) => i.extension), ['pdf', 'jpg', 'png', 'docx', 'mp3']);
   const all = groups.flatMap((group) => group.items.map((i) => i.extension));
   assert.equal(all.length, new Set(all).size);
-  assert.equal(groups.find((group) => group.id === 'documents').items[0].available, false);
+  assert.equal(groups[0].items.find((item) => item.extension === 'docx').available, false);
+  assert.equal(groups[1].id, 'images');
+  assert.deepEqual(groups[1].items.map(item => item.extension), ['webp']);
+  assert.equal(pickerGroups(catalog, targets, [])[0].id, 'popular');
 });

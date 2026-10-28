@@ -61,6 +61,7 @@ def create_window(server, storage, icon):
     store.on_completed = results.on_completed
     inputs = InputService(store)
     bridge = DesktopApi(results, inputs)
+    bridge._shell_storage = storage
 
     webview.settings["ALLOW_DOWNLOADS"] = True
     webview.settings["ALLOW_FILE_URLS"] = False

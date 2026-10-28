@@ -3,7 +3,17 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
+class PdfPageEdit(BaseModel):
+    index: int = Field(ge=0, le=2000)
+    rotation: Literal[0, 90, 180, 270] = 0
+
+
 class Options(BaseModel):
+    operation: Literal["convert", "compress", "pack", "extract", "pdfedit"] = "convert"
+    pdf_pages: list[PdfPageEdit] | None = Field(default=None, max_length=2000)
+    pdf_split: bool = False
+    pdf_searchable: bool = False
+    compression_level: Literal["fast", "balanced", "small"] = "balanced"
     quality: int = Field(default=90, ge=20, le=100)
     dpi: int = Field(default=150, ge=72, le=300)
     merge: bool = False

@@ -8,6 +8,8 @@ export const defaults = {
 };
 
 export const builtins = [
+  { id: 'jpeg', name: 'В JPEG', target: 'jpg',
+    description: 'JPEG · качество 90% · исходный размер.', options: {...defaults} },
   { id: 'photo', name: 'Фото для отправки', target: 'jpg', family: 'images',
     description: 'JPEG · качество 80% · длинная сторона до 1920 px. Размер зависит от оригинала.',
     options: { ...defaults, quality: 80, max_side: 1920 } },

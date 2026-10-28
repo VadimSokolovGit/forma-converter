@@ -36,7 +36,7 @@ exports.testFormatPreview = async function(browser, ready, report, checks, error
   assert.equal(await page.locator('#target-format').inputValue(),'png');
   await page.locator('#file-input').setInputFiles(path.join(ready.fixtures,'detail.png'));
   await page.locator('#format-trigger').click();
-  assert.ok(await page.locator('#format-results h3').filter({hasText:'Для выбранных файлов'}).isVisible());
+  assert.ok(await page.locator('#format-results h3').filter({hasText:'Популярные'}).isVisible());
   await page.screenshot({path:path.join(report,'format-picker.png')});
   await page.locator('#format-results [data-format="jpg"]').click();
   const triggerBox = await page.locator('#format-trigger').boundingBox(), badgeBox = await page.locator('#target-badge').boundingBox();

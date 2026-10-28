@@ -92,7 +92,7 @@ async def lifespan(application: FastAPI):
     await asyncio.to_thread(store.close)
 
 
-app = FastAPI(title="Forma API", version="1.2.14", lifespan=lifespan, docs_url=None, redoc_url=None)
+app = FastAPI(title="Forma API", version="1.2.17", lifespan=lifespan, docs_url=None, redoc_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]", "testserver"])
 
@@ -197,10 +197,18 @@ async def create_job(
             raise HTTPException(400, "Неизвестный выходной формат.")
         if settings.merge and target != "pdf":
             raise HTTPException(400, "Объединение доступно только для PDF.")
-        names = [upload_name(file)[0] for file in files]
+        names = [
+            safe_name(file.filename or "") if settings.operation != "convert" else upload_name(file)[0]
+            for file in files
+        ]
         available = capabilities()
         for name in names:
             engine = engine_for(Path(name).suffix[1:], target)
+            if settings.operation != "convert":
+                from app.converters.compression import validate
+
+                validate(Path(name).suffix[1:], target, settings)
+                continue
             if not engine:
                 raise HTTPException(400, f"Преобразование {Path(name).suffix} → {target} не поддерживается.")
             if not available[engine]["available"]:

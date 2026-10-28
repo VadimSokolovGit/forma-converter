@@ -1,0 +1,57 @@
+"""Read-only verification of native shell commands in the packaged Windows MSI."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import msilib
+
+from msi_info import values
+from PyInstaller.archive.readers import CArchiveReader
+
+
+def main():
+    path = ROOT.parent / "Установщик/Forma-Setup-1.2.17-x64.msi"
+    database = msilib.OpenDatabase(str(path), msilib.MSIDBOPEN_READONLY)
+    rows = values(
+        database, "SELECT `Root`, `Key`, `Name`, `Value`, `Component_` FROM `Registry`"
+    )
+    shell = [r for r in rows if r[4] == "FormaShellIntegration"]
+    assert len(shell) == 15, shell
+    assert all(r[0] == "1" and r[1].startswith("Software\\Classes\\") for r in shell)
+    commands = [r[3] for r in shell if r[1].endswith("\\command")]
+    assert len(commands) == 4 and all(' -- "%1"' in command for command in commands)
+    file_ids = {row[0] for row in values(database, "SELECT `File` FROM `File`")}
+    assert all(
+        re.search(r"\[#([^]]+)\]", command)[1] in file_ids for command in commands
+    )
+    links = values(
+        database,
+        "SELECT `Feature_` FROM `FeatureComponents` WHERE `Component_`='FormaShellIntegration'",
+    )
+    assert len(links) == 1
+    archive = CArchiveReader(
+        str(ROOT / "release/desktop/Forma/Forma.exe")
+    ).open_embedded_archive("PYZ.pyz")
+    for name in ("forma_desktop.shell_intake", "forma_desktop.bridge"):
+        assert archive.extract(name)
+    print(
+        json.dumps(
+            {
+                "passed": True,
+                "registry_rows": len(shell),
+                "commands": len(commands),
+                "scope": "HKCU",
+                "feature": links[0][0],
+                "frozen_shell_modules": True,
+            },
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

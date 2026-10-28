@@ -110,3 +110,7 @@ Options.operation отделяет конвертацию от compress/pack/ext
 ## Редактор страниц PDF (1.2.16)
 
 Под конвертером доступен редактор страниц и создание поискового PDF. [Описание]( PDF-EDITOR.md ).
+
+## Открытие из системы (1.2.17)
+
+`forma_desktop/shell_intake.py` — атомарная очередь запросов одного пользователя; `macos_services.py` — Cocoa-обработчики; `js/shell-intake.js` — приём файлов и запуск профилей. `tools/shell_integrations.py` задаёт системные команды для MSI и Info.plist. [Описание](SHELL-INTEGRATION.md).

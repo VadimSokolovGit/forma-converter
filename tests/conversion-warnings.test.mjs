@@ -13,7 +13,7 @@ test('media warnings distinguish stream copy, encoding, GIF and audio extraction
 test('collapsed summary preserves independent critical losses', () => {
   assert.equal(warningSummary(['mp4'], 'gif'), 'Звук не сохранится.');
   const text = warningSummary(['gif','svg'], 'jpg');
-  assert.match(text, /первый кадр/); assert.match(text, /белым фоном/); assert.match(text, /пиксели/);
+  assert.match(text, /первый кадр/); assert.match(text, /#ffffff/); assert.match(text, /пиксели/);
   assert.match(warningSummary(['xlsx'], 'csv', {sheet_mode:'single'}), /без оформления и формул.*только выбранный лист/);
   assert.match(warningSummary(['mp4'], 'webm', {video_mode:'auto'}), /без субтитров/);
 });

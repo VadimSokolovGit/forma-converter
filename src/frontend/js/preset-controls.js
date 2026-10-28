@@ -5,6 +5,7 @@ import { escape, extension, toast } from './ui.js';
 const $ = (selector) => document.querySelector(selector);
 export function createPresetControls(state, renderTargets) {
   const optionFields = {
+    color_profile: 'color-profile', photo_metadata: 'photo-metadata', photo_background: 'photo-background',
     quality: 'quality', dpi: 'dpi', max_side: 'max-side', merge: 'merge',
     ocr_language: 'ocr-language', ocr_mode: 'ocr-mode', ocr_profile: 'ocr-profile',
     video_mode: 'video-mode', video_speed: 'video-speed', video_encoder: 'video-encoder',

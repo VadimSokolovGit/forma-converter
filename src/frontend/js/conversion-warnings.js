@@ -14,7 +14,7 @@ export function conversionWarnings(sources, target, options = {}) {
     }
     if (['gif', 'webp', 'tif', 'tiff', 'avif', 'heic', 'heif'].includes(source) &&
         !['gif', 'webp', 'tiff', 'pdf'].includes(target)) warnings.add('Если исходник содержит анимацию или несколько страниц, сохранится только первый кадр или страница.');
-    if (target === 'jpg') warnings.add('JPEG использует сжатие с потерями; прозрачные области станут белыми.');
+    if (target === 'jpg') warnings.add(`JPEG использует сжатие с потерями; прозрачные области заменятся фоном ${options.photo_background || '#ffffff'}.`);
     if (source === 'svg') warnings.add('SVG преобразуется в пиксели. Векторные объекты перестанут редактироваться как векторы.');
     if (['xlsx', 'csv', 'tsv', 'json'].includes(source) && ['csv', 'tsv', 'json'].includes(target)) {
       warnings.add('Табличный экспорт сохраняет значения. Оформление, формулы, диаграммы и объединённые ячейки не сохраняются. Для XLSX используются последние сохранённые значения формул.');
@@ -45,7 +45,7 @@ export function warningSummary(sources, target, options = {}) {
     if (['gif', 'webp', 'tif', 'tiff', 'avif', 'heic', 'heif'].includes(source) && !['gif', 'webp', 'tiff', 'pdf'].includes(target)) {
       notices.add('Для анимации и многостраничных изображений — только первый кадр.');
     }
-    if (target === 'jpg' && !['jpg', 'jpeg'].includes(source)) notices.add('Прозрачность, если есть, станет белым фоном.');
+    if (target === 'jpg' && !['jpg', 'jpeg'].includes(source)) notices.add(`Прозрачность, если есть, заменится фоном ${options.photo_background || '#ffffff'}.`);
     if (source === 'svg') notices.add('Векторные объекты превратятся в пиксели.');
     if (['xlsx', 'csv', 'tsv', 'json'].includes(source) && ['csv', 'tsv', 'json'].includes(target)) {
       notices.add('Сохраняются значения, без оформления и формул.');

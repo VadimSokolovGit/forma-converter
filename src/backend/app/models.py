@@ -14,6 +14,9 @@ class Options(BaseModel):
     pdf_split: bool = False
     pdf_searchable: bool = False
     compression_level: Literal["fast", "balanced", "small"] = "balanced"
+    color_profile: Literal["preserve", "srgb", "remove"] = "preserve"
+    photo_metadata: Literal["preserve", "no_gps", "remove"] = "no_gps"
+    photo_background: str = Field(default="#ffffff", pattern=r"^#[0-9a-fA-F]{6}$")
     quality: int = Field(default=90, ge=20, le=100)
     dpi: int = Field(default=150, ge=72, le=300)
     merge: bool = False

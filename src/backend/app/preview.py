@@ -25,7 +25,15 @@ _CACHE_ITEMS = 32
 def thumbnail(image, zoom=1):
     image.thumbnail((800 * zoom, 1100 * zoom), Image.Resampling.LANCZOS)
     buffer = io.BytesIO()
-    with rgb(image) as opaque:
+    from app.converters.photo_settings import prepare_color
+    from app.models import Options
+
+    display = (
+        prepare_color(image, "png", Options(color_profile="srgb", photo_metadata="remove"))
+        if image.info.get("icc_profile")
+        else image.copy()
+    )
+    with display, rgb(display) as opaque:
         opaque.save(buffer, "PNG", optimize=True)
     return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 

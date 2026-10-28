@@ -77,3 +77,6 @@ main { max-width: 1200px; padding: 0 24px; }
 #preset-form { margin-top: 10px; }
 #preset-name { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface); }
 #preset-error { font-size: 12px; }
+
+#photo-background { width:72px;min-height:44px;padding:4px;border:1px solid var(--border);border-radius:8px;vertical-align:middle; }
+#photo-background-value { margin-left:12px; }

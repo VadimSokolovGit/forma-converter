@@ -47,7 +47,7 @@ $('compression-form').addEventListener('submit', async (event) => {
     files.filter(f => !f.nativeId).forEach(f => body.append('files', f));
     const action = $('compression-action').value;
     body.append('target', action === 'pack' ? $('compression-format').value : 'zip');
-    body.append('options', JSON.stringify({operation: action, compression_level: $('compression-level').value}));
+    body.append('options', JSON.stringify({operation: action, photo_metadata: 'preserve', compression_level: $('compression-level').value}));
     $('compression-status').textContent = 'Передаём файлы…';
     let job = nativeFiles.length ? await api.convert(files, body.get('target'), JSON.parse(body.get('options'))) : await request('/jobs', {method: 'POST', body});
     active = job.id;

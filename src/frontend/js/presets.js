@@ -1,5 +1,6 @@
 /** Complete snapshots avoid inheriting unrelated settings from a previous task. */
 export const defaults = {
+  color_profile: 'preserve', photo_metadata: 'no_gps', photo_background: '#ffffff',
   quality: 90, dpi: 150, max_side: null, merge: false,
   ocr_language: 'rus+eng', ocr_mode: 'auto', ocr_profile: 'quality',
   video_mode: 'auto', video_speed: 'balanced', video_encoder: 'cpu',

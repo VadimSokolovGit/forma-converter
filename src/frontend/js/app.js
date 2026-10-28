@@ -178,6 +178,9 @@ function renderTargets() {
   $('#dpi-control').hidden = !((pdfSource && ['jpg', 'png', 'webp', 'tiff'].includes(state.target)) ||
     (state.target === 'pdf' && sources.some((source) => imageExtsForDpi().includes(source))));
   const imageExts = state.catalog.groups.find((group) => group.id === 'images').extensions;
+  $('#photo-control').hidden = !sources.some(source => imageExts.includes(source)) || !['jpg','png','webp','avif','tiff','bmp','gif','ico','pdf'].includes(state.target);
+  $('#photo-background').disabled = !['jpg','bmp','pdf'].includes(state.target);
+  $('#photo-background-value').textContent = $('#photo-background').value;
   const recognizesText = ['txt', 'docx'].includes(state.target) &&
     sources.some((source) => source === 'pdf' || imageExts.includes(source));
   $('#ocr-control').hidden = !recognizesText;
@@ -206,7 +209,7 @@ function renderTargets() {
   $('#csv-control').hidden = !['csv', 'tsv'].includes(state.target) || !sources.length ||
     !sources.every((source) => ['xlsx', 'csv', 'tsv', 'json'].includes(source));
   $('#csv-delimiter-control').hidden = state.target === 'tsv';
-  const extraControls = ['sheet', 'csv', 'video', 'media', 'ocr', 'quality', 'dpi', 'resize'].filter(
+  const extraControls = ['sheet', 'csv', 'video', 'media', 'ocr', 'quality', 'dpi', 'resize', 'photo'].filter(
     (name) => !document.querySelector(`#${name}-control`).hidden
   );
   const advanced = $('#advanced-options');

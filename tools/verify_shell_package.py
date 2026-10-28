@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +15,10 @@ from PyInstaller.archive.readers import CArchiveReader
 
 
 def main():
-    path = ROOT.parent / "Установщик/Forma-Setup-1.2.18-x64.msi"
+    version = tomllib.loads((ROOT / "src/backend/pyproject.toml").read_text("utf-8"))[
+        "project"
+    ]["version"]
+    path = ROOT.parent / f"Установщик/Forma-Setup-{version}-x64.msi"
     database = msilib.OpenDatabase(str(path), msilib.MSIDBOPEN_READONLY)
     rows = values(
         database, "SELECT `Root`, `Key`, `Name`, `Value`, `Component_` FROM `Registry`"

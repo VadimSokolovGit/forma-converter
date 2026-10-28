@@ -139,6 +139,17 @@
                   </select>
                   <p class="field-help">Для TSV разделитель всегда табуляция. Если часть символов не помещается в кодировку, выберите UTF-8.</p>
                 </div>
+                <div class="option-block" id="photo-control" hidden>
+                  <h3>Цвет и метаданные фото</h3>
+                  <label class="field-label" for="color-profile">Цветовой профиль</label>
+                  <select id="color-profile"><option value="preserve">Сохранить исходный ICC</option><option value="srgb">Преобразовать в sRGB — для экранов и сайтов</option><option value="remove">Удалить ICC без управления цветом</option></select>
+                  <label class="field-label" for="photo-metadata">Метаданные EXIF</label>
+                  <select id="photo-metadata"><option value="no_gps" selected>Сохранить EXIF камеры, удалить GPS</option><option value="preserve">Сохранить EXIF, включая GPS</option><option value="remove">Удалить все EXIF</option></select>
+                  <p class="field-help">Переносятся стандартные EXIF. XMP/IPTC, MakerNote и встроенные миниатюры не копируются. Для PDF исходный ICC и EXIF не переносятся; при управлении цветом используется sRGB.</p>
+                  <label class="field-label" for="photo-background">Фон вместо прозрачности — JPEG, BMP и PDF</label>
+                  <input id="photo-background" type="color" value="#ffffff" /><span id="photo-background-value">#ffffff</span>
+                  <p class="field-help">В форматах с прозрачностью фон остаётся прозрачным. Если исходного ICC нет, RGB считается sRGB.</p>
+                </div>
                 <div class="option-block" id="ocr-control" hidden>
                   <label class="field-label" for="ocr-mode">Распознавание текста — OCR</label>
                   <select id="ocr-mode">

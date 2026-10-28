@@ -83,7 +83,7 @@ def convert(source, output, target, options):
         with Image.open(source) as image:
             if getattr(image, "n_frames", 1) > 1:
                 raise ConversionError("Для анимированного PNG используйте упаковку без потерь.")
-            image.save(output, "PNG", optimize=True, compress_level=level)
+        images.convert(source, output, "png", settings)
     elif extension in IMAGES:
         images.convert(source, output, "jpg" if extension == "jpeg" else extension, settings)
         warn("JPEG/WebP: возможно снижение качества. PNG оптимизируется без потери пикселей.")
@@ -100,7 +100,10 @@ def convert(source, output, target, options):
     else:
         media.convert(source, output, extension, settings)
         warn("Медиа перекодировано с потерей качества; проверьте дорожки и субтитры.")
-    if output.stat().st_size >= source.stat().st_size:
+    metadata_change = extension in IMAGES and (
+        options.photo_metadata != "preserve" or options.color_profile != "preserve"
+    )
+    if output.stat().st_size >= source.stat().st_size and not metadata_change:
         shutil.copyfile(source, output)
         warn("Уменьшить размер не удалось: сохранена исходная версия без дополнительных потерь.")
     return [output]

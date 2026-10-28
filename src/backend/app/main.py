@@ -130,7 +130,8 @@ async def local_requests(request: Request, call_next):
     )
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; img-src 'self' blob: data:; style-src 'self'; "
-        f"script-src {scripts}; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        f"script-src {scripts}; connect-src 'self'; frame-ancestors 'none'; "
+        "base-uri 'none'; form-action 'self'"
     )
     return response
 

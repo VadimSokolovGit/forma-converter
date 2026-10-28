@@ -240,6 +240,27 @@ def main():
                         "Hot CLI file-open reuses Cocoa window and runs photo preset"
                     )
                 finally:
+                    for log_file in (folder / "gui/logs").glob("*.log"):
+                        shutil.copyfile(log_file, reports / ("gui-" + log_file.name))
+                    inbox = folder / "gui/shell-inbox"
+                    if inbox.exists():
+                        (reports / "shell-inbox.json").write_text(
+                            json.dumps(
+                                [
+                                    json.loads(p.read_text("utf-8"))
+                                    for p in inbox.glob("*.json")
+                                ]
+                            ),
+                            encoding="utf-8",
+                        )
+                    subprocess.run(
+                        [
+                            "/usr/sbin/screencapture",
+                            "-x",
+                            str(reports / "native-window.png"),
+                        ],
+                        check=False,
+                    )
                     if process.poll() is None:
                         os.killpg(process.pid, signal.SIGTERM)
                         try:

@@ -1,35 +1,35 @@
-/* Conversion stays within reach; secondary actions appear on demand. */
-:root { --conversion-bar-height: 96px; }
+/* Conversion actions belong to the settings panel. */
 html { scroll-padding-top: 76px; }
-body.converter-open { padding-bottom: calc(var(--conversion-bar-height) + 20px); }
-body.converter-open :is(button, select, input, summary, [tabindex]) {
-  scroll-margin-bottom: calc(var(--conversion-bar-height) + 20px);
-}
 .sr-only {
   position: absolute !important; width: 1px !important; height: 1px !important;
   padding: 0 !important; margin: -1px !important; overflow: hidden !important;
   clip-path: inset(50%); white-space: nowrap; border: 0 !important;
 }
 .conversion-bar {
-  position: fixed; z-index: 20; inset: auto 0 0; border-top: 1px solid var(--border);
-  background: var(--surface); box-shadow: 0 -6px 24px #00000012;
-  padding-bottom: env(safe-area-inset-bottom);
+  position: static;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
-.conversion-bar-inner {
-  display: flex; align-items: center; gap: 24px; max-width: 1200px;
-  margin: auto; padding: 16px 24px;
+.settings-panel .conversion-bar-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
-.conversion-bar-info { min-width: 0; flex: 1; }
-.conversion-bar-selection { display: flex; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
-.conversion-bar-selection > span { color: var(--muted); }
-#bar-format { min-height: 32px; margin: 0; padding: 2px 6px; font-size: 14px; font-weight: 650; }
-#bar-format:hover { text-decoration: underline; }
+.conversion-bar-info { min-width: 0; }
+.conversion-bar-info:has(#conversion-warnings[hidden]) { display: none; }
+.settings-panel .conversion-bar #convert-button { width: 100%; min-width: 0; }
 .conversion-bar .convert-caption { margin: 3px 0 0; text-align: left; font-size: 12px; line-height: 1.5; }
 .conversion-bar #convert-button { width: auto; flex-shrink: 0; min-width: 225px; box-shadow: none; }
 .conversion-bar #convert-button:not(:disabled) { background: var(--accent); }
 .conversion-bar #convert-button:not(:disabled):hover { background: var(--accent); transform: none; filter: brightness(1.08); }
 .conversion-bar #convert-button:disabled { box-shadow: none; }
-#toast { bottom: calc(var(--conversion-bar-height) + 16px); z-index: 30; }
+#toast { bottom: 24px; z-index: 30; }
 body:not(.converter-open) #toast { bottom: 24px; }
 
 .advanced-options { border: 0; border-block: 1px solid var(--border); border-radius: 0; }

@@ -103,6 +103,13 @@
             </button>
             <select id="target-format" hidden tabindex="-1" aria-hidden="true"><option value="pdf">PDF</option></select>
             <p id="format-hint" class="field-help" hidden></p>
+            <label class="toggle-row" id="merge-control"
+              ><span><strong>Объединить в один PDF</strong></span
+              ><input id="merge" type="checkbox" role="switch" /><span
+                class="toggle"
+                aria-hidden="true"
+              ></span
+            ></label>
             <details class="advanced-options" id="advanced-options">
               <summary><span class="settings-overview"><span class="field-label">Параметры</span><strong id="settings-summary">PDF</strong></span><span class="settings-edit">Изменить</span></summary>
               <div class="advanced-content">
@@ -240,31 +247,23 @@
                     <option value="800">До 800 px — для почты</option>
                   </select>
                 </div>
-                <label class="toggle-row" id="merge-control"
-                  ><span><strong>Объединить в один PDF</strong></span
-                  ><input id="merge" type="checkbox" role="switch" /><span
-                    class="toggle"
-                    aria-hidden="true"
-                  ></span
-                ></label>
+
               </div>
             </details>
-
-          </section>
-        </div>
-        <div class="conversion-bar" id="conversion-bar" role="region" aria-label="Запуск конвертации">
-          <div class="conversion-bar-inner">
-            <div class="conversion-bar-info">
-              <div class="conversion-bar-selection"><strong id="bar-file-count">Файлы не выбраны</strong><span aria-hidden="true">→</span><button type="button" id="bar-format" class="text-button" aria-label="Изменить выходной формат" disabled>PDF</button></div>
-              <p class="convert-caption sr-only" id="convert-caption">Добавьте файлы для конвертации.</p>
-            <aside id="conversion-warnings" class="conversion-warnings" aria-label="Возможные потери при конвертации" hidden>
-              <p id="warning-brief"></p><details id="warning-details"><summary>Подробнее</summary><ul id="warning-list"></ul></details>
-            </aside>
+            <div class="conversion-bar" id="conversion-bar" role="region" aria-label="Запуск конвертации">
+              <div class="conversion-bar-inner">
+                <div class="conversion-bar-info">
+                  <p class="convert-caption sr-only" id="convert-caption">Добавьте файлы для конвертации.</p>
+                <aside id="conversion-warnings" class="conversion-warnings" aria-label="Возможные потери при конвертации" hidden>
+                  <p id="warning-brief"></p><details id="warning-details"><summary>Подробнее</summary><ul id="warning-list"></ul></details>
+                </aside>
+                </div>
+                <button id="convert-button" class="primary-button" aria-describedby="convert-caption" disabled>
+                  <span>Конвертировать</span><span data-icon="arrow"></span>
+                </button>
+              </div>
             </div>
-            <button id="convert-button" class="primary-button" aria-describedby="convert-caption" disabled>
-              <span>Конвертировать</span><span data-icon="arrow"></span>
-            </button>
-          </div>
+          </section>
         </div>
         <section id="pdf-editor" class="panel pdf-editor" aria-labelledby="pdf-editor-heading" hidden>
           <div class="pdf-editor-heading"><div><h2 id="pdf-editor-heading" tabindex="-1">Редактор страниц PDF</h2><p>Поворот, порядок и выбор страниц. Изменения сохраняются в новую копию.</p></div><button id="pdf-editor-pick" type="button" class="secondary-button">Открыть PDF</button><input id="pdf-editor-file" type="file" accept="application/pdf,.pdf" hidden /></div>

@@ -82,8 +82,8 @@ async function main() {
     assert.equal(await page.locator('#target-format').inputValue(), 'jpg');
     assert.equal(await page.locator('#advanced-options').getAttribute('open'), null);
     assert.equal(await page.locator('#settings-summary').textContent(), 'JPEG · 80% · до 1920 px');
-    assert.equal(await page.locator('#bar-file-count').textContent(), '2 файла');
-    assert.equal(await page.locator('#bar-format').textContent(), 'JPEG');
+    assert.match(await page.locator('#file-counter').textContent(), /2 \/ 20/);
+    assert.equal(await page.locator('.settings-panel #convert-button').count(), 1);
     await page.locator('#advanced-options > summary').click();
     await page.locator('#quality').fill('75');
     await page.locator('#quality').dispatchEvent('input');
@@ -95,10 +95,11 @@ async function main() {
       await page.setViewportSize(viewport);
       await page.locator('#advanced-options').evaluate((element) => { element.open = true; });
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.locator('#convert-button').scrollIntoViewIfNeeded();
       const button = await page.locator('#convert-button').boundingBox();
       assert.ok(button.y >= 0 && button.y + button.height <= viewport.height + 1);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.locator('#bar-format').click();
+      await page.locator('#format-trigger').click();
       assert.ok(await page.locator('#format-query').evaluate((element) => document.activeElement === element));
       await page.keyboard.press('Escape');
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -106,7 +107,7 @@ async function main() {
     await page.screenshot({path: path.join(report, 'bar-narrow.png')});
     await page.setViewportSize({width: 1280, height: 900});
     await page.locator('#advanced-options').evaluate((element) => { element.open = false; });
-    checks.push('Profile stays collapsed, summary updates, fixed convert button visible with expanded settings at 1140/760/390px');
+    checks.push('Profile stays collapsed, summary updates, convert button inside settings with expanded settings at 1140/760/390px');
     await page.locator('#convert-button').click();
     await page.locator('#active-job .job-status.partial').waitFor();
     assert.equal(await page.locator('#active-job .download-result').count(), 1);

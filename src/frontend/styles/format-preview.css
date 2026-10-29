@@ -27,15 +27,8 @@
 #warning-brief { margin: 0; font-size: 12px; line-height: 1.55; }
 #warning-details summary { cursor: pointer; font-size: 12px; padding-top: 6px; }
 #warning-details ul { max-height: none; }
-.conversion-bar .conversion-warnings { display: flex; align-items: flex-start; gap: 12px; position: relative; margin: 7px 0 0; padding: 8px 10px; }
-.conversion-bar #warning-brief { flex: 1; min-width: 0; }
-.conversion-bar #warning-details { flex-shrink: 0; }
-.conversion-bar #warning-details summary { padding-top: 0; line-height: 1.55; }
-.conversion-bar #warning-details ul {
-  position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; max-height: 40vh; overflow: auto;
-  padding: 16px 18px 16px 30px; margin: 0; color: var(--text); background: var(--surface);
-  border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow);
-}
+.conversion-bar .conversion-warnings { margin: 0; padding: 10px 12px; }
+.conversion-bar #warning-details ul { margin: 8px 0 0; padding-left: 18px; }
 .conversion-bar #warning-details li + li { margin-top: 8px; }
 
 .comparison-controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 20px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; align-items: center; }

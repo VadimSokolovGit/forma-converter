@@ -14,9 +14,12 @@ exports.testWideLayout = async (browser, ready, report, checks, errors) => {
     await page.setViewportSize(viewport);
     const workspace = await page.locator('.workspace').boundingBox();
     const settings = await page.locator('.settings-panel').boundingBox();
+    await page.locator('#convert-button').scrollIntoViewIfNeeded();
     const button = await page.locator('#convert-button').boundingBox();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.ok(Math.abs(button.x + button.width - workspace.x - workspace.width) < 2);
+    assert.ok(button.x >= settings.x && button.x + button.width <= settings.x + settings.width);
+    assert.equal(await page.locator('.settings-panel #convert-button').count(), 1);
+    assert.equal(await page.locator('#conversion-bar').evaluate(el => getComputedStyle(el).position), 'static');
     assert.ok(button.y >= 0 && button.y + button.height <= viewport.height + 1);
     if (viewport.width >= 1280) {
       assert.ok(settings.width >= 360 && settings.width <= 521);
@@ -39,5 +42,5 @@ exports.testWideLayout = async (browser, ready, report, checks, errors) => {
   await page.waitForTimeout(300);
   await page.screenshot({path: path.join(report, 'wide-files-light.png')});
   await page.close();
-  checks.push('Fluid workspace and aligned action bar at 390/760/1140/1280/1920/2560px; bounded settings; wide empty/files/expanded settings in both themes');
+  checks.push('Fluid workspace and actions inside settings at 390/760/1140/1280/1920/2560px; bounded settings; wide empty/files/expanded settings in both themes');
 };

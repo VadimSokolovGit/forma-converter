@@ -11,7 +11,7 @@ import { api } from './api.js';
 import { desktop } from './desktop.js';
 import { targetOptions } from './format-options.js';
 import { settingsSummary } from './settings-summary.js';
-import { escape, extension, fileClass, fileCount, icon, mountIcons, toast } from './ui.js';
+import { escape, extension, fileClass, icon, mountIcons, toast } from './ui.js';
 
 const $ = (selector) => document.querySelector(selector);
 const state = {
@@ -185,15 +185,12 @@ function renderTargets() {
     (name) => !document.querySelector(`#${name}-control`).hidden
   );
   const advanced = $('#advanced-options');
-  advanced.hidden = extraControls.length === 0 && state.target !== 'pdf';
+  advanced.hidden = extraControls.length === 0;
   if (advanced.hidden) advanced.open = false;
   const summaryControls = [...extraControls];
   if (!$('#audio-bitrate-control').hidden) summaryControls.push('audio-bitrate');
   if (!$('#video-dimensions-control').hidden) summaryControls.push('video-dimensions');
   $('#settings-summary').textContent = settingsSummary(state.target, currentOptions(), summaryControls);
-  $('#bar-file-count').textContent = sources.length ? fileCount(sources.length) : 'Файлы не выбраны';
-  $('#bar-format').textContent = state.target === 'jpg' ? 'JPEG' : state.target.toUpperCase() || 'Выберите формат';
-  $('#bar-format').disabled = state.busy;
   const selection = JSON.stringify([state.target, state.files.map((item) => [item.file.name, item.file.size])]);
   if (!state.busy && selection !== state.barSelection) {
     $('#convert-caption').textContent = sources.length ? 'Файлы готовы к конвертации.' : 'Добавьте файлы для конвертации.';
@@ -240,14 +237,6 @@ function renderTargets() {
   pdfEditor.update(state.files.map(item => item.file), state.target, state.activeJob, state.pdfFormatChosen || Boolean(state.preset));
 }
 
-// Reserve the bar's actual height, including caption wrapping and system font scaling.
-new ResizeObserver(([entry]) => {
-  const height = Math.ceil(entry.target.getBoundingClientRect().height);
-  if (height) document.documentElement.style.setProperty('--conversion-bar-height', `${height}px`);
-}).observe($('#conversion-bar'));
-$('#bar-format').addEventListener('click', () => {
-  formatPicker.show();
-});
 $('#advanced-options').addEventListener('toggle', (event) => {
   event.currentTarget.querySelector('.settings-edit').textContent = event.currentTarget.open ? 'Свернуть' : 'Изменить';
 });

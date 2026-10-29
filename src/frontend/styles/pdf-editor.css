@@ -22,4 +22,3 @@
 @media(max-width:600px) { .pdf-editor { padding:16px; }.pdf-editor-heading { align-items:flex-start;flex-direction:column; }.pdf-editor-pages { grid-template-columns:repeat(2,minmax(0,1fr)); }.pdf-page-image { height:160px; }.pdf-page img { max-height:140px;max-width:100px; }.pdf-page-buttons button { padding:6px; } }
 
 .pdf-editor-toolbar { position:sticky;top:68px;z-index:5;background:var(--surface); }
-.pdf-editor-active .conversion-bar { display:none; }

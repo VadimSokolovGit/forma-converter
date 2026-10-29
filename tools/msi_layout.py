@@ -8,7 +8,11 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from installer_layout import inventory
-from shell_integrations import windows_entries, windows_openwith_entries
+from shell_integrations import (
+    windows_compression_entries,
+    windows_entries,
+    windows_openwith_entries,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = "http://wixtoolset.org/schemas/v4/wxs"
@@ -371,6 +375,28 @@ def generate(version: str, test: bool):
             node(integration, "RegistryValue", **attributes)
         node(
             package.find(f"{{{NS}}}Feature"), "ComponentRef", Id="FormaShellIntegration"
+        )
+    if not test:
+        compression = node(
+            install,
+            "Component",
+            Id="FormaCompressionShellIntegration",
+            Guid="347BB7A6-20FC-4935-AB12-2A3995C06B28",
+            Bitness="always64",
+        )
+        for index, (key, name, value) in enumerate(
+            windows_compression_entries("[#" + file_ids["Forma.exe"] + "]")
+        ):
+            attributes = {"Root": "HKCU", "Key": key, "Value": value, "Type": "string"}
+            if name is not None:
+                attributes["Name"] = name
+            if index == 0:
+                attributes["KeyPath"] = "yes"
+            node(compression, "RegistryValue", **attributes)
+        node(
+            package.find(f"{{{NS}}}Feature"),
+            "ComponentRef",
+            Id="FormaCompressionShellIntegration",
         )
     if not test:
         import sys

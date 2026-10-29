@@ -30,6 +30,16 @@ def windows_entries(executable):
     return entries
 
 
+def windows_compression_entries(executable):
+    root = r"Software\Classes\*\shell\FormaCompress"
+    return [
+        (root, "MUIVerb", "Сжать через Forma"),
+        (root, "MultiSelectModel", "Player"),
+        (root, "Icon", executable),
+        (root + r"\command", None, f'"{executable}" --shell-profile compress -- "%1"'),
+    ]
+
+
 def windows_openwith_entries(executable, extensions):
     application = r"Software\Classes\Applications\Forma.exe"
     progid = r"Software\Classes\Forma.File"

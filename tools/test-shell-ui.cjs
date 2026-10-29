@@ -18,6 +18,20 @@ const {spawn}=require('node:child_process');const {createInterface}=require('nod
  await page.waitForFunction(()=>window.quickCalls.length===1);
  await page.waitForFunction(async()=>{const j=await(await fetch('/api/jobs/'+window.shellJob)).json();return j.status==='done';},{},{timeout:30000});
  const call=await page.evaluate(()=>window.quickCalls[0]);if(call.target!=='jpg'||call.options.quality!==80||call.options.max_side!==1920||call.ids.join()!=='third')throw Error('Incorrect quick action: '+JSON.stringify(call));
- if(errors.length)throw Error(errors.join('\n'));console.log('Shell UI passed: multiple files, no conversion on Open, isolated quick-action batch, real JPEG output and photo profile');
+
+ await page.locator('#active-job .job-status.done').waitFor({state:'attached'});
+ await page.evaluate(()=>{window.shellPending.push({profile:'compress',files:[{nativeId:'fourth',name:'Photo4.png',size:200},{nativeId:'fifth',name:'Photo5.png',size:200}],errors:[]});window.dispatchEvent(new Event('forma:desktopchanged'));});
+ await page.waitForFunction(()=>!document.querySelector('#compression-view').hidden&&document.querySelectorAll('#compression-selection .file-row').length===2);
+ if(await page.evaluate(()=>window.quickCalls.length)!==1)throw Error('Compression unexpectedly started before settings review');
+ if(await page.locator('#compression-action').inputValue()!=='compress')throw Error('Wrong compression action');
+ await page.locator('#compression-submit').click();
+ await page.waitForFunction(()=>document.querySelector('#compression-status').textContent.startsWith('Готово'));
+ const compression=await page.evaluate(()=>window.quickCalls[1]);
+ if(compression.options.operation!=='compress'||compression.ids.join()!=='fourth,fifth')throw Error('Wrong Explorer compression files');
+ await page.evaluate(()=>{window.shellPending.push({profile:'compress',files:[{nativeId:'arbitrary',name:'Data.custom',size:200}],errors:[]});window.dispatchEvent(new Event('forma:desktopchanged'));});
+ await page.waitForFunction(()=>document.querySelector('#compression-action').value==='pack');
+ if(await page.locator('#compression-selection .file-row').count()!==1)throw Error('Previous compression files mixed into new request');
+ if(await page.locator('#compression-format').inputValue()!=='zip')throw Error('ZIP fallback not selected');
+ if(errors.length)throw Error(errors.join('\n'));console.log('Shell UI passed: conversion actions, Explorer compression of multiple files, real processing and ZIP fallback');
  }finally{if(browser)await browser.close();server.stdin.end('\n');}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -48,7 +48,7 @@ $testRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot 'storage/msi-test')) 
 $target = [IO.Path]::GetFullPath((Join-Path $testRoot ('upgrade-' + [guid]::NewGuid().ToString('N').Substring(0,8))))
 if (-not $target.StartsWith($testRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe test path.' }
 New-Item -ItemType Directory -Force -Path $target | Out-Null
-$logRoot = Join-Path $projectRoot 'docs/reports/1.2.21'
+$logRoot = Join-Path $projectRoot ("docs/reports/" + $new.version)
 New-Item -ItemType Directory -Force -Path $logRoot | Out-Null
 $actualRegistry = 'HKCU:\Software\Forma\Installer'
 $actualBefore = if (Test-Path -LiteralPath $actualRegistry) { Get-ItemProperty -LiteralPath $actualRegistry -Name InstallDir -ErrorAction SilentlyContinue | Select-Object -ExpandProperty InstallDir -ErrorAction SilentlyContinue } else { $null }

@@ -150,6 +150,7 @@ export function createCompressionFiles(onChange) {
   render();
   return {
     items,
+    add,
     setBusy(value) { busy = value; render(); },
     update(job, submitted) {
       const records = inputRecords(job);

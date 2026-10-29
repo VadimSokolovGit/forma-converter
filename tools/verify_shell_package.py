@@ -40,6 +40,15 @@ def main():
     assert not any(r[1] == r"Software\Classes\.docx" for r in openwith)
     commands = [r[3] for r in shell if r[1].endswith("\\command")]
     assert len(commands) == 4 and all(' -- "%1"' in command for command in commands)
+    compression = [r for r in rows if r[4] == "FormaCompressionShellIntegration"]
+    assert len(compression) == 4 and all(r[0] == "1" for r in compression)
+    assert any(r[2] == "MUIVerb" and r[3] == "Сжать через Forma" for r in compression)
+    compression_commands = [r[3] for r in compression if r[1].endswith("\\command")]
+    assert (
+        len(compression_commands) == 1
+        and ' --shell-profile compress -- "%1"' in compression_commands[0]
+    )
+    commands += compression_commands
     file_ids = {row[0] for row in values(database, "SELECT `File` FROM `File`")}
     assert all(
         re.search(r"\[#([^]]+)\]", command)[1] in file_ids for command in commands
@@ -49,6 +58,11 @@ def main():
         "SELECT `Feature_` FROM `FeatureComponents` WHERE `Component_`='FormaShellIntegration'",
     )
     assert len(links) == 1
+    compression_links = values(
+        database,
+        "SELECT `Feature_` FROM `FeatureComponents` WHERE `Component_`='FormaCompressionShellIntegration'",
+    )
+    assert compression_links == links
     archive = CArchiveReader(
         str(ROOT / "release/desktop/Forma/Forma.exe")
     ).open_embedded_archive("PYZ.pyz")
@@ -58,10 +72,12 @@ def main():
         json.dumps(
             {
                 "passed": True,
-                "registry_rows": len(shell),
+                "registry_rows": len(shell) + len(compression),
+                "compression_registry_rows": len(compression),
                 "openwith_rows": len(openwith),
                 "docx_openwith": True,
                 "commands": len(commands),
+                "compress_from_explorer": True,
                 "scope": "HKCU",
                 "feature": links[0][0],
                 "frozen_shell_modules": True,

@@ -1,6 +1,7 @@
 /** Consume user-authorized OS file selections only through the native bridge. */
 import {desktop} from './desktop.js';
 import {toast} from './ui.js';
+import {receiveCompressionRequest} from './compression-controls.js';
 export function createShellIntake({state, addFiles, renderTargets, showView, resetCategory}) {
   const pending = [];
   let reading = false;
@@ -11,6 +12,11 @@ export function createShellIntake({state, addFiles, renderTargets, showView, res
       if (!pending.length) pending.push(...await desktop.call('take_open_requests'));
       const request = pending.shift();
       if (!request) return;
+      if (request.profile === 'compress') {
+        if (!receiveCompressionRequest(request)) { pending.unshift(request); return; }
+        showView('compression');
+        return;
+      }
       showView('converter');
       resetCategory();
       const quick = request.profile !== 'open';

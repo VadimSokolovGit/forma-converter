@@ -8,7 +8,12 @@ from forma_desktop.inputs import InputService
 from forma_desktop.shell_intake import drain, enqueue
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from shell_integrations import mac_info, windows_entries, windows_openwith_entries
+from shell_integrations import (
+    mac_info,
+    windows_compression_entries,
+    windows_entries,
+    windows_openwith_entries,
+)
 
 
 def mature(folder):
@@ -39,6 +44,34 @@ def test_cold_start_and_actions_are_separate(tmp_path):
     mature(tmp_path)
     requests = drain(tmp_path, InputService(None))
     assert [r["profile"] for r in requests] == ["pdf", "photo"]
+
+
+def test_compression_accepts_multiple_arbitrary_files_for_archiving(tmp_path):
+    first, second = tmp_path / "data.custom", tmp_path / "other.blob"
+    first.write_bytes(b"first")
+    second.write_bytes(b"second")
+    for path in (first, second, first):
+        enqueue(tmp_path, [path], "compress")
+    mature(tmp_path)
+    requests = drain(tmp_path, InputService(None))
+    assert len(requests) == 1 and requests[0]["profile"] == "compress"
+    assert not requests[0]["errors"]
+    assert {file["name"] for file in requests[0]["files"]} == {first.name, second.name}
+    assert all(file["nativeId"] for file in requests[0]["files"])
+
+
+def test_compression_context_command_is_separate_and_quotes_file_paths():
+    rows = windows_compression_entries("[#FormaExecutable]")
+    assert len(rows) == 4
+    assert any(
+        name == "MUIVerb" and value == "Сжать через Forma" for _, name, value in rows
+    )
+    commands = [value for key, _, value in rows if key.endswith("\\command")]
+    assert commands == ['"[#FormaExecutable]" --shell-profile compress -- "%1"']
+    assert all(
+        key.startswith("Software\\Classes\\*\\shell\\FormaCompress")
+        for key, _, _ in rows
+    )
 
 
 def test_bad_requests_do_not_grant_files(tmp_path):

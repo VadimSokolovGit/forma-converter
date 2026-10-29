@@ -81,7 +81,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Forma Desktop")
     parser.add_argument("--data-dir", type=Path, help="Папка истории, результатов и журналов")
     parser.add_argument("--debug", action="store_true")
-    parser.add_argument("--shell-profile", choices=["open", "jpeg", "pdf", "photo"], default="open")
+    parser.add_argument(
+        "--shell-profile", choices=["open", "jpeg", "pdf", "photo", "compress"], default="open"
+    )
     parser.add_argument("files", nargs="*", help="Files selected in Explorer or Finder")
     arguments = parser.parse_args()
     storage = (arguments.data_dir or user_data_dir()).resolve()

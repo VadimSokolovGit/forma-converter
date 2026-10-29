@@ -60,3 +60,18 @@ $('compression-form').addEventListener('submit', async (event) => {
   }
 });
 mode(); syncSubmit();
+
+/** Explorer selections open the tool for review before any lossy processing. */
+export function receiveCompressionRequest(request) {
+  if (working) return false;
+  $('compression-clear').click();
+  const supported = new Set(['jpg','jpeg','png','webp','pdf','mp4','mkv','mov','webm','mp3','m4a','ogg','opus']);
+  const files = request.files || [];
+  const compressible = files.length && files.every(file => supported.has(file.name.split('.').pop().toLowerCase()));
+  $('compression-action').value = compressible ? 'compress' : 'pack';
+  $('compression-format').value = 'zip';
+  $('compression-result').hidden = true;
+  mode();
+  selection.add(files, request.errors || []);
+  return true;
+}

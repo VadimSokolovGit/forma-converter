@@ -6,7 +6,7 @@ import time
 import uuid
 from pathlib import Path
 
-PROFILES = {"open", "jpeg", "pdf", "photo"}
+PROFILES = {"open", "jpeg", "pdf", "photo", "compress"}
 MAX_REQUESTS = 100
 
 
@@ -62,7 +62,12 @@ def drain(storage, inputs):
             # Young requests must remain for the next poll.
             if path.exists() and time.time() - path.stat().st_mtime >= 0.6:
                 path.unlink(missing_ok=True)
-    result = [dict(inputs.register(list(dict.fromkeys(r["paths"]))), profile=r["profile"]) for r in requests]
+    result = [
+        dict(inputs.register(list(dict.fromkeys(r["paths"])), allow_unknown=True), profile=r["profile"])
+        if r["profile"] == "compress"
+        else dict(inputs.register(list(dict.fromkeys(r["paths"]))), profile=r["profile"])
+        for r in requests
+    ]
     for request in result:
         logging.getLogger(__name__).info(
             "Shell action %s: %s files", request["profile"], len(request["files"])

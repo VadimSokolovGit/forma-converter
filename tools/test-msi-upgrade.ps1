@@ -29,6 +29,20 @@ if ([FormaUpgradeTestState]::MsiQueryProductState($old.product_code) -ge 0 -or
 $dialogScript = [IO.File]::ReadAllText((Join-Path $projectRoot 'tools/test-msi-dialogs.ps1'))
 $dialogSource = [regex]::Match($dialogScript, "(?s)Add-Type -ReferencedAssemblies System.Drawing @'\r?\n(.*?)\r?\n'@").Groups[1].Value
 if (-not $dialogSource) { throw 'Could not load the existing MSI dialog inspection helper.' }
+# Hidden test dialogs may ignore BM_CLICK; post the dialog command directly.
+$oldClick = 'public static void Click(IntPtr button) {if(button==IntPtr.Zero)throw new Exception("Missing button");SendMessage(button,0xF5,IntPtr.Zero,IntPtr.Zero);}'
+$newClick = @'
+[DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr child);
+[DllImport("user32.dll")] static extern int GetDlgCtrlID(IntPtr child);
+[DllImport("user32.dll")] static extern bool PostMessage(IntPtr h,uint message,IntPtr w,IntPtr l);
+[DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr h);
+public static void Click(IntPtr button) {
+  if(button==IntPtr.Zero)throw new Exception("Missing button");
+  if(!PostMessage(GetParent(button),0x111,(IntPtr)GetDlgCtrlID(button),button))throw new Exception("Cannot post dialog command");
+}
+'@
+if (-not $dialogSource.Contains($oldClick)) { throw 'Unexpected dialog helper implementation.' }
+$dialogSource = $dialogSource.Replace($oldClick, $newClick)
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition $dialogSource
 $testRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot 'storage/msi-test')) + [IO.Path]::DirectorySeparatorChar
 $target = [IO.Path]::GetFullPath((Join-Path $testRoot ('upgrade-' + [guid]::NewGuid().ToString('N').Substring(0,8))))
@@ -43,7 +57,10 @@ function Wait-Dialog([string]$Text) {
     $limit = [DateTime]::UtcNow.AddSeconds(120)
     while ([DateTime]::UtcNow -lt $limit) {
         $window = [FormaMsiDialogTest]::Find($process.Id, $Text)
-        if ($window -ne [IntPtr]::Zero) { return $window }
+        if ($window -ne [IntPtr]::Zero) {
+            $button = [FormaMsiDialogTest]::Control($window, $Text)
+            if ($button -ne [IntPtr]::Zero -and [FormaMsiDialogTest]::IsWindowEnabled($button)) { return $window }
+        }
         if ($process.HasExited) { throw "Installer exited before dialog: $Text ($($process.ExitCode))." }
         Start-Sleep -Milliseconds 150
     }
@@ -64,6 +81,7 @@ try {
     $msiArguments = @('/i',('"'+$update+'"'),'/norestart','/L*V',('"'+(Join-Path $logRoot 'update-ui.log')+'"'))
     $process = Start-Process -FilePath "$env:SystemRoot/System32/msiexec.exe" -ArgumentList $msiArguments -WindowStyle Hidden -PassThru
     $welcome = Wait-Dialog 'Далее'
+    [FormaMsiDialogTest]::Capture($welcome,(Join-Path $logRoot 'update-welcome.png'))
     [FormaMsiDialogTest]::Click([FormaMsiDialogTest]::Control($welcome,'Далее'))
     $dialog = Wait-Dialog 'Обновить'
     [FormaMsiDialogTest]::Capture($dialog,(Join-Path $logRoot 'update-dialog.png'))
@@ -75,7 +93,7 @@ try {
             $window = [FormaMsiDialogTest]::Find($process.Id, $caption)
             if ($window -ne [IntPtr]::Zero) {
                 $button = [FormaMsiDialogTest]::Control($window, $caption)
-                if ($button -ne [IntPtr]::Zero) { [FormaMsiDialogTest]::Click($button); break }
+                if ($button -ne [IntPtr]::Zero -and [FormaMsiDialogTest]::IsWindowEnabled($button)) { [FormaMsiDialogTest]::Click($button); break }
             }
         }
         Start-Sleep -Milliseconds 300

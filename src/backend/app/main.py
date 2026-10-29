@@ -94,7 +94,7 @@ async def lifespan(application: FastAPI):
     await asyncio.to_thread(store.close)
 
 
-app = FastAPI(title="Forma API", version="1.2.20", lifespan=lifespan, docs_url=None, redoc_url=None)
+app = FastAPI(title="Forma API", version="1.2.21", lifespan=lifespan, docs_url=None, redoc_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]", "testserver"])
 

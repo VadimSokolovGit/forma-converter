@@ -1,5 +1,5 @@
 /* Files stay inside one drop surface; only the add tile opens the picker. */
-.upload-bottom:has(#clear-files[hidden]) { display: none; }
+.upload-bottom:has(#clear-files[hidden]), .upload-bottom:has(#compression-clear[hidden]) { display: none; }
 .upload-panel .file-area {
   flex: 1;
   min-width: 0;

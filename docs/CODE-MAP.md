@@ -122,3 +122,7 @@ Options.operation отделяет конвертацию от compress/pack/ext
 ## Карточки файлов
 
 `js/file-card.js` — разметка карточки; `js/file-rotation.js` — поворот предпросмотра. Файлы и их порядок управляются `file-controls.js`; серверный `converters/input_rotation.py` применяет угол без изменения исходника. [Интерфейс и проверки](FILE-GRID.md).
+
+## Сжатие и обновление
+
+`js/compression-files.js` управляет карточками и выбором файлов во вкладке сжатия, а `compression-controls.js` отправляет задания. `deploy/msi/FormaUI.wxs` содержит отдельный диалог обновления MSI; `tools/test-msi-upgrade.ps1` проверяет его на изолированной установке.

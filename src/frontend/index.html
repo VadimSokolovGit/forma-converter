@@ -330,23 +330,30 @@
       </section>
       <section id="compression-view" class="view" hidden>
         <div class="page-intro"><div class="intro-copy"><h1>Сжатие и архивы</h1></div></div>
-        <form id="compression-form" class="panel compression-workspace">
-          <div class="compression-inputs"><h2>Файлы</h2>
-            <label class="field-label" for="compression-files">Выберите до 20 файлов</label>
-            <input id="compression-files" type="file" multiple /><button id="compression-native" type="button" class="secondary-button" hidden>Выбрать с диска</button>
-            <p class="field-help">До 100 МБ на файл.</p>
-            <ul id="compression-selection"></ul>
-          </div>
-          <div class="compression-settings"><h2>Действие</h2>
+        <form id="compression-form" class="workspace compression-workspace">
+          <section class="upload-panel panel compression-inputs" aria-labelledby="compression-heading">
+            <div class="panel-heading"><h2 id="compression-heading">Файлы</h2><span id="compression-counter" class="muted">До 20 файлов</span></div>
+            <p id="compression-error" class="job-error upload-error" role="alert" hidden></p>
+            <input id="compression-files" type="file" multiple hidden />
+            <div id="compression-file-area" class="file-area">
+              <button id="compression-drop-zone" class="drop-zone" type="button" title="Добавить файлы. Изображение можно вставить через Ctrl+V">
+                <span class="upload-art" data-icon="upload"></span><strong>Перетащите файлы сюда</strong>
+                <span>или <em>выберите на компьютере</em></span><small id="compression-limits">До 100 МБ на файл · до 500 МБ за раз</small>
+              </button>
+              <div id="compression-selection" class="file-list" role="list" aria-label="Выбранные файлы"></div>
+            </div>
+            <div class="upload-bottom"><button id="compression-clear" class="text-button" type="button" hidden>Очистить</button></div>
+          </section>
+          <section class="settings-panel panel compression-settings"><div class="panel-heading"><h2>Действие</h2></div>
             <label class="field-label" for="compression-action">Что сделать</label>
             <select id="compression-action"><option value="compress">Уменьшить размер файла</option><option value="pack">Создать архив для каждого файла</option><option value="extract">Распаковать архивы</option></select>
             <div id="compression-format-row"><label class="field-label" for="compression-format">Формат архива</label><select id="compression-format"><option value="zip">ZIP — совместимость</option><option value="7z">7Z / LZMA2 — плотное сжатие</option><option value="tgz">TAR.GZ — скорость и совместимость</option><option value="xz">TAR.XZ — плотное сжатие</option></select></div>
             <div id="compression-level-row"><label class="field-label" for="compression-level">Приоритет</label><select id="compression-level"><option value="fast">Скорость</option><option value="balanced" selected>Баланс</option><option value="small">Меньший размер</option></select></div>
             <p id="compression-help" class="field-help"></p>
             <button class="primary-button" id="compression-submit" type="submit">Уменьшить размер</button>
-          </div>
+          </section>
         </form>
-        <section class="panel compression-result" aria-live="polite"><h2>Результат</h2><p id="compression-status">Добавьте файлы и выберите действие.</p><button id="compression-cancel" type="button" class="secondary-button" hidden>Отменить</button><div id="compression-results"></div></section>
+        <section id="compression-result" class="panel compression-result" aria-live="polite" hidden><h2>Результат</h2><p id="compression-status"></p><button id="compression-cancel" type="button" class="secondary-button" hidden>Отменить</button><div id="compression-results"></div></section>
       </section>
       <section id="settings-view" class="view" hidden>
         <div class="page-intro"><div class="intro-copy">

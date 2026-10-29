@@ -18,7 +18,11 @@ def rotate_frames(frames, angle):
 
 @contextmanager
 def prepared_source(source, options):
-    if source.suffix.lower() != ".pdf" or not options.rotation or options.operation != "convert":
+    if (
+        source.suffix.lower() != ".pdf"
+        or not options.rotation
+        or options.operation not in ("convert", "compress")
+    ):
         yield source, options
         return
     from pypdf import PdfWriter

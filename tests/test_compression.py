@@ -4,7 +4,7 @@ import zipfile
 
 import pytest
 from PIL import Image
-from pypdf import PdfWriter
+from pypdf import PdfReader, PdfWriter
 
 from tests.conftest import result_bytes, submit
 
@@ -69,3 +69,38 @@ def test_extract_rejects_traversal(client):
     )
     assert job["status"] == "failed"
     assert not job["outputs"]
+
+
+def test_rotation_is_not_undone_by_original_size_fallback(client):
+    source = io.BytesIO()
+    Image.new("RGB", (80, 40), "blue").save(source, "PNG", optimize=True)
+    job = submit(
+        client,
+        [("photo.png", source.getvalue())],
+        "zip",
+        json.dumps(
+            {
+                "operation": "compress",
+                "photo_metadata": "preserve",
+                "input_rotations": [90],
+            }
+        ),
+    )
+    assert job["status"] == "done", job
+    with Image.open(io.BytesIO(result_bytes(client, job))) as image:
+        assert image.size == (40, 80)
+
+
+def test_pdf_compression_preserves_selected_rotation(client):
+    source = io.BytesIO()
+    writer = PdfWriter()
+    writer.add_blank_page(width=300, height=100)
+    writer.write(source)
+    job = submit(
+        client,
+        [("page.pdf", source.getvalue())],
+        "zip",
+        json.dumps({"operation": "compress", "input_rotations": [90]}),
+    )
+    assert job["status"] == "done", job
+    assert PdfReader(io.BytesIO(result_bytes(client, job))).pages[0].rotation == 90

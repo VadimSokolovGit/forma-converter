@@ -1,6 +1,6 @@
 [project]
 name = "forma-converter"
-version = "1.2.20"
+version = "1.2.21"
 description = "Локальный конвертер популярных форматов на готовых движках"
 requires-python = ">=3.11,<3.15"
 dependencies = [

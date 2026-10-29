@@ -55,8 +55,22 @@
           <Publish Event="SpawnDialog" Value="CancelDlg" />
         </Control>
       </Dialog>
+      <Dialog Id="FormaUpdateDlg" Width="370" Height="270" Title="Обновление Forma">
+        <Control Id="Title" Type="Text" X="20" Y="18" Width="330" Height="30" Text="{\WixUI_Font_Bigger}Обновление Forma" />
+        <Control Id="Description" Type="Text" X="20" Y="65" Width="330" Height="85" Text="Найдена установленная версия Forma. Закройте приложение и нажмите «Обновить».&#13;&#10;&#13;&#10;Папка установки, выбранные компоненты, настройки и ваши файлы сохранятся." />
+        <Control Id="Back" Type="PushButton" X="170" Y="233" Width="56" Height="17" Text="Назад">
+          <Publish Event="NewDialog" Value="WelcomeDlg" />
+        </Control>
+        <Control Id="Update" Type="PushButton" X="232" Y="233" Width="66" Height="17" Default="yes" Text="Обновить">
+          <Publish Event="EndDialog" Value="Return" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="233" Width="56" Height="17" Cancel="yes" Text="Отмена">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
       <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
-      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="FormaFeaturesDlg" Condition="NOT Installed AND NOT LEGACYINNO" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="FormaFeaturesDlg" Condition="NOT Installed AND NOT LEGACYINNO AND NOT WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="FormaUpdateDlg" Condition="NOT Installed AND NOT LEGACYINNO AND WIX_UPGRADE_DETECTED" />
       <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="FormaLegacyDlg" Condition="NOT Installed AND LEGACYINNO" />
       <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Condition="Installed AND PATCH" />
       <Publish Dialog="FormaFeaturesDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="1" Condition="Installed" />

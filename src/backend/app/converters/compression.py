@@ -101,7 +101,7 @@ def convert(source, output, target, options):
         media.convert(source, output, extension, settings)
         warn("Медиа перекодировано с потерей качества; проверьте дорожки и субтитры.")
     metadata_change = extension in IMAGES and (
-        options.photo_metadata != "preserve" or options.color_profile != "preserve"
+        options.photo_metadata != "preserve" or options.color_profile != "preserve" or options.rotation
     )
     if output.stat().st_size >= source.stat().st_size and not metadata_change:
         shutil.copyfile(source, output)

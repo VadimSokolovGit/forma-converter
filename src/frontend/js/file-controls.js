@@ -256,6 +256,7 @@ export function createFilesController(state, renderTargets, setAccept) {
     if (state.catalog && !desktop.enabled) addFiles([...event.dataTransfer.files]);
   });
   window.addEventListener('paste', (event) => {
+    if ($('#converter-view').hidden) return;
     const pasted = [...(event.clipboardData?.files || [])];
     if (!state.catalog || !pasted.length) return;
     event.preventDefault();

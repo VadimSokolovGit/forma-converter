@@ -82,18 +82,36 @@ def create_window(server, storage, icon):
     def wire_drop():
         from webview.dom import DOMEventHandler
 
-        def dropped(event):
+        def dropped(event, event_name, allow_unknown):
             if not event.get("dataTransfer", {}).get("files"):
                 return  # Reordering cards is handled entirely by the frontend.
-            paths = [item["pywebviewFullPath"] for item in event.get("dataTransfer", {}).get("files", [])
-                     if item.get("pywebviewFullPath")]
-            payload = inputs.register(paths) if paths else {
-                "files": [], "errors": ["Не удалось получить пути. Нажмите «выберите на компьютере»."]
-            }
-            window.evaluate_js("window.dispatchEvent(new CustomEvent('forma:nativefiles', {detail: "
-                               + json.dumps(payload, ensure_ascii=True) + "}));")
+            paths = [
+                item["pywebviewFullPath"]
+                for item in event.get("dataTransfer", {}).get("files", [])
+                if item.get("pywebviewFullPath")
+            ]
+            payload = (
+                inputs.register(paths, allow_unknown=allow_unknown)
+                if paths
+                else {"files": [], "errors": ["Не удалось получить пути. Нажмите «выберите на компьютере»."]}
+            )
+            window.evaluate_js(
+                "window.dispatchEvent(new CustomEvent("
+                + json.dumps(event_name)
+                + ", {detail: "
+                + json.dumps(payload, ensure_ascii=True)
+                + "}));"
+            )
 
-        window.dom.get_element("#file-area").on("drop", DOMEventHandler(dropped, prevent_default=True))
+        for selector, event_name, allow_unknown in (
+            ("#file-area", "forma:nativefiles", False),
+            ("#compression-file-area", "forma:compressionnativefiles", True),
+        ):
+
+            def handle(event, name=event_name, unknown=allow_unknown):
+                dropped(event, name, unknown)
+
+            window.dom.get_element(selector).on("drop", DOMEventHandler(handle, prevent_default=True))
 
     window.events.loaded += wire_drop
     window.events.before_show += lambda: dark_titlebar(window)

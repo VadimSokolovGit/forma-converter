@@ -50,6 +50,7 @@ export function createPresetControls(state, renderTargets) {
     $('#task-preset').value = state.preset;
     $('#delete-preset').hidden = !state.presets.some((item) => item.id === state.preset);
     $('#save-preset').disabled = !state.target || state.busy || state.adding;
+    $('#preset-hint').hidden = !chosen || (available && !changed);
     $('#preset-hint').textContent = chosen
       ? (!available ? 'Профиль не подходит к выбранным файлам или нужен дополнительный движок. Выберите другой профиль. '
         : changed ? 'Параметры изменены. Можно сохранить новый профиль.' : 'Настройки профиля применены.')

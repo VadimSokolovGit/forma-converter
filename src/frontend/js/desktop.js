@@ -25,9 +25,6 @@ function renderSettings() {
     'Открывайте сохранённые файлы и папки. Задания видны один час; файлы в вашей папке остаются.';
   document.querySelector('#results-folder').value = desktop.settings.folder;
   document.querySelector('#auto-save').checked = desktop.settings.auto_save;
-  document.querySelector('#desktop-saving-hint').textContent = desktop.settings.auto_save
-    ? 'Готовые файлы автоматически сохраняются в выбранную папку.'
-    : 'Автосохранение выключено. Сохранить результат можно через меню «Ещё».';
 }
 
 async function initialize() {
@@ -36,7 +33,6 @@ async function initialize() {
     desktop.settings = await desktop.call('settings');
     desktop.enabled = true;
     document.querySelector('#desktop-settings-nav').hidden = false;
-    document.querySelector('#desktop-saving-hint').hidden = false;
     renderSettings();
     changed();
   } catch (error) {

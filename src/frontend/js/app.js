@@ -84,7 +84,6 @@ function setAccept(extensions) {
   const accepted = extensions || Object.keys(state.catalog.conversions);
   $('#file-input').accept = accepted.map((ext) => `.${ext}`).join(',');
   $('#upload-heading').textContent = 'Файлы';
-  $('#accepted-formats').textContent = `${accepted.length} поддерживаемых расширений`;
 }
 
 const { renderFiles, addFiles, trackJob, updateProgress } = createFilesController(state, renderTargets, setAccept);
@@ -200,21 +199,15 @@ function renderTargets() {
     $('#convert-caption').textContent = sources.length ? 'Файлы готовы к конвертации.' : 'Добавьте файлы для конвертации.';
   }
   state.barSelection = selection;
-  let hint = 'Отдельные файлы или один ZIP для скачивания.';
+  let hint = '';
   if (state.adding) {
     hint = 'Проверяем файлы и определяем формат…';
   } else if (!sources.length) {
-    hint = 'Выберите формат и добавьте файлы. Совместимость проверится после загрузки.';
+    hint = '';
   } else if (!targets.length) {
     hint = 'У этих файлов нет общего выходного формата. Конвертируйте их отдельными группами.';
   } else if (!targets.some((item) => item.available)) {
     hint = 'Нужный движок недоступен. Подробнее — во вкладке «Форматы».';
-  } else if (videoOutput) {
-    hint = $('#video-mode').value === 'copy'
-      ? 'Исходные потоки сохраняются без потери качества. Несовместимый контейнер потребует другого режима.'
-      : $('#video-mode').value === 'encode'
-        ? 'Видео перекодируется с выбранными качеством и скоростью.'
-        : 'Совместимые потоки копируются без перекодирования. В остальных случаях используется кодирование.';
   } else if (recognizesText && $('#ocr-mode').value === 'always') {
     hint = 'OCR всего документа сохраняет редактируемый текст. Таблицы и изображения в этом режиме не восстанавливаются.';
   } else if (pdfSource && state.target === 'docx') {
@@ -223,9 +216,10 @@ function renderTargets() {
   } else if (recognizesText) {
     hint = 'OCR распознает русский и английский текст со сканов и фотографий.';
   } else if (state.target === 'pdf') {
-    hint = 'Готовый документ для просмотра и печати.';
+    hint = '';
   }
   $('#format-hint').textContent = hint;
+  $('#format-hint').hidden = !hint;
   renderPresets();
   const warnings = conversionWarnings(sources, state.target, currentOptions());
   $('#conversion-warnings').hidden = !warnings.length;
@@ -320,6 +314,7 @@ async function initialize() {
     }
   } catch (error) {
     toast(`Не удалось подключиться к серверу: ${error.message}`);
+    $('#format-hint').hidden = false;
     $('#format-hint').textContent = 'Сервер недоступен. Запустите приложение и обновите страницу.';
   }
 }

@@ -46,7 +46,6 @@
         <div class="page-intro">
           <div class="intro-copy">
             <h1>Конвертер файлов</h1>
-            <p>Фото, PDF, Office, аудио и видео. Всё на вашем компьютере.</p>
           </div>
 
         </div>
@@ -59,13 +58,10 @@
               <h2 id="upload-heading">Файлы</h2>
               <span id="file-counter" class="muted">До 20 файлов</span>
             </div>
-            <p id="accepted-formats" class="accepted-formats" aria-live="polite"></p>
-            <p class="paste-hint" id="paste-hint">Можно вставить изображение из буфера: Ctrl+V</p>
-            <p class="field-help" id="desktop-saving-hint" hidden></p>
             <p id="upload-error" class="job-error upload-error" role="alert" hidden></p>
             <input type="file" id="file-input" multiple hidden />
             <div id="file-area" class="file-area">
-            <button id="drop-zone" class="drop-zone" type="button">
+            <button id="drop-zone" class="drop-zone" type="button" title="Добавить файлы. Изображение можно вставить через Ctrl+V">
               <span class="upload-art" data-icon="upload"></span><strong>Перетащите файлы сюда</strong>
               <span>или <em>выберите на компьютере</em></span
               ><small id="upload-limits">До 100 МБ на файл · до 500 МБ за раз</small>
@@ -73,8 +69,7 @@
             <div id="file-list" class="file-list" role="list" aria-label="Выбранные файлы"></div>
             </div>
             <div class="upload-bottom">
-              <span data-icon="lock"></span><span>Обрабатываются на вашем компьютере</span
-              ><button id="clear-files" class="text-button" hidden>Очистить</button>
+              <button id="clear-files" class="text-button" hidden>Очистить</button>
             </div>
           </section>
           <section class="settings-panel panel" aria-labelledby="settings-heading">
@@ -86,7 +81,7 @@
               <select id="task-preset" aria-describedby="preset-hint">
                 <option value="">Вручную</option>
               </select>
-              <p id="preset-hint" class="field-help" role="status">Выберите задачу или настройте параметры самостоятельно.</p>
+              <p id="preset-hint" class="field-help" role="status" hidden></p>
               <div class="preset-actions">
                 <button type="button" id="save-preset" class="text-button">Сохранить настройки</button>
                 <button type="button" id="delete-preset" class="text-button" hidden>Удалить профиль</button>
@@ -107,7 +102,7 @@
               ><span id="format-choice-label">Документ для просмотра и печати</span><span data-icon="chevron"></span>
             </button>
             <select id="target-format" hidden tabindex="-1" aria-hidden="true"><option value="pdf">PDF</option></select>
-            <p id="format-hint" class="field-help">Выберите формат и добавьте файлы.</p>
+            <p id="format-hint" class="field-help" hidden></p>
             <details class="advanced-options" id="advanced-options">
               <summary><span class="settings-overview"><span class="field-label">Параметры</span><strong id="settings-summary">PDF</strong></span><span class="settings-edit">Изменить</span></summary>
               <div class="advanced-content">
@@ -171,7 +166,6 @@
                     <option value="fast">Быстрый — 200 DPI, ровные страницы</option>
                   </select>
                   <p class="field-help">Быстрый режим подходит для чётких ровных сканов. Мелкий текст и повороты лучше распознавать в точном.</p>
-                  <p class="field-help">Работает на вашем компьютере. После распознавания проверьте текст.</p>
                 </div>
                 <div class="option-block" id="video-control" hidden>
                   <label class="field-label" for="video-mode">Обработка видео</label>
@@ -247,7 +241,7 @@
                   </select>
                 </div>
                 <label class="toggle-row" id="merge-control"
-                  ><span><strong>Объединить в один PDF</strong><small>В порядке файлов в списке</small></span
+                  ><span><strong>Объединить в один PDF</strong></span
                   ><input id="merge" type="checkbox" role="switch" /><span
                     class="toggle"
                     aria-hidden="true"
@@ -262,7 +256,7 @@
           <div class="conversion-bar-inner">
             <div class="conversion-bar-info">
               <div class="conversion-bar-selection"><strong id="bar-file-count">Файлы не выбраны</strong><span aria-hidden="true">→</span><button type="button" id="bar-format" class="text-button" aria-label="Изменить выходной формат" disabled>PDF</button></div>
-              <p class="convert-caption" id="convert-caption">Добавьте файлы для конвертации.</p>
+              <p class="convert-caption sr-only" id="convert-caption">Добавьте файлы для конвертации.</p>
             <aside id="conversion-warnings" class="conversion-warnings" aria-label="Возможные потери при конвертации" hidden>
               <p id="warning-brief"></p><details id="warning-details"><summary>Подробнее</summary><ul id="warning-list"></ul></details>
             </aside>
@@ -282,7 +276,7 @@
               <button type="button" id="pdf-quick-save" class="secondary-button">Сохранить PDF</button><button type="button" id="pdf-select-all">Выбрать все</button><button type="button" id="pdf-select-none">Снять выбор</button><button type="button" id="pdf-rotate">Повернуть на 90°</button><button type="button" id="pdf-delete">Удалить выбранные</button><button type="button" id="pdf-undo">Отменить изменение</button><button type="button" id="pdf-reset">Вернуть оригинал</button>
             </div>
             <label class="field-label" for="pdf-page-range">Выбрать по исходным номерам страниц</label><div class="pdf-range"><input id="pdf-page-range" placeholder="Например: 1, 3–5" /><button id="pdf-range-apply" type="button" class="secondary-button">Выбрать</button></div>
-            <p id="pdf-editor-count" aria-live="polite"></p><p class="field-help">Стрелки на карточке меняют порядок. Номер под миниатюрой — страница оригинала.</p>
+            <p id="pdf-editor-count" aria-live="polite"></p><p class="field-help">Номер под миниатюрой — страница оригинала.</p>
             <div id="pdf-editor-pages" class="pdf-editor-pages"></div>
             <div class="pdf-editor-save"><label><input id="pdf-searchable" type="checkbox" /> Добавить поиск и копирование текста (OCR)</label><p class="field-help">Русский и английский. Распознаются только страницы без текста, внешний вид сохраняется. OCR требует установленного компонента.</p>
               <p class="field-help">Пересохранение PDF может нарушить цифровые подписи и межстраничные ссылки.</p>
@@ -295,7 +289,7 @@
       <section id="history-view" class="view" hidden>
         <div class="page-intro">
           <h1>История</h1>
-          <p id="history-help">Скачайте результаты повторно или удалите их. Срок хранения — один час.</p>
+          <p id="history-help">Результаты доступны один час.</p>
         </div>
         <div id="history-list" class="history-list"></div>
       </section>
@@ -336,12 +330,12 @@
         </details>
       </section>
       <section id="compression-view" class="view" hidden>
-        <div class="page-intro"><div class="intro-copy"><h1>Сжатие и архивы</h1><p>Уменьшайте файлы, создавайте архивы и извлекайте содержимое.</p></div></div>
+        <div class="page-intro"><div class="intro-copy"><h1>Сжатие и архивы</h1></div></div>
         <form id="compression-form" class="panel compression-workspace">
           <div class="compression-inputs"><h2>Файлы</h2>
             <label class="field-label" for="compression-files">Выберите до 20 файлов</label>
             <input id="compression-files" type="file" multiple /><button id="compression-native" type="button" class="secondary-button" hidden>Выбрать с диска</button>
-            <p class="field-help">До 100 МБ на файл. Каждый файл обрабатывается отдельно. Оригиналы сохраняются.</p>
+            <p class="field-help">До 100 МБ на файл.</p>
             <ul id="compression-selection"></ul>
           </div>
           <div class="compression-settings"><h2>Действие</h2>
@@ -357,7 +351,7 @@
       </section>
       <section id="settings-view" class="view" hidden>
         <div class="page-intro"><div class="intro-copy">
-          <h1>Настройки</h1><p>Сохраняйте результаты там, где удобно работать с файлами.</p>
+          <h1>Настройки</h1>
         </div></div>
         <section class="panel desktop-settings-panel" aria-labelledby="saving-heading">
           <h2 id="saving-heading">Сохранение файлов</h2>
@@ -369,16 +363,12 @@
           <button id="open-results-folder" class="text-button" type="button">Открыть папку результатов</button>
           <label class="toggle-row auto-save-row"><span>
             <strong>Автоматически сохранять результаты</strong>
-            <small>После завершения конвертации</small>
           </span><input id="auto-save" type="checkbox" role="switch" /><span class="toggle" aria-hidden="true"></span></label>
           <p class="field-help">При совпадении имён добавится номер. Существующие файлы сохранятся.</p>
           <p class="field-help">Файлы в этой папке остаются у вас. Очистка временных результатов через час их не затрагивает.</p>
         </section>
       </section>
-      <footer class="main-footer">
-        <span>Forma · Локальный конвертер</span
-        ><a href="/docs" target="_blank" rel="noopener">Документация API<span data-icon="external"></span></a>
-      </footer>
+
     </main>
     <dialog id="format-picker" aria-labelledby="format-picker-title">
       <div class="format-picker-heading"><h2 id="format-picker-title">Выходной формат</h2><button type="button" id="close-format-picker" class="icon-button" aria-label="Закрыть выбор формата">×</button></div>

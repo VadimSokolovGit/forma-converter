@@ -1,3 +1,4 @@
+import './settings-tabs.js';
 import { createShellIntake } from './shell-intake.js';
 import { createPdfEditor } from './pdf-editor.js';
 import './compression-controls.js';
@@ -204,7 +205,7 @@ function renderTargets() {
   } else if (!targets.length) {
     hint = 'У этих файлов нет общего выходного формата. Конвертируйте их отдельными группами.';
   } else if (!targets.some((item) => item.available)) {
-    hint = 'Нужный движок недоступен. Подробнее — во вкладке «Форматы».';
+    hint = 'Нужный движок недоступен. Подробнее — в «Настройки → Форматы».';
   } else if (recognizesText && $('#ocr-mode').value === 'always') {
     hint = 'OCR всего документа сохраняет редактируемый текст. Таблицы и изображения в этом режиме не восстанавливаются.';
   } else if (pdfSource && state.target === 'docx') {

@@ -33,8 +33,7 @@
         <button class="nav-item" data-view="history">
           История <span id="history-count" class="nav-count">0</span>
         </button>
-        <button class="nav-item" data-view="formats">Форматы</button>
-        <button class="nav-item" data-view="settings" id="desktop-settings-nav" hidden>Настройки</button>
+        <button class="nav-item" data-view="settings">Настройки</button>
       </nav>
       <span class="header-tools"
         ><span class="local-badge"><span class="status-dot"></span>Локально</span
@@ -292,9 +291,44 @@
         </div>
         <div id="history-list" class="history-list"></div>
       </section>
-      <section id="formats-view" class="view" hidden>
+      <section id="compression-view" class="view" hidden>
+        <div class="page-intro"><div class="intro-copy"><h1>Сжатие и архивы</h1></div></div>
+        <form id="compression-form" class="workspace compression-workspace">
+          <section class="upload-panel panel compression-inputs" aria-labelledby="compression-heading">
+            <div class="panel-heading"><h2 id="compression-heading">Файлы</h2><span id="compression-counter" class="muted">До 20 файлов</span></div>
+            <p id="compression-error" class="job-error upload-error" role="alert" hidden></p>
+            <input id="compression-files" type="file" multiple hidden />
+            <div id="compression-file-area" class="file-area">
+              <button id="compression-drop-zone" class="drop-zone" type="button" title="Добавить файлы. Изображение можно вставить через Ctrl+V">
+                <span class="upload-art" data-icon="upload"></span><strong>Перетащите файлы сюда</strong>
+                <span>или <em>выберите на компьютере</em></span><small id="compression-limits">До 100 МБ на файл · до 500 МБ за раз</small>
+              </button>
+              <div id="compression-selection" class="file-list" role="list" aria-label="Выбранные файлы"></div>
+            </div>
+            <div class="upload-bottom"><button id="compression-clear" class="text-button" type="button" hidden>Очистить</button></div>
+          </section>
+          <section class="settings-panel panel compression-settings"><div class="panel-heading"><h2>Действие</h2></div>
+            <label class="field-label" for="compression-action">Что сделать</label>
+            <select id="compression-action"><option value="compress">Уменьшить размер файла</option><option value="pack">Создать архив для каждого файла</option><option value="extract">Распаковать архивы</option></select>
+            <div id="compression-format-row"><label class="field-label" for="compression-format">Формат архива</label><select id="compression-format"><option value="zip">ZIP — совместимость</option><option value="7z">7Z / LZMA2 — плотное сжатие</option><option value="tgz">TAR.GZ — скорость и совместимость</option><option value="xz">TAR.XZ — плотное сжатие</option></select></div>
+            <div id="compression-level-row"><label class="field-label" for="compression-level">Приоритет</label><select id="compression-level"><option value="fast">Скорость</option><option value="balanced" selected>Баланс</option><option value="small">Меньший размер</option></select></div>
+            <p id="compression-help" class="field-help"></p>
+            <button class="primary-button" id="compression-submit" type="submit">Уменьшить размер</button>
+          </section>
+        </form>
+        <section id="compression-result" class="panel compression-result" aria-live="polite" hidden><h2>Результат</h2><p id="compression-status"></p><button id="compression-cancel" type="button" class="secondary-button" hidden>Отменить</button><div id="compression-results"></div></section>
+      </section>
+      <section id="settings-view" class="view" hidden>
+        <div class="page-intro"><div class="intro-copy">
+          <h1>Настройки</h1>
+        </div></div>
+        <div class="settings-tabs" role="tablist" aria-label="Разделы настроек">
+          <button id="settings-formats-tab" class="settings-tab" type="button" role="tab" aria-selected="true" aria-controls="formats-view" tabindex="0">Форматы</button>
+          <button id="settings-saving-tab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="saving-settings" tabindex="-1" hidden>Сохранение файлов</button>
+        </div>
+      <section id="formats-view" role="tabpanel" aria-labelledby="settings-formats-tab">
         <div class="page-intro">
-          <h1>Поддерживаемые форматы</h1>
+          <h2>Поддерживаемые форматы</h2>
           <p id="format-summary">Доступные направления конвертации.</p>
         </div>
         <details class="engine-details">
@@ -328,38 +362,7 @@
           </ul>
         </details>
       </section>
-      <section id="compression-view" class="view" hidden>
-        <div class="page-intro"><div class="intro-copy"><h1>Сжатие и архивы</h1></div></div>
-        <form id="compression-form" class="workspace compression-workspace">
-          <section class="upload-panel panel compression-inputs" aria-labelledby="compression-heading">
-            <div class="panel-heading"><h2 id="compression-heading">Файлы</h2><span id="compression-counter" class="muted">До 20 файлов</span></div>
-            <p id="compression-error" class="job-error upload-error" role="alert" hidden></p>
-            <input id="compression-files" type="file" multiple hidden />
-            <div id="compression-file-area" class="file-area">
-              <button id="compression-drop-zone" class="drop-zone" type="button" title="Добавить файлы. Изображение можно вставить через Ctrl+V">
-                <span class="upload-art" data-icon="upload"></span><strong>Перетащите файлы сюда</strong>
-                <span>или <em>выберите на компьютере</em></span><small id="compression-limits">До 100 МБ на файл · до 500 МБ за раз</small>
-              </button>
-              <div id="compression-selection" class="file-list" role="list" aria-label="Выбранные файлы"></div>
-            </div>
-            <div class="upload-bottom"><button id="compression-clear" class="text-button" type="button" hidden>Очистить</button></div>
-          </section>
-          <section class="settings-panel panel compression-settings"><div class="panel-heading"><h2>Действие</h2></div>
-            <label class="field-label" for="compression-action">Что сделать</label>
-            <select id="compression-action"><option value="compress">Уменьшить размер файла</option><option value="pack">Создать архив для каждого файла</option><option value="extract">Распаковать архивы</option></select>
-            <div id="compression-format-row"><label class="field-label" for="compression-format">Формат архива</label><select id="compression-format"><option value="zip">ZIP — совместимость</option><option value="7z">7Z / LZMA2 — плотное сжатие</option><option value="tgz">TAR.GZ — скорость и совместимость</option><option value="xz">TAR.XZ — плотное сжатие</option></select></div>
-            <div id="compression-level-row"><label class="field-label" for="compression-level">Приоритет</label><select id="compression-level"><option value="fast">Скорость</option><option value="balanced" selected>Баланс</option><option value="small">Меньший размер</option></select></div>
-            <p id="compression-help" class="field-help"></p>
-            <button class="primary-button" id="compression-submit" type="submit">Уменьшить размер</button>
-          </section>
-        </form>
-        <section id="compression-result" class="panel compression-result" aria-live="polite" hidden><h2>Результат</h2><p id="compression-status"></p><button id="compression-cancel" type="button" class="secondary-button" hidden>Отменить</button><div id="compression-results"></div></section>
-      </section>
-      <section id="settings-view" class="view" hidden>
-        <div class="page-intro"><div class="intro-copy">
-          <h1>Настройки</h1>
-        </div></div>
-        <section class="panel desktop-settings-panel" aria-labelledby="saving-heading">
+        <section id="saving-settings" class="panel desktop-settings-panel" role="tabpanel" aria-labelledby="settings-saving-tab" hidden>
           <h2 id="saving-heading">Сохранение файлов</h2>
           <label class="field-label" for="results-folder">Папка результатов</label>
           <div class="folder-picker">

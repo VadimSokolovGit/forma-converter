@@ -32,7 +32,7 @@ async function initialize() {
   try {
     desktop.settings = await desktop.call('settings');
     desktop.enabled = true;
-    document.querySelector('#desktop-settings-nav').hidden = false;
+    document.querySelector('#settings-saving-tab').hidden = false;
     renderSettings();
     changed();
   } catch (error) {

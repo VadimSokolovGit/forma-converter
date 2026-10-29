@@ -1,4 +1,10 @@
 /* Нативные настройки используют общую палитру приложения. */
+.settings-tabs { display: flex; gap: 8px; margin-bottom: 28px; padding-bottom: 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.settings-tab { min-height: 44px; padding: 10px 18px; border: 1px solid transparent; border-radius: 8px; font: inherit; color: var(--muted); background: transparent; cursor: pointer; }
+.settings-tab:hover { color: var(--text); background: var(--surface); }
+.settings-tab[aria-selected="true"] { color: var(--text); background: var(--surface); border-color: var(--border); }
+.settings-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#formats-view > .page-intro h2 { margin: 0; font-size: 22px; }
 .desktop-settings-panel { max-width: 760px; padding: 28px; }
 .desktop-settings-panel h2 { margin: 0 0 24px; font-size: 18px; }
 .folder-picker { display: flex; gap: 10px; margin-bottom: 10px; }

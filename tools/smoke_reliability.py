@@ -73,7 +73,6 @@ def main():
         "app.job_scheduler",
         "app.job_status",
         "app.temporary_files",
-        "app.option_selection",
         "app.filenames",
         "app.notices",
         "app.failure_categories",

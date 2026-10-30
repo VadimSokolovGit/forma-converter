@@ -2,6 +2,14 @@ const {startServer, serverReady, stopServer, launchBrowser} = require('./ui-test
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
+function inspectRedPixels(expected) {
+  const c = document.querySelector('#image-editor-canvas');
+  const data = c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+  let count = 0;
+  for (let i=0;i<data.length;i+=4) if (data[i]>180&&data[i+1]<90&&data[i+2]<100) count++;
+  return typeof expected === 'number' ? count === expected : count;
+}
+
 (async () => {
   const server = startServer();
   server.stderr.on('data', (data) => process.stderr.write(data));
@@ -49,14 +57,13 @@ const assert = require('node:assert/strict');
     });
     assert.equal(await page.locator('#image-editor textarea').inputValue(),'Проверка');
     await page.locator('[data-edit-tool="select"]').click();
-    const redPixels = () => page.evaluate(() => {
-      const c = document.querySelector('#image-editor-canvas'); const data = c.getContext('2d').getImageData(0,0,c.width,c.height).data;
-      let count=0; for(let i=0;i<data.length;i+=4) if(data[i]>180&&data[i+1]<90&&data[i+2]<100) count++; return count;
-    });
+    const redPixels = () => page.evaluate(inspectRedPixels);
     const red = await redPixels(); assert.ok(red > 100);
     await page.mouse.move(x+5,y+12); await page.mouse.down(); await page.mouse.move(x+85,y+62,{steps:10}); await page.mouse.up();
     assert.equal(await page.locator('#image-editor-delete').isDisabled(), false);
     await page.locator('#image-editor-delete').click();
+    // Fabric schedules removal painting on an animation frame; click completion is earlier.
+    await page.waitForFunction(inspectRedPixels, 0);
     assert.equal(await redPixels(), 0);
     await page.locator('#image-editor-undo').click();
     await page.waitForFunction(() => !document.querySelector('#image-editor-undo').disabled);

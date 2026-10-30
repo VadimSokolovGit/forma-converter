@@ -17,6 +17,9 @@ on:
         description: HTTPS URL of an older Base installer; alternatively set FORMA_BASELINE_URL repository variable
       baseline_sha256:
         description: SHA256 of that installer; alternatively set FORMA_BASELINE_SHA256 repository variable
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

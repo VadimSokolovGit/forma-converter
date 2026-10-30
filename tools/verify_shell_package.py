@@ -1,5 +1,6 @@
 """Read-only verification of native shell commands in the packaged Windows MSI."""
 
+import argparse
 import json
 import msilib
 import re
@@ -14,7 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     version = application_version()
-    path = ROOT.parent / f"Установщик/Forma-Setup-{version}-x64.msi"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--installer", type=Path)
+    args = parser.parse_args()
+    path = args.installer or ROOT.parent / f"Установщик/Forma-Setup-{version}-x64.msi"
     database = msilib.OpenDatabase(str(path), msilib.MSIDBOPEN_READONLY)
     rows = values(
         database, "SELECT `Root`, `Key`, `Name`, `Value`, `Component_` FROM `Registry`"

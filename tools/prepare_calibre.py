@@ -13,8 +13,6 @@ import zipfile
 import zlib
 from pathlib import Path
 
-import pefile
-
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "9.17.0"
 SHA256 = "a8477b961ef3b01e256d00133732297b49c42a3c5543e9345dffd7c147a82a91"
@@ -58,6 +56,8 @@ def prepare():
     with package.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != SHA256:
             raise RuntimeError("Calibre package SHA-256 mismatch")
+    import pefile
+
     pe = pefile.PE(str(package), fast_load=True)
     pe.parse_data_directories(directories=[2])
     entry = next(e for e in pe.DIRECTORY_ENTRY_RESOURCE.entries if str(e.name) == "EXTRA")
@@ -87,20 +87,29 @@ def prepare():
         raise RuntimeError("Calibre payload CRC/size mismatch")
     destination.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(temporary) as archive:
-        for entry in archive.infolist():
-            target = (destination / entry.filename).resolve()
-            if not target.is_relative_to(destination.resolve()):
-                raise RuntimeError("Unsafe path in Calibre package")
-            if entry.is_dir():
-                target.mkdir(parents=True, exist_ok=True)
-            else:
-                target.parent.mkdir(parents=True, exist_ok=True)
-                with archive.open(entry) as source, target.open("wb") as output:
-                    shutil.copyfileobj(source, output)
+        extract_engine(archive, destination)
     temporary.unlink()
     if not (destination / "Calibre/ebook-convert.exe").is_file():
         raise RuntimeError("Calibre binary missing after extraction")
     print("Calibre Portable prepared")
+
+
+def extract_engine(archive, destination):
+    """Keep the upstream engine intact, without its outer portable launcher folder."""
+    engine = (destination / "Calibre").resolve()
+    for entry in archive.infolist():
+        name = entry.filename.replace("\\", "/").removeprefix("Calibre Portable/")
+        if not name.startswith("Calibre/"):
+            continue
+        target = (destination / name).resolve()
+        if not target.is_relative_to(engine):
+            raise RuntimeError("Unsafe path in Calibre package")
+        if entry.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with archive.open(entry) as source, target.open("wb") as output:
+                shutil.copyfileobj(source, output)
 
 
 if __name__ == "__main__":

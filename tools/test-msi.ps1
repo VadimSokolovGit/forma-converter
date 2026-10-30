@@ -56,15 +56,17 @@ try {
     Run-Msi 'add-components' @('/i',('"'+$msi+'"'),'ADDLOCAL=ALL')
     & .venv/Scripts/python.exe tools/smoke_installed_components.py --folder $target --mode full --report (Join-Path $reports 'msi-installed-full.json')
     if ($LASTEXITCODE -ne 0) { throw 'MSI full conversions failed.' }
-    $file = Join-Path $target '_internal/frontend/js/api.js'
+    $file = Join-Path $target '_internal/frontend/js/shared/api.js'
     $original = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
     [IO.File]::WriteAllText($file, 'damaged test fixture')
     Run-Msi 'repair' @('/i',('"'+$msi+'"'),'REINSTALL=core','REINSTALLMODE=amus')
     if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $original) { throw 'MSI repair failed.' }
     }
-    $file = Join-Path $target '_internal/frontend/js/api.js'
+    $file = Join-Path $target '_internal/frontend/js/shared/api.js'
     $next = Join-Path $projectRoot ('storage/installer-tests/Forma-Test-Upgrade-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.msi')
-    $upgrade = (& .venv/Scripts/python.exe tools/msi_info.py $msi --clone $next --version 1.2.15 | ConvertFrom-Json)
+    $currentVersion = [version]$info.version
+    $upgradeVersion = "$($currentVersion.Major).$($currentVersion.Minor).$($currentVersion.Build + 1)"
+    $upgrade = (& .venv/Scripts/python.exe tools/msi_info.py $msi --clone $next --version $upgradeVersion | ConvertFrom-Json)
     if ($LASTEXITCODE -ne 0) { throw 'Upgrade fixture preparation failed.' }
     Run-Msi 'upgrade' @('/i',('"'+$next+'"'),'ADDLOCAL=ALL')
     $installedCode = $upgrade.product_code

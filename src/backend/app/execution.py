@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from app.errors import ConversionError
+from app.notices import warning_record
 
 _local = threading.local()
 
@@ -29,21 +30,25 @@ def task_context(event):
 def check_cancelled():
     event = getattr(_local, "cancel", None)
     if event and event.is_set():
-        raise Cancelled("Задание отменено.")
+        raise Cancelled("Задание отменено.", code="task_cancelled")
 
 
 def cancellation_event():
     return getattr(_local, "cancel", None)
 
 
-def warn(message):
+def warn(message, *, code=None, parameters=None):
     notices = getattr(_local, "notices", None)
     if notices is None:
         notices = _local.notices = []
-    notices.append(message)
+    notices.append(warning_record(message, code=code, parameters=parameters))
 
 
 def take_warnings():
+    return [record["message"] for record in take_warning_records()]
+
+
+def take_warning_records():
     notices = getattr(_local, "notices", [])
     _local.notices = []
     return notices
@@ -67,6 +72,8 @@ def report(
     media_elapsed=None,
     media_duration=None,
     eta_seconds=None,
+    code=None,
+    parameters=None,
 ):
     path = os.environ.get("FORMA_PROGRESS_FILE")
     if path:
@@ -80,6 +87,7 @@ def report(
             "index": index,
             "fraction": fraction,
             "detail": detail,
+            "message_info": {"code": code, "parameters": dict(parameters or {})} if code else None,
             "state": state or previous.get("state", "running"),
             "started_at": previous.get("started_at", time.time()),
             "media_elapsed": media_elapsed,

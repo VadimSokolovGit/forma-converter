@@ -1,8 +1,16 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-const source = await readFile(new URL('../src/frontend/js/settings-summary.js', import.meta.url), 'utf8');
-const { settingsSummary } = await import(`data:text/javascript,${encodeURIComponent(source)}`);
+import {settingsSummary} from '../src/frontend/js/features/conversion/settings-summary.js';
+import {setLocale} from '../src/frontend/js/shared/i18n.js';
+
+test('English summary localizes labels while preserving a user worksheet name', () => {
+  setLocale('en');
+  try {
+    assert.equal(settingsSummary('jpg',{quality:80,max_side:1920,color_profile:'preserve',photo_metadata:'no_gps'},['quality','resize','photo']),
+      'JPEG · 80% · up to 1920 px · original ICC · no GPS');
+    assert.equal(settingsSummary('csv',{sheet_mode:'single',sheet_name:'Настройки'},['sheet']), 'CSV · Настройки');
+  } finally { setLocale('ru'); }
+});
 
 test('photo summary names effective quality and dimensions without unrelated options', () => {
   assert.equal(settingsSummary('jpg', {quality: 80, max_side: 1920, dpi: 300, video_fps: 24}, ['quality', 'resize']),

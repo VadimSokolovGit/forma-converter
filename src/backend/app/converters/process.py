@@ -53,7 +53,9 @@ def run(
             start_new_session=isolated and sys.platform != "win32",
         )
     except OSError as exc:
-        raise ConversionError("Не удалось запустить движок конвертации. Проверьте его установку.") from exc
+        raise ConversionError(
+            "Не удалось запустить движок конвертации. Проверьте его установку.", code="engine_start_failed"
+        ) from exc
     if isolated and sys.platform == "win32":
         try:
             tree = WindowsProcessTree(process.pid)
@@ -68,7 +70,9 @@ def run(
             if time.monotonic() > deadline:
                 raise ConversionError(
                     f"Превышено допустимое время обработки ({timeout / 60:g} мин). "
-                    "Попробуйте менее затратные настройки или файл меньшего размера."
+                    "Попробуйте менее затратные настройки или файл меньшего размера.",
+                    code="engine_process_timeout",
+                    parameters={"minutes": f"{timeout / 60:g}"},
                 )
             try:
                 stdout, stderr = process.communicate(timeout=0.15)
@@ -87,10 +91,16 @@ def run(
         detail = result.stderr.decode(errors="replace")[-3000:]
         logger.warning("Converter failed: %s", detail)
         if "matches no streams" in detail and "0:a" in detail:
-            raise ConversionError("В файле нет звуковой дорожки. Выберите видеоформат или файл со звуком.")
+            raise ConversionError(
+                "В файле нет звуковой дорожки. Выберите видеоформат или файл со звуком.",
+                code="media_audio_missing",
+            )
         if "Invalid data found" in detail:
             raise ConversionError(
-                "Не удалось прочитать медиаданные. Файл повреждён или имеет неверное расширение."
+                "Не удалось прочитать медиаданные. Файл повреждён или имеет неверное расширение.",
+                code="media_read_failed",
             )
-        raise ConversionError("Движок не смог обработать файл. Проверьте файл и выбранный формат.")
+        raise ConversionError(
+            "Движок не смог обработать файл. Проверьте файл и выбранный формат.", code="engine_process_failed"
+        )
     return result

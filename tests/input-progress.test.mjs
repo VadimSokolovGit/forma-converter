@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import test from 'node:test';
-const source=await readFile(new URL('../src/frontend/js/input-progress.js',import.meta.url),'utf8');
-const {progressPresentation,durationText,inputRecords}=await import(`data:text/javascript,${encodeURIComponent(source)}`);
+import {progressPresentation, durationText, inputRecords} from '../src/frontend/js/shared/input-progress.js';
+import {setLocale} from '../src/frontend/js/shared/i18n.js';
 test('per-file states distinguish prepared output from published result',()=>{
   assert.equal(progressPresentation({status:'queued'}).label,'Ожидает');
   assert.equal(progressPresentation({status:'converted'}).label,'Обработан · сохраняем');
@@ -20,4 +19,15 @@ test('old jobs use explicit failures without guessing which file is running',()=
   const job={names:['same','same'],status:'partial',failures:[{index:1}]};
   assert.deepEqual(inputRecords(job).map((item)=>item.status),['done','failed']);
   assert.ok(inputRecords({...job,status:'running',failures:[]}).every((item)=>item.status==='queued'));
+});
+
+test('English time and per-file state use keys while unknown states remain safe', () => {
+  setLocale('en');
+  try {
+    assert.equal(durationText(3661), '1 h 1 min 1 s');
+    assert.equal(progressPresentation({status:'converted'}).label, 'Processed · saving');
+    assert.equal(progressPresentation({status:'running',media_elapsed:30,media_duration:120,eta_seconds:95}).description,
+      'Processed 0:30 of 2:00 · Remaining ≈ 2 min');
+    assert.equal(progressPresentation({status:'processed'}).label, 'Waiting');
+  } finally { setLocale('ru'); }
 });

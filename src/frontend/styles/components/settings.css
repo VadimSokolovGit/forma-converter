@@ -1,0 +1,373 @@
+/* settings: component rules. */
+
+.engine-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.engine-card {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--border);
+}
+
+.engine-card small {
+  line-height: 1.6;
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+
+.format-group h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.format-group h2 svg {
+  width: 16px;
+  height: 16px;
+}
+
+.format-mapping {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  padding: 10px 0px;
+}
+
+.format-mapping > strong {
+  min-width: 38px;
+}
+
+.format-mapping > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+@media (max-width: 900px) {
+  .engine-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 660px) {
+  .engine-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.engine-details {
+  margin-bottom: 18px;
+}
+
+.engine-details summary {
+  cursor: pointer;
+  padding: 13px 16px;
+}
+
+.engine-details .engine-list {
+  padding: 0px 15px 15px;
+  margin: 0px;
+}
+
+.format-group {
+  padding: 0px 18px;
+}
+
+.format-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 0px;
+}
+
+.format-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.format-group > summary::after {
+  content: "+";
+  color: var(--muted);
+  margin-left: 5px;
+}
+
+.format-group[open] > summary::after {
+  content: "−";
+}
+
+.format-group > summary small {
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.format-group > summary svg {
+  height: 16px;
+  width: 16px;
+}
+
+.format-group[open] {
+  padding-bottom: 10px;
+}
+
+.format-group,
+.engine-card {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: var(--radius);
+}
+
+.engine-card strong {
+  font-size: var(--font-small);
+  font-weight: 650;
+}
+
+.engine-card small {
+  font-size: var(--font-caption);
+}
+
+.engine-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.engine-details summary {
+  font-size: var(--font-body);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.format-group > summary {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.format-group > summary small {
+  font-size: var(--font-caption);
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: var(--subtle);
+  border: 0px;
+}
+
+.format-group > summary svg {
+  color: var(--accent);
+}
+
+.format-mapping {
+  border-top: 1px solid var(--border);
+}
+
+.format-mapping > strong {
+  font-size: var(--font-small);
+  color: var(--text);
+}
+
+.format-tag {
+  font-size: var(--font-caption);
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: var(--radius-small);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.format-tag.unavailable {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.settings-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.settings-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.settings-tab:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.settings-tab[aria-expanded="true"] {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.settings-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#formats-view > .page-intro h2 {
+  margin: 0px;
+  font-size: 22px;
+}
+
+.desktop-settings-panel {
+  max-width: 760px;
+  padding: 28px;
+}
+
+.desktop-settings-panel h2 {
+  margin: 0px 0px 24px;
+  font-size: 18px;
+}
+
+.auto-save-row {
+  margin: 26px 0px 16px;
+}
+
+@media (max-width: 760px) {
+  .desktop-settings-panel {
+    padding: var(--space-5);
+  }
+}
+
+.settings-section-icon {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.settings-section-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.settings-section-chevron {
+  display: inline-flex;
+  margin-left: 10px;
+}
+
+.settings-section-chevron svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.15s;
+}
+
+.settings-tab[aria-expanded="true"] .settings-section-chevron svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-section-chevron svg {
+    transition: none;
+  }
+}
+
+#tools-settings > h2 {
+  font-size: 22px;
+  margin: 0px 0px 24px;
+}
+
+#tools-settings .engine-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-3);
+}
+
+#tools-settings .engine-card {
+  align-items: stretch;
+  padding: var(--space-5);
+  border-radius: var(--radius-medium);
+}
+
+#tools-settings .engine-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+#tools-settings .engine-status {
+  margin-top: auto;
+}
+
+#tools-settings .engine-card strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#tools-settings .engine-card p {
+  margin: 8px 0px 14px;
+  color: var(--muted);
+  font-size: var(--font-body);
+  line-height: 1.5;
+}
+
+.engine-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: var(--font-caption);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.engine-status::before {
+  content: "";
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.engine-status.ready {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.engine-status.missing {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.engine-connection {
+  margin-top: 12px;
+  font-size: var(--font-small);
+}
+
+.engine-connection summary {
+  cursor: pointer;
+}
+
+.format-group,
+.engine-card {
+  box-shadow: none;
+}
+
+.settings-tab {
+  color: var(--text);
+}
+
+.settings-tab:hover {
+  border-color: var(--accent);
+}

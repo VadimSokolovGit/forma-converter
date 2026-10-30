@@ -9,10 +9,13 @@ from app.execution import report
 def convert(source, output, target, options):
     executable = calibre()
     if not executable:
-        from app.installation import component_hint
+        from app.installation import component_hint, component_hint_info
 
-        raise ConversionError(component_hint("Электронные книги — Calibre"))
-    report(None, "Преобразуем книгу · Calibre")
+        info = component_hint_info("ebooks")
+        raise ConversionError(
+            component_hint("Электронные книги — Calibre"), code=info["code"], parameters=info["parameters"]
+        )
+    report(None, "Преобразуем книгу · Calibre", code="progress_book")
     prepared = source
     if source.suffix[1:].lower() in ("md", "markdown", "htm", "html"):
         from app.converters.markup import convert as markup
@@ -26,8 +29,13 @@ def convert(source, output, target, options):
     if result.returncode or not actual.is_file():
         detail = (result.stdout + result.stderr).decode(errors="replace").lower()
         if "drm" in detail or "encrypted" in detail:
-            raise ConversionError("Книга защищена DRM. Используйте легально полученную копию без DRM.")
-        raise ConversionError("Calibre не смог прочитать книгу. Проверьте файл и отсутствие DRM или пароля.")
+            raise ConversionError(
+                "Книга защищена DRM. Используйте легально полученную копию без DRM.", code="ebook_drm"
+            )
+        raise ConversionError(
+            "Calibre не смог прочитать книгу. Проверьте файл и отсутствие DRM или пароля.",
+            code="ebook_read_failed",
+        )
     if actual != output:
         from app.converters.markup import convert as markup
 

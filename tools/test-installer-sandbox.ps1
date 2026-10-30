@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = '1.2.14',
+    [string]$Version = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/backend/app/VERSION') -Raw).Trim(),
     [string]$Baseline = ''
 )
 $ErrorActionPreference = 'Stop'

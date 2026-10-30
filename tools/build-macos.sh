@@ -18,7 +18,7 @@ codesign --force --sign "${FORMA_CODESIGN_IDENTITY:--}" "$APP"
 codesign --verify --deep --strict "$APP"
 # Test the finished app, including the nested native engine, before building its Installer component.
 "$PYTHON" tools/test_macos.py --app "$APP"
-VERSION="$("$PYTHON" -c 'import tomllib; print(tomllib.load(open("src/backend/pyproject.toml","rb"))["project"]["version"])')"
+VERSION="$("$PYTHON" tools/project_metadata.py)"
 ARCH="$(uname -m)"
 mkdir -p release/installers/macos
 "$PYTHON" tools/package_macos.py component --app "$APP" --architecture "$ARCH" --output release/installers/macos

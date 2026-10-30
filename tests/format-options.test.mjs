@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { targetOptions } from '../src/frontend/js/format-options.js';
+import { targetOptions } from '../src/frontend/js/features/conversion/format-options.js';
 
 const target = (extension, available = true) => ({ extension, available });
 const catalog = {

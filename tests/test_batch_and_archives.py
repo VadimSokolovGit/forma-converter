@@ -8,9 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from PIL import Image
 
+from app.api.responses import ResultZipResponse
 from app.converters import worker
 from app.errors import ConversionError
-from app.main import ResultZipResponse
 from app.models import Job, OutputFile
 from tests.conftest import result_bytes, submit
 from tests.ocr_fixture import scan_image

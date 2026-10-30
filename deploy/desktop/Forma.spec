@@ -9,6 +9,7 @@ from PyInstaller.utils.hooks import (
 root = Path(SPECPATH).resolve().parents[1]
 datas = [(str(root / 'src' / 'frontend'), 'frontend')]
 datas += [(str(root / 'src' / 'backend' / 'resources'), 'resources')]
+datas += [(str(root / 'src/backend/app/VERSION'), 'app')]
 binaries = []
 hiddenimports = [
     'uvicorn.logging', 'uvicorn.loops.auto', 'uvicorn.protocols.http.h11_impl',

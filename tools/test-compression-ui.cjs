@@ -1,24 +1,28 @@
+const {startServer, serverReady, stopServer, launchBrowser} = require('./ui-test-runtime.cjs');
 const assert = require('node:assert/strict');
-const {spawn} = require('node:child_process');
-const {createInterface} = require('node:readline');
-const {once} = require('node:events');
-const {chromium} = require('playwright');
 const path = require('node:path');
 (async () => {
-  const server = spawn(path.resolve('.venv/Scripts/python.exe'), ['tools/ui_test_server.py'], {windowsHide:true,env:{...process.env,PYTHONUTF8:'1'}});
+  const server = startServer();
   let browser;
   server.stderr.on('data', data => process.stderr.write(data));
   try {
-    const [line] = await once(createInterface({input:server.stdout}), 'line');
+    const [line] = await serverReady(server);
     const ready = JSON.parse(line);
-    browser = await chromium.launch({headless:true,channel:'msedge'});
+    browser = await launchBrowser();
     const page = await browser.newPage({viewport:{width:1400,height:950},colorScheme:'dark'});
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     await page.goto(ready.url);
     await page.waitForFunction(() => document.querySelector('#target-format').options.length > 4);
-    for (const view of ['compression','history','formats','converter','compression']) {
+    for (const view of ['compression','history','settings','converter','compression']) {
       await page.locator(`[data-view="${view}"]`).click();
       assert(await page.locator(`#${view}-view`).isVisible());
+      if (view === 'settings') {
+        assert.equal(await page.locator('#formats-view').isVisible(), false);
+        await page.locator('#settings-formats-tab').click();
+        assert(await page.locator('#formats-view').isVisible());
+        await page.locator('#settings-formats-tab').click();
+        assert.equal(await page.locator('#formats-view').isVisible(), false);
+      }
     }
     await page.locator('#compression-files').setInputFiles(['photo.png','detail.png'].map(name => path.join(ready.fixtures,name)));
     await page.waitForFunction(() => document.querySelectorAll('#compression-selection .file-thumbnail img').length === 2);
@@ -31,6 +35,11 @@ const path = require('node:path');
     await page.locator('#compression-selection .file-row').first().hover();
     await page.locator('#compression-selection [data-rotate="0"]').click();
     await page.waitForFunction(() => document.querySelector('#compression-selection .file-rotation-badge')?.textContent.startsWith('90'));
+    await page.locator('#interface-language').selectOption('en');
+    assert.equal(await page.locator('#compression-submit').innerText(),'Reduce size');
+    assert.match(await page.locator('#compression-help').innerText(), /^JPEG\/WebP and media/);
+    assert.equal(await page.locator('#compression-selection .file-rotation-badge').innerText(),'90°');
+    await page.locator('#interface-language').selectOption('ru');
     async function submit() {
       const response = page.waitForResponse(r => r.url().endsWith('/api/jobs') && r.request().method() === 'POST');
       await page.locator('#compression-submit').click();
@@ -46,8 +55,20 @@ const path = require('node:path');
       return [image.width,image.height];
     }, {url:ready.url,id:compressed.id,file:compressed.outputs[0].id});
     assert.deepEqual(dimensions,[900,1200]);
+    const links = await page.locator('#compression-results a').evaluateAll(elements=>elements.map(element=>element.href));
+    const count = (await (await page.request.get(`${ready.url}/api/jobs`)).json()).length;
+    await page.locator('#interface-language').selectOption('en');
+    assert.match(await page.locator('#compression-status').innerText(),/^Done\..*saved/);
+    assert.deepEqual(await page.locator('#compression-results a').evaluateAll(elements=>elements.map(element=>element.href)),links);
+    assert.equal((await (await page.request.get(`${ready.url}/api/jobs`)).json()).length,count);
+    await page.locator('#interface-language').selectOption('ru');
     await page.screenshot({path:'storage/ui-tests/compression.png',fullPage:true});
     await page.locator('#compression-action').selectOption('pack');
+    await page.locator('#interface-language').selectOption('en');
+    assert.equal(await page.locator('#compression-submit').innerText(),'Create archives');
+    // Earlier compression results retain the submitted action, not the new form action.
+    assert.match(await page.locator('#compression-status').innerText(),/saved/);
+    await page.locator('#interface-language').selectOption('ru');
     assert.equal(await page.locator('#compression-selection [data-rotate]').count(),0);
     assert.equal(await page.locator('#compression-selection .file-rotation-badge').count(),0);
     const packed = await submit(); assert.equal(packed.outputs.length,2);
@@ -61,7 +82,24 @@ const path = require('node:path');
     await page.screenshot({path:'storage/ui-tests/compression-mobile.png',fullPage:true});
     await page.locator('#compression-clear').click();
     assert.equal(await page.locator('#compression-selection .file-row').count(),0);
+    await page.locator('#compression-action').selectOption('compress');
+    const jpeg = await page.evaluate(() => {
+      const canvas=document.createElement('canvas'); canvas.width=96; canvas.height=64;
+      const context=canvas.getContext('2d'); context.fillStyle='red'; context.fillRect(0,0,96,64);
+      return Array.from(atob(canvas.toDataURL('image/jpeg').split(',')[1]), character=>character.charCodeAt(0));
+    });
+    await page.locator('#compression-files').setInputFiles({name:'Настройки.jpg',mimeType:'image/jpeg',buffer:Buffer.from(jpeg)});
+    const warned=await submit();
+    assert(warned.warning_details.some(entry=>entry.message_info?.code==='warning_image_compression'));
+    assert.match(await page.locator('#compression-results').innerText(),/возможно снижение качества/);
+    const warnedLink=await page.locator('#compression-results a').getAttribute('href');
+    await page.locator('#interface-language').selectOption('en');
+    assert.match(await page.locator('#compression-results').innerText(),/JPEG\/WebP: quality may decrease\. PNG is optimized without losing pixels\./);
+    assert.match(await page.locator('#compression-results').innerText(),/Настройки/);
+    assert.equal(await page.locator('#compression-results a').getAttribute('href'),warnedLink);
+    await page.locator('#interface-language').selectOption('ru');
+    assert.match(await page.locator('#compression-results').innerText(),/возможно снижение качества/);
     assert.equal(errors.length,0,errors.join('\n'));
     console.log('Compression UI passed: all tabs, square previews, mouse reorder, rotation, real compression, packing and extraction, clear and mobile');
-  } finally { if (browser) await browser.close(); server.stdin.end('\n'); }
+  } finally { if (browser) await browser.close(); await stopServer(server); }
 })().catch(error => { console.error(error); process.exitCode=1; });

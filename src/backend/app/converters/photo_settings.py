@@ -19,12 +19,13 @@ def srgb_profile():
 
 def profile(data):
     if len(data) > 4 * 1024 * 1024:
-        raise ConversionError("ICC-профиль слишком большой.")
+        raise ConversionError("ICC-профиль слишком большой.", code="photo_icc_limit")
     try:
         return ImageCms.ImageCmsProfile(io.BytesIO(data))
     except (OSError, ValueError, ImageCms.PyCMSError) as exc:
         raise ConversionError(
-            "ICC-профиль повреждён. Выберите «Удалить профиль» для экспорта без него."
+            "ICC-профиль повреждён. Выберите «Удалить профиль» для экспорта без него.",
+            code="photo_icc_invalid",
         ) from exc
 
 
@@ -45,7 +46,9 @@ def prepare_color(image, target, options):
             else "RGB"
         )
         if space.upper() != expected.upper():
-            raise ConversionError("ICC-профиль не соответствует цветовой модели изображения.")
+            raise ConversionError(
+                "ICC-профиль не соответствует цветовой модели изображения.", code="photo_icc_mismatch"
+            )
         convert |= (
             image.mode in ("L", "LA")
             or target not in PROFILE_FORMATS
@@ -54,7 +57,10 @@ def prepare_color(image, target, options):
         )
         if convert:
             if options.color_profile == "preserve":
-                warn("Для выбранного формата цветовая модель приведена к sRGB; исходный ICC заменён.")
+                warn(
+                    "Для выбранного формата цветовая модель приведена к sRGB; исходный ICC заменён.",
+                    code="warning_srgb_conversion",
+                )
             alpha = (
                 image.convert("RGBA").getchannel("A")
                 if image.mode in ("RGBA", "LA", "PA", "RGBa", "La") or "transparency" in image.info
@@ -75,13 +81,16 @@ def prepare_color(image, target, options):
                 if alpha is not None:
                     result.putalpha(alpha)
             except (OSError, ValueError, ImageCms.PyCMSError) as exc:
-                raise ConversionError("Не удалось преобразовать цветовой профиль в sRGB.") from exc
+                raise ConversionError(
+                    "Не удалось преобразовать цветовой профиль в sRGB.", code="photo_srgb_failed"
+                ) from exc
             icc = srgb_profile()
     elif convert:
         # Untagged RGB is explicitly assumed to be sRGB; unknown CMYK is not guessed silently.
         if image.mode not in ("RGB", "RGBA", "L", "LA", "P", "PA", "1"):
             raise ConversionError(
-                "У изображения нет ICC-профиля: точное преобразование CMYK/Lab в sRGB невозможно."
+                "У изображения нет ICC-профиля: точное преобразование CMYK/Lab в sRGB невозможно.",
+                code="photo_icc_missing",
             )
         if image.mode not in ("RGB", "RGBA"):
             alpha = image.mode in ("LA", "PA") or "transparency" in image.info
@@ -98,7 +107,7 @@ def prepare_color(image, target, options):
     if result.mode == image.mode and "transparency" in image.info:
         result.info["transparency"] = image.info["transparency"]
     if icc and target not in PROFILE_FORMATS:
-        warn("Этот формат не хранит исходный ICC. Цвет подготовлен для sRGB.")
+        warn("Этот формат не хранит исходный ICC. Цвет подготовлен для sRGB.", code="warning_icc_unsupported")
     return result
 
 
@@ -127,7 +136,9 @@ def exif_bytes(image, options, converted_srgb=False):
             clean[34853] = dict(source.get_ifd(34853))
         return clean.tobytes() if clean else b""
     except (OSError, ValueError, TypeError) as exc:
-        raise ConversionError("Не удалось прочитать EXIF. Выберите «Удалить все EXIF».") from exc
+        raise ConversionError(
+            "Не удалось прочитать EXIF. Выберите «Удалить все EXIF».", code="photo_exif_invalid"
+        ) from exc
 
 
 def save_metadata(original, prepared, target, options):
@@ -138,5 +149,5 @@ def save_metadata(original, prepared, target, options):
     if exif and target in EXIF_FORMATS:
         settings["exif"] = exif
     elif exif:
-        warn("Выходной формат не поддерживает сохранение EXIF.")
+        warn("Выходной формат не поддерживает сохранение EXIF.", code="warning_exif_unsupported")
     return settings

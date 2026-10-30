@@ -63,6 +63,16 @@ def test_progress_snapshot_contains_fast_completed_and_failed_inputs(tmp_path, m
     assert payload["files"][0]["started_at"] <= payload["files"][0]["finished_at"]
 
 
+def test_raw_progress_clears_previous_message_identity(tmp_path, monkeypatch):
+    path = tmp_path / "progress.json"
+    monkeypatch.setenv("FORMA_PROGRESS_FILE", str(path))
+    monkeypatch.setenv("FORMA_PROGRESS_INDEX", "0")
+    execution.report(0, "Читаем исходный файл", code="input_reading")
+    assert json.loads(path.read_text(encoding="utf-8"))["message_info"]["code"] == "input_reading"
+    execution.report(0.5, "legacy custom detail")
+    assert json.loads(path.read_text(encoding="utf-8"))["message_info"] is None
+
+
 def test_real_fast_batch_preserves_every_state_size_and_timestamp(client, png):
     job = submit(client, [("same.png", png), ("same.png", b"broken"), ("third.png", png)], "jpg")
     assert job["status"] == "partial"
@@ -73,11 +83,20 @@ def test_real_fast_batch_preserves_every_state_size_and_timestamp(client, png):
     assert records[0]["input_size"] == len(png)
     assert records[0]["output_size"] == job["outputs"][0]["size"]
     assert records[1]["output_size"] is None
+    assert job["message_info"]["code"] == "job_partial"
+    assert job["message_info"]["parameters"] == {"completed": 2, "total": 3, "failed": 1}
+    assert job["failures"][0]["message_info"]["code"] == "failure_invalid_file"
+    assert records[1]["message_info"] == job["failures"][0]["message_info"]
+    assert records[0]["message_info"]["code"] == "input_done"
     recovered = JobStore(client.app.state.store.root)
     try:
         assert [item.status for item in recovered.get(job["id"]).input_progress] == ["done", "failed", "done"]
+        assert recovered.get(job["id"]).message_info == job["message_info"]
+        assert recovered.get(job["id"]).failures[0].action_info["code"] == "advice_invalid_file"
     finally:
         recovered.close()
+    client.app.state.store.history.update(job["id"], message="legacy custom status")
+    assert client.app.state.store.get(job["id"]).message_info is None
 
 
 def test_live_progress_identifies_running_and_waiting_and_cancel_rolls_back(client, png, monkeypatch):
@@ -158,13 +177,14 @@ def test_final_snapshot_recovers_states_when_progress_file_is_unavailable(tmp_pa
 
 
 def test_failed_publication_does_not_leave_ready_input(client, png, monkeypatch):
-    original = client.app.state.store.file_path
+    repository = client.app.state.store.history
+    original = repository.file_path
 
     def denied(identifier, output):
         raise PermissionError("write denied")
 
-    monkeypatch.setattr(client.app.state.store, "file_path", denied)
+    monkeypatch.setattr(repository, "file_path", denied)
     job = submit(client, [("a.png", png)], "jpg")
     assert job["status"] == "failed" and job["input_progress"][0]["status"] == "failed"
     assert job["input_progress"][0]["output_size"] is None
-    monkeypatch.setattr(client.app.state.store, "file_path", original)
+    monkeypatch.setattr(repository, "file_path", original)

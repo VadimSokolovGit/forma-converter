@@ -13,8 +13,8 @@ def test_static_and_catalog(client):
     assert client.get("/").status_code == 200
     assert client.get("/docs").status_code == 200
     assert client.get("/vendor/swagger/swagger-ui-bundle.js").status_code == 200
-    assert client.get("/styles/layout.css").status_code == 200
-    assert client.get("/styles/appearance.css").status_code == 200
+    assert client.get("/styles/app.css").status_code == 200
+    assert client.get("/styles/tokens.css").status_code == 200
     assert client.get("/styles/api.css").status_code == 200
     assert client.get("/js/app.js").status_code == 200
     assert "forma" in client.get("/").text

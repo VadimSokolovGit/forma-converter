@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-const code = await readFile(new URL('../src/frontend/js/comparison-utils.js', import.meta.url), 'utf8');
+const code = await readFile(new URL('../src/frontend/js/shared/comparison-utils.js', import.meta.url), 'utf8');
 const { overlayCompatible, linkedScroll } = await import(`data:text/javascript,${encodeURIComponent(code)}`);
 const image = (width, height, page_count = 1) => ({kind:'image', page_count, pages:[{width,height}]});
 test('overlay requires static images with matching proportions, including resized output', () => {

@@ -18,18 +18,23 @@ def svg_image(content: bytes):
 
     root = ElementTree.fromstring(content)
     if root.tag.split("}")[-1] != "svg":
-        raise ConversionError("В файле нет корневого элемента SVG.")
+        raise ConversionError("В файле нет корневого элемента SVG.", code="svg_root_missing")
     for node in root.iter():
         for key, value in node.attrib.items():
             if key.split("}")[-1] in ("href", "src") and not (
                 value.startswith("#") or value.startswith("data:image/")
             ):
-                raise ConversionError("SVG содержит внешний ресурс. Встройте изображения в SVG и повторите.")
+                raise ConversionError(
+                    "SVG содержит внешний ресурс. Встройте изображения в SVG и повторите.",
+                    code="svg_external_image",
+                )
         css = " ".join(node.attrib.values()) + (node.text or "")
         if "@import" in css.lower() or any(
             not link.strip(" '\"").startswith("#") for link in re.findall(r"url\((.*?)\)", css, re.I)
         ):
-            raise ConversionError("SVG содержит внешние стили или ресурсы. Встройте их в файл.")
+            raise ConversionError(
+                "SVG содержит внешние стили или ресурсы. Встройте их в файл.", code="svg_external_styles"
+            )
     units = {"": 1, "px": 1, "pt": 96 / 72, "mm": 96 / 25.4, "cm": 96 / 2.54, "in": 96}
 
     def length(value):
@@ -42,7 +47,9 @@ def svg_image(content: bytes):
     width = width or (height * ratio if height else view[2] if len(view) == 4 else 300)
     height = height or width / ratio
     if width <= 0 or height <= 0 or width * height > MAX_PIXELS or max(width, height) > 16000:
-        raise ConversionError("SVG слишком большой: максимум 40 мегапикселей и 16000 px на сторону.")
+        raise ConversionError(
+            "SVG слишком большой: максимум 40 мегапикселей и 16000 px на сторону.", code="svg_size_limit"
+        )
     rendered = resvg_py.svg_to_bytes(
         svg_string=ElementTree.tostring(root, encoding="unicode"), width=round(width), height=round(height)
     )
@@ -53,11 +60,11 @@ def svg_image(content: bytes):
 def raw_image(source):
     import rawpy
 
-    report(None, "Проявляем RAW · LibRaw")
+    report(None, "Проявляем RAW · LibRaw", code="progress_raw")
     with rawpy.imread(io.BytesIO(source) if isinstance(source, bytes) else str(source)) as raw:
         pixels = raw.sizes.width * raw.sizes.height
         if pixels > MAX_PIXELS * 4:
-            raise ConversionError("RAW слишком большой: максимум 160 мегапикселей.")
+            raise ConversionError("RAW слишком большой: максимум 160 мегапикселей.", code="raw_size_limit")
         data = raw.postprocess(use_camera_wb=True, output_bps=8, half_size=pixels > MAX_PIXELS)
     return Image.fromarray(data)
 
@@ -73,20 +80,25 @@ def raw_thumbnail(content):
             thumb = raw.extract_thumb()
         except (rawpy.LibRawNoThumbnailError, rawpy.LibRawUnsupportedThumbnailError) as exc:
             raise ConversionError(
-                "В RAW нет доступной встроенной миниатюры. Файл можно конвертировать без предпросмотра."
+                "В RAW нет доступной встроенной миниатюры. Файл можно конвертировать без предпросмотра.",
+                code="raw_thumbnail_missing",
             ) from exc
         if thumb.format == rawpy.ThumbFormat.JPEG:
             with Image.open(io.BytesIO(thumb.data)) as image:
                 if image.width * image.height > MAX_PIXELS:
-                    raise ConversionError("Встроенная миниатюра RAW слишком большая.")
+                    raise ConversionError(
+                        "Встроенная миниатюра RAW слишком большая.", code="raw_thumbnail_limit"
+                    )
                 has_rotation = image.getexif().get(274, 1) != 1
                 prepared = ImageOps.exif_transpose(image)
         elif thumb.format == rawpy.ThumbFormat.BITMAP:
             if thumb.data.shape[0] * thumb.data.shape[1] > MAX_PIXELS:
-                raise ConversionError("Встроенная миниатюра RAW слишком большая.")
+                raise ConversionError("Встроенная миниатюра RAW слишком большая.", code="raw_thumbnail_limit")
             prepared, has_rotation = Image.fromarray(thumb.data), False
         else:
-            raise ConversionError("Формат встроенной миниатюры RAW не поддерживается.")
+            raise ConversionError(
+                "Формат встроенной миниатюры RAW не поддерживается.", code="raw_thumbnail_format"
+            )
         if not has_rotation and flip in (3, 5, 6):
             rotated = prepared.rotate({3: 180, 5: 90, 6: 270}[flip], expand=True)
             prepared.close()

@@ -44,7 +44,13 @@ class DesktopApi:
                 if isinstance(exc, (ResultError, ConversionError))
                 else "Проверьте файл и выбранные параметры."
             )
-            return {"ok": False, "error": message}
+            result = {"ok": False, "error": message}
+            info = getattr(exc, "error_info", None)
+            if info is None and isinstance(exc, (OSError, ValidationError)):
+                info = {"code": "native_check_parameters", "parameters": {}}
+            if info is not None:
+                result["error_info"] = info
+            return result
 
     def settings(self):
         return self._call(self._service.settings)
@@ -71,6 +77,20 @@ class DesktopApi:
 
     def input_sheets(self, identifier):
         return self._call(self._inputs.sheets, identifier)
+
+    def archive_contents(self, identifier):
+        return self._call(self._inputs.archive_contents, identifier)
+
+    def process_scan(self, image, settings):
+        from app.scan_editor import from_data_url
+
+        return self._call(from_data_url, image, settings)
+
+    def editor_source(self, identifier):
+        return self._call(self._inputs.editor_source, identifier)
+
+    def editor_save(self, identifier, image):
+        return self._call(self._inputs.editor_save, identifier, image)
 
     def convert_local(self, identifiers, target, options):
         return self._call(self._inputs.convert, identifiers, target, options)

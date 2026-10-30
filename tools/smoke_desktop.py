@@ -32,7 +32,7 @@ def run(runtime_file: Path) -> dict:
     assert urlsplit(runtime["url"]).hostname == "127.0.0.1"
     passed = []
     with httpx.Client(base_url=runtime["url"], timeout=60) as client:
-        for asset in ("/", "/styles/layout.css", "/styles/appearance.css", "/js/app.js", "/docs"):
+        for asset in ("/", "/styles/app.css", "/styles/tokens.css", "/js/app.js", "/docs"):
             client.get(asset).raise_for_status()
         passed.append("bundled frontend resources")
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { prepareFile } from '../src/frontend/js/file-inspection.js';
-import { extension } from '../src/frontend/js/ui.js';
+import { prepareFile } from '../src/frontend/js/shared/file-inspection.js';
+import { extension } from '../src/frontend/js/shared/ui.js';
 
 test('a name without a dot is not an extension', () => {
   assert.equal(extension('Без расширения'), '');

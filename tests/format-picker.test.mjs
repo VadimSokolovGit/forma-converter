@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-const code = await readFile(new URL('../src/frontend/js/format-picker.js', import.meta.url), 'utf8');
-const { pickerGroups } = await import(`data:text/javascript,${encodeURIComponent(code)}`);
+import {pickerGroups} from '../src/frontend/js/features/conversion/format-picker.js';
 const catalog = {groups: [
   {id:'images', name:'Изображения', extensions:['png','jpg','webp']},
   {id:'pdf', name:'PDF', extensions:['pdf']},

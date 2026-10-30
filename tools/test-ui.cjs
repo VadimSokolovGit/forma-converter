@@ -1,11 +1,8 @@
+const {startServer, serverReady, stopServer, launchBrowser} = require('./ui-test-runtime.cjs');
 /** Real browser UI regression suite. All app data and fixtures are isolated. */
 const assert = require('node:assert/strict');
-const { spawn } = require('node:child_process');
-const { once } = require('node:events');
-const { createInterface } = require('node:readline');
 const { mkdir, writeFile } = require('node:fs/promises');
 const path = require('node:path');
-const { chromium } = require('playwright');
 const { testFormatPreview } = require('./test-format-preview.cjs');
 const { testWideLayout } = require('./test-wide-layout.cjs');
 
@@ -20,22 +17,15 @@ async function main() {
   const report = path.join(root, 'storage/ui-tests');
   await mkdir(report, { recursive: true });
   const python = process.env.FORMA_TEST_PYTHON || path.join(root, '.venv/Scripts/python.exe');
-  const server = spawn(python, [path.join(__dirname, 'ui_test_server.py')], {
-    cwd: root, windowsHide: true, env: { ...process.env, PYTHONUTF8: '1' },
-  });
+  const server = startServer();
   let browser, passed = false;
   const checks = [], errors = [], serverLogs = [];
   const deadline = setTimeout(() => server.kill(), 180000);
   server.stderr.on('data', (data) => serverLogs.push(String(data)));
   try {
-    const lines = createInterface({ input: server.stdout });
-    const ready = await Promise.race([
-      once(lines, 'line').then(([line]) => JSON.parse(line)),
-      once(server, 'exit').then(([code]) => { throw new Error(`UI server exited: ${code}\n${serverLogs.join('')}`); }),
-    ]);
-    const options = { headless: true };
-    if (process.env.FORMA_TEST_BROWSER) options.channel = process.env.FORMA_TEST_BROWSER;
-    browser = await chromium.launch(options);
+    const [line] = await serverReady(server);
+    const ready = JSON.parse(line);
+    browser = await launchBrowser();
     if (process.env.FORMA_UI_SUITE === 'format-preview') {
       await testFormatPreview(browser, ready, report, checks, errors);
       assert.equal(errors.length, 0, errors.join('\n')); passed = true; return;
@@ -81,7 +71,7 @@ async function main() {
     assert.equal(await page.locator('#quality').inputValue(), '80');
     assert.equal(await page.locator('#target-format').inputValue(), 'jpg');
     assert.equal(await page.locator('#advanced-options').getAttribute('open'), null);
-    assert.equal(await page.locator('#settings-summary').textContent(), 'JPEG · 80% · до 1920 px');
+    assert.equal(await page.locator('#settings-summary').textContent(), 'JPEG · 80% · до 1920 px · исходный ICC · без GPS');
     assert.match(await page.locator('#file-counter').textContent(), /2 \/ 20/);
     assert.equal(await page.locator('.settings-panel #convert-button').count(), 1);
     await page.locator('#advanced-options > summary').click();
@@ -115,6 +105,12 @@ async function main() {
     assert.equal(await page.locator('#active-job .completion-title').textContent(), 'Готово 1 из 2');
     assert.equal(await page.locator('#active-job .job-symbol.partial').count(), 1);
     assert.equal(await page.locator('#active-job .job-symbol.done').count(), 0);
+    await page.locator('#interface-language').selectOption('en');
+    assert.match(await page.locator('#active-job .job-title small').textContent(), /Completed: 1 of 2; failed: 1/);
+    assert.match(await page.locator('#active-job .failure-details').textContent(), /broken.png.*Could not read the source/s);
+    assert.match(await page.locator('#active-job .failure-details').textContent(), /Open the source in its usual application/);
+    await page.locator('#interface-language').selectOption('ru');
+    assert.match(await page.locator('#active-job .failure-details').textContent(), /Не удалось прочитать исходник/);
     assert.match(await page.locator('#file-list [data-input-state="0"]').textContent(), /Готов/);
     assert.match(await page.locator('#file-list [data-input-state="1"]').textContent(), /Ошибка/);
     assert.match(await page.locator('#active-job .size-comparison').textContent(), /Заняло/);
@@ -129,6 +125,9 @@ async function main() {
     await page.locator('#active-job .job-status.failed').waitFor();
     assert.match(await page.locator('#active-job .job-title').textContent(), /broken.png/);
     assert.doesNotMatch(await page.locator('#active-job .job-title').textContent(), /photo.png/);
+    await page.locator('#interface-language').selectOption('en');
+    assert.match(await page.locator('#active-job .failure-details').textContent(), /Could not read the source/);
+    await page.locator('#interface-language').selectOption('ru');
     checks.push('Photo preset, partial success with usable output, per-file error and retry of failed input only');
 
     await page.locator('#clear-files').click();
@@ -227,11 +226,7 @@ async function main() {
   } finally {
     clearTimeout(deadline);
     await browser?.close();
-    server.stdin.end('stop\n');
-    const exited = once(server, 'exit');
-    const force = setTimeout(() => server.kill(), 10000);
-    await exited;
-    clearTimeout(force);
+    await stopServer(server);
     await writeFile(path.join(report, 'result.json'), JSON.stringify({ passed, checks, errors, serverLogs }, null, 2));
     console.log(JSON.stringify({ passed, checks, report }, null, 2));
   }

@@ -1,4 +1,4 @@
-﻿param([string]$Version = '1.2.14', [string]$ResumeDirectory = '', [string]$Installer = '')
+﻿param([string]$Version = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/backend/app/VERSION') -Raw).Trim(), [string]$ResumeDirectory = '', [string]$Installer = '')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot

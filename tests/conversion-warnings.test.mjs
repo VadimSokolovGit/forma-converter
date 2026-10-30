@@ -1,8 +1,19 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-const code = await readFile(new URL('../src/frontend/js/conversion-warnings.js', import.meta.url), 'utf8');
-const { conversionWarnings, warningSummary } = await import(`data:text/javascript,${encodeURIComponent(code)}`);
+import {conversionWarnings, warningSummary} from '../src/frontend/js/features/conversion/warnings.js';
+import {setLocale} from '../src/frontend/js/shared/i18n.js';
+
+test('English warnings keep critical losses and interpolate effective settings', () => {
+  setLocale('en');
+  try {
+    assert.match(conversionWarnings(['mp4'],'gif').join(' '), /GIF has no audio/);
+    assert.match(conversionWarnings(['xlsx'],'csv',{sheet_mode:'single'}).join(' '), /selected worksheet/);
+    assert.match(warningSummary(['png'],'jpg',{photo_background:'#123456'}), /#123456/);
+    assert.match(warningSummary(['png'],'jpg'), /Lossy compression/);
+    assert.doesNotMatch(conversionWarnings(['pdf'],'docx',{ocr_mode:'always'}).join(' '), /[А-Яа-яЁё]/);
+  } finally { setLocale('ru'); }
+});
+
 test('media warnings distinguish stream copy, encoding, GIF and audio extraction', () => {
   assert.equal(conversionWarnings(['mp4'], 'mkv', { video_mode: 'copy' }).length, 0);
   assert.match(conversionWarnings(['mp4'], 'mp4', { video_mode: 'encode' }).join(' '), /субтитры/);

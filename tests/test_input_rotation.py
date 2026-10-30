@@ -2,12 +2,12 @@ import io
 import json
 
 import pytest
-from app.converters import worker
-from app.models import Options
-from app.resources import MIB, ResourceBudget
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
 
+from app.converters import worker
+from app.models import Options
+from app.resources import MIB, ResourceBudget
 from tests.conftest import result_bytes, submit
 
 

@@ -1,0 +1,267 @@
+/* shell: component rules. */
+
+.app-header,
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.app-header nav {
+  display: flex;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+
+.nav-item:hover {
+  color: var(--text);
+}
+
+.nav-item.active {
+  border-bottom-color: var(--text);
+}
+
+.local-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 660px) {
+  .app-header {
+    padding: 0px 20px;
+  }
+  
+  .app-header nav {
+    gap: 19px;
+  }
+  
+  .brand img {
+    height: 25px;
+    width: 25px;
+  }
+  
+  .local-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .app-header {
+    padding: 0px 15px;
+    gap: var(--space-5);
+  }
+  
+  .app-header nav {
+    gap: 15px;
+  }
+  
+  .brand {
+    gap: 6px;
+  }
+}
+
+.app-header {
+  position: sticky;
+  top: 0px;
+  z-index: 20;
+  gap: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+  gap: 10px;
+  letter-spacing: -0.6px;
+}
+
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+
+.app-header nav {
+  align-self: center;
+  gap: var(--space-1);
+}
+
+.nav-item {
+  height: 38px;
+  padding: 0px 14px;
+  border: 0px;
+  border-radius: var(--radius-medium);
+  font-size: var(--font-body);
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: var(--subtle);
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav-item.active .nav-count {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.header-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.local-badge {
+  margin-left: 0px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: var(--font-caption);
+  font-weight: 600;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.theme-toggle.icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 900px) {
+  .app-header {
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 660px) {
+  .app-header {
+    height: 62px;
+    gap: var(--space-2);
+  }
+  
+  .nav-item {
+    height: 34px;
+    padding: 0px 10px;
+    font-size: var(--font-small);
+  }
+  
+  .brand {
+    font-size: 19px;
+  }
+  
+  .header-tools .local-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    font-size: 17px;
+  }
+  
+  .brand img {
+    display: none;
+  }
+  
+  .nav-item {
+    padding: 0px 8px;
+    font-size: var(--font-caption);
+  }
+}
+
+.app-header {
+  height: 58px;
+  padding: 0px 24px;
+}
+
+@media (min-width: 680px) and (max-width: 820px) {
+  .app-header {
+    gap: var(--space-3);
+    padding: 0px 16px;
+  }
+  
+  .app-header nav {
+    gap: var(--space-1);
+  }
+  
+  .nav-item {
+    padding: 0px 8px;
+  }
+  
+  .header-tools .local-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 679px) {
+  .app-header {
+    padding: 0px 12px;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 58px;
+  }
+}
+
+.app-header {
+  background: var(--surface);
+  backdrop-filter: none;
+}
+
+.header-tools {
+  gap: 10px;
+}
+
+.language-control {
+  display: inline-flex;
+  align-items: center;
+}
+
+#interface-language {
+  width: auto;
+  min-width: 100px;
+  height: 36px;
+  margin: 0px;
+  padding: 0px 28px 0px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background-color: var(--surface);
+  color: var(--text);
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
+  font-size: var(--font-small);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .header-tools .local-badge {
+    display: none;
+  }
+  
+  #interface-language {
+    min-width: 85px;
+  }
+}

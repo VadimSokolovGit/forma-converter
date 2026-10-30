@@ -26,7 +26,9 @@ jobs:
         shell: bash
         run: |
           python -m venv .venv
-          .venv/bin/python -m pip install --only-binary=rawpy -r requirements/requirements-macos.txt
+          python tools/sync_dependencies.py --check
+          .venv/bin/python -m pip install --require-hashes --only-binary=rawpy -r requirements/requirements-macos-${{ matrix.arch }}-lock.txt
+          .venv/bin/python -m pip check
           mkdir -p storage/macos-tests
           .venv/bin/python -m pip freeze > storage/macos-tests/requirements-resolved.txt
       - name: Check platform integration
@@ -116,7 +118,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(python3 -c 'import tomllib; print(tomllib.load(open("src/backend/pyproject.toml","rb"))["project"]["version"])')
+          version=$(python3 tools/project_metadata.py)
           tag="macos-installer-v$version"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "$GITHUB_SHA" --title "Forma $version — установщик macOS" --notes 'Один автономный PKG для Apple Silicon и Intel. Требуется macOS 15+. Автоматический выбор процессора, установка в Программы. Подпись Developer ID и нотариализация Apple пока не настроены.'

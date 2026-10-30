@@ -1,0 +1,93 @@
+/* Semantic colours, typography and dimensions. Components do not redefine themes. */
+:root {
+  --border: #ccd4e0;
+  --background: #f3f5f8;
+  --muted: #526078;
+  --text: #172033;
+  --hover: #e6ebf3;
+  --accent: #4d46cf;
+  --warn-soft: #fff1d6;
+  --shadow: 0 1px 3px #1018280d;
+  --radius: 16px;
+  --accent-2: #8b5cf6;
+  --ok-soft: #e1f4e9;
+  --subtle: #eef1f6;
+  --warn: #9a6200;
+  --danger: #c23b3b;
+  --danger-soft: #fde6e6;
+  --surface: #ffffff;
+  --accent-soft: #eeedfc;
+  --ok: #08784c;
+  --disabled: #e1e5ed;
+  --accent-text: #ffffff;
+}
+:root[data-theme='dark'] {
+  --border: #2b3040;
+  --background: #0f1117;
+  --muted: #afb6c8;
+  --text: #eceef6;
+  --hover: #262b3a;
+  --accent: #7c7cff;
+  --warn-soft: #34290f;
+  --shadow: 0 1px 3px #0002;
+  --accent-2: #a78bfa;
+  --ok-soft: #173326;
+  --subtle: #1f2330;
+  --warn: #f0c06a;
+  --danger: #f08a8a;
+  --danger-soft: #3b1d21;
+  --surface: #171a23;
+  --accent-soft: #25264a;
+  --ok: #5fd6a2;
+  --disabled: #252a38;
+  --accent-text: #0f1020;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --border: #2b3040;
+  --background: #0f1117;
+  --muted: #9aa1b8;
+  --text: #eceef6;
+  --hover: #262b3a;
+  --accent: #7c7cff;
+  --warn-soft: #34290f;
+  --shadow: 0 1px 3px #0002;
+  --accent-2: #a78bfa;
+  --ok-soft: #173326;
+  --subtle: #1f2330;
+  --warn: #f0c06a;
+  --danger: #f08a8a;
+  --danger-soft: #3b1d21;
+  --surface: #171a23;
+  --accent-soft: #25264a;
+  --ok: #5fd6a2;
+  --disabled: #252a38;
+  --accent-text: #0f1020;
+}
+}
+
+:root {
+  --font-family: 'Segoe UI', system-ui, sans-serif;
+  --radius-medium: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --font-caption: 12px;
+  --font-small: 13px;
+  --font-body: 14px;
+  --radius-small: 8px;
+  --workspace-width: 2000px;
+  --workspace-gutter: 24px;
+}
+@media (min-width: 1280px) {
+  :root { --workspace-gutter: clamp(24px, 2.5vw, 48px); }
+}
+@media (min-width: 680px) and (max-width: 820px) {
+  :root { --workspace-gutter: 16px; }
+}
+@media (max-width: 679px) {
+  :root { --workspace-gutter: 12px; }
+}

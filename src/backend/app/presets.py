@@ -53,7 +53,8 @@ class PresetStore:
                 return [Preset.model_validate(item) for item in data]
             except (ValueError, TypeError) as exc:
                 raise ConversionError(
-                    "Не удалось прочитать профили. Проверьте файл настроек presets.json."
+                    "Не удалось прочитать профили. Проверьте файл настроек presets.json.",
+                    code="preset_read_failed",
                 ) from exc
 
     def _write(self, presets):
@@ -69,9 +70,13 @@ class PresetStore:
         with self.lock:
             presets = self.list()
             if any(item.name.casefold() == value.name.casefold() for item in presets):
-                raise ConversionError("Профиль с таким названием уже есть. Введите другое название.")
+                raise ConversionError(
+                    "Профиль с таким названием уже есть. Введите другое название.", code="preset_name_exists"
+                )
             if len(presets) >= 30:
-                raise ConversionError("Можно сохранить до 30 профилей. Удалите ненужный профиль.")
+                raise ConversionError(
+                    "Можно сохранить до 30 профилей. Удалите ненужный профиль.", code="preset_limit"
+                )
             preset = Preset(id=uuid.uuid4().hex, **value.model_dump())
             self._write([*presets, preset])
             return preset

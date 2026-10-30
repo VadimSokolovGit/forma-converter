@@ -2,6 +2,25 @@
 
 import sys
 
+COMPONENT_NAMES = {
+    "ocr": "OCR — распознавание текста",
+    "media": "Аудио и видео — FFmpeg",
+    "markup": "Документы и разметка — Pandoc",
+    "ebooks": "Электронные книги — Calibre",
+}
+
+
+def component_hint_info(component: str) -> dict:
+    """Stable identity plus the exact installer option label for the user's platform."""
+    return {
+        "code": "hint_component_mac" if sys.platform == "darwin" else "hint_component_windows",
+        "parameters": {
+            "name": COMPONENT_NAMES[component],
+            "component": COMPONENT_NAMES[component],
+            "component_info": {"code": "component_" + component, "parameters": {}},
+        },
+    }
+
 
 def component_hint(name: str) -> str:
     if sys.platform == "darwin":

@@ -1,4 +1,4 @@
-"""Lazy ZIP downloads and cleanup pins. Uses JobStore's shared lock."""
+"""Owns download pins and archive locks; storage is provided explicitly."""
 
 import threading
 import zipfile
@@ -46,33 +46,45 @@ COMPRESSED_OUTPUTS = {
 
 
 class JobDownloads:
+    def __init__(self, repository):
+        self.repository = repository
+        self.pins = {}
+        self.archive_locks = {}
+
+    def is_pinned(self, identifier):
+        with self.repository.lock:
+            return bool(self.pins.get(identifier))
+
+    def forget(self, identifier):
+        self.archive_locks.pop(identifier, None)
+
     def acquire_download(self, identifier):
         """Pin one job without holding the queue lock during IO."""
-        with self.lock:
-            job = self.jobs.get(identifier)
+        with self.repository.lock:
+            job = self.repository.jobs.get(identifier)
             if job is None or job.status not in ("done", "partial"):
-                raise ConversionError("Результат ещё не готов или уже удалён.")
-            self._downloads[identifier] = self._downloads.get(identifier, 0) + 1
+                raise ConversionError("Результат ещё не готов или уже удалён.", code="download_unavailable")
+            self.pins[identifier] = self.pins.get(identifier, 0) + 1
             return job.model_copy(deep=True)
 
     def release_download(self, identifier):
-        with self.lock:
-            count = self._downloads.get(identifier, 0)
+        with self.repository.lock:
+            count = self.pins.get(identifier, 0)
             if count <= 1:
-                self._downloads.pop(identifier, None)
+                self.pins.pop(identifier, None)
             else:
-                self._downloads[identifier] = count - 1
+                self.pins[identifier] = count - 1
 
     def archive(self, identifier):
         """ZIP по запросу. Результат защищён от очистки до release_download."""
-        with self.lock:
-            job = self.jobs.get(identifier)
+        with self.repository.lock:
+            job = self.repository.jobs.get(identifier)
             if job is None or job.status not in ("done", "partial"):
-                raise ConversionError("Результат ещё не готов или уже удалён.")
+                raise ConversionError("Результат ещё не готов или уже удалён.", code="download_unavailable")
             outputs = list(job.outputs)
-            self._downloads[identifier] = self._downloads.get(identifier, 0) + 1
-            archive_lock = self._archive_locks.setdefault(identifier, threading.Lock())
-        folder = self.root / identifier
+            self.pins[identifier] = self.pins.get(identifier, 0) + 1
+            archive_lock = self.archive_locks.setdefault(identifier, threading.Lock())
+        folder = self.repository.root / identifier
         destination = folder / "results.zip"
         temporary = folder / "results.zip.tmp"
         try:
@@ -94,7 +106,7 @@ class JobDownloads:
                                     else zipfile.ZIP_DEFLATED
                                 )
                                 archive.write(
-                                    self.file_path(identifier, item),
+                                    self.repository.file_path(identifier, item),
                                     name,
                                     compress_type=compression,
                                     compresslevel=1,

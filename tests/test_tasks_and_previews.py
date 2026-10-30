@@ -104,7 +104,7 @@ def test_failed_job_retry_keeps_options_and_uses_new_id(client, png, monkeypatch
     def fail_once(*arguments):
         calls.append(1)
         if len(calls) == 1:
-            raise ConversionError("Не удалось запустить движок конвертации.")
+            raise ConversionError("Не удалось запустить движок конвертации.", code="engine_start_failed")
         return original(*arguments)
 
     monkeypatch.setattr(worker, "convert_many", fail_once)

@@ -5,10 +5,11 @@ import os
 import sys
 from pathlib import Path
 
-from app.installation import component_hint
+from app.installation import component_hint, component_hint_info
 from app.paths import user_data_dir
 
 INSTALL_HINT = component_hint("OCR — распознавание текста")
+INSTALL_HINT_INFO = component_hint_info("ocr")
 
 
 def tessdata_dir() -> Path:

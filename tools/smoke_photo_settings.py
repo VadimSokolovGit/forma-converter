@@ -11,10 +11,9 @@ from PIL import Image, ImageCms
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src/backend"))
 sys.path.insert(0, str(ROOT))
-from app.converters import worker
-from app.models import Options
-
-from tests.test_photo_settings import photo
+from app.converters import worker  # noqa: E402
+from app.models import Options  # noqa: E402
+from tests.test_photo_settings import photo  # noqa: E402
 
 
 def main():
@@ -38,15 +37,9 @@ def main():
             lambda _: None,
         )
         with Image.open(paths[0]) as image:
+            assert image.size == (8, 16) and 34853 not in image.getexif() and 271 in image.getexif()
             assert (
-                image.size == (8, 16)
-                and 34853 not in image.getexif()
-                and 271 in image.getexif()
-            )
-            assert (
-                ImageCms.ImageCmsProfile(
-                    io.BytesIO(image.info["icc_profile"])
-                ).profile.xcolor_space.strip()
+                ImageCms.ImageCmsProfile(io.BytesIO(image.info["icc_profile"])).profile.xcolor_space.strip()
                 == "RGB"
             )
         transparent = root / "transparent.png"
@@ -61,11 +54,10 @@ def main():
             lambda _: None,
         )
         with Image.open(paths[0]) as image:
-            assert all(
-                abs(a - b) <= 2 for a, b in zip(image.getpixel((20, 20)), (34, 68, 102))
-            )
+            assert all(abs(a - b) <= 2 for a, b in zip(image.getpixel((20, 20)), (34, 68, 102)))
         print(
-            "Frozen photo settings passed: LittleCMS sRGB, EXIF/GPS, orientation/resize and selected background"
+            "Frozen photo settings passed: LittleCMS sRGB, EXIF/GPS, "
+            "orientation/resize and selected background"
         )
 
 

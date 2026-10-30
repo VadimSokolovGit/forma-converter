@@ -7,15 +7,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+from project_metadata import application_version
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def version():
-    return tomllib.loads((ROOT / "src/backend/pyproject.toml").read_text("utf-8"))["project"]["version"]
+    return application_version()
 
 
 def component(app, architecture, destination):

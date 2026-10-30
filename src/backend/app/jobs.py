@@ -1,47 +1,67 @@
-"""Queue scheduling, cancellation and retry. See job_history/execution/downloads for other concerns."""
+"""Public job facade: composes storage, scheduling, execution and downloads."""
 
 import json
 import shutil
-import threading
 import time
-import uuid
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from app.config import MAX_JOBS
+from app import config
 from app.errors import ConversionError
-from app.input_progress import finish_inputs
+from app.input_files import InputFile, legacy_options
 from app.job_downloads import JobDownloads
 from app.job_execution import JobExecution
 from app.job_history import JobHistory
+from app.job_scheduler import JobScheduler
 from app.local_files import check_admission
 from app.models import InputProgress, Job, Options
+from app.temporary_files import TemporaryFiles, cleanup_workspaces
 
 
-class JobStore(JobHistory, JobExecution, JobDownloads):
+class JobStore:
     def __init__(self, root: Path):
-        self.root = root
-        self.root.mkdir(parents=True, exist_ok=True)
-        self.lock = threading.RLock()
-        self.executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="converter")
-        self.jobs: dict[str, Job] = {}
         self.on_completed = None
-        self._events = {}
-        self._futures = {}
-        self._downloads = {}
-        self._archive_locks = {}
-        self._load_history()
+        self.history = JobHistory(root)
+        self.downloads = JobDownloads(self.history)
+        self.scheduler = JobScheduler(self.history, self._process, self._finish_cancel)
+        self.execution = JobExecution(
+            self.history, lambda identifier: self.scheduler.events[identifier], lambda: self.on_completed
+        )
+        self.history.is_pinned = self.downloads.is_pinned
+        self.history.on_deleted = self._forget
+        self.history._load_history()
+        self.temporary = TemporaryFiles(root.parent, self._protected_temporary_paths, self.lock)
+        self.temporary.cleanup()
+        cleanup_workspaces(config.STORAGE_DIR / "temporary")
 
-    def reserve(self) -> str:
-        with self.lock:
-            # Учитываем также ещё загружаемые запросы: число папок ограничивает очередь.
-            active = sum(j.status in ("queued", "running", "cancelling") for j in self.jobs.values())
-            uploading = sum(1 for path in self.root.iterdir() if path.is_dir() and path.name not in self.jobs)
-            if active + uploading >= MAX_JOBS:
-                raise ConversionError("Очередь заполнена. Дождитесь завершения текущих заданий.")
-            identifier = uuid.uuid4().hex
-            (self.root / identifier / "input").mkdir(parents=True)
-            return identifier
+    @property
+    def root(self):
+        return self.history.root
+
+    @property
+    def lock(self):
+        return self.history.lock
+
+    @property
+    def jobs(self):
+        return self.history.jobs
+
+    @property
+    def _downloads(self):
+        # Compatibility for existing diagnostics; ownership is in downloads.
+        return self.downloads.pins
+
+    def _forget(self, identifier):
+        self.scheduler.forget(identifier)
+        self.downloads.forget(identifier)
+
+    def reserve(self):
+        return self.scheduler.reserve()
+
+    def _process(self, *args):
+        return self.execution._process(*args)
+
+    def _finish_cancel(self, identifier):
+        return self.execution._finish_cancel(identifier)
 
     def submit(
         self,
@@ -52,30 +72,30 @@ class JobStore(JobHistory, JobExecution, JobDownloads):
         options: Options,
         *,
         local_input=False,
+        inputs: list[InputFile] | None = None,
     ) -> Job:
         job = Job(
             id=identifier,
             target=target,
             names=names,
             created_at=time.time(),
+            message_info={"code": "job_queued", "parameters": {}},
             options=options,
             local_input=local_input,
+            inputs=inputs or [],
             input_size=sum(path.stat().st_size for path in sources),
             input_progress=[
-                InputProgress(index=index, input_size=path.stat().st_size)
+                InputProgress(
+                    index=index,
+                    input_size=path.stat().st_size,
+                    message_info={"code": "input_queued", "parameters": {}},
+                )
                 for index, path in enumerate(sources)
             ],
         )
-        with self.lock:
-            self.jobs[identifier] = job
-            self._save(job)
-            self._events[identifier] = threading.Event()
-            self._futures[identifier] = self.executor.submit(
-                self._process, identifier, sources, names, target, options
-            )
-        return job.model_copy(deep=True)
+        return self.scheduler.enqueue(job, sources, names, target, options)
 
-    def submit_local(self, records, names, target, options):
+    def submit_local(self, records, names, target, options, *, inputs=None):
         check_admission(records, names, target, options, self.root)
         identifier = self.reserve()
         try:
@@ -83,37 +103,50 @@ class JobStore(JobHistory, JobExecution, JobDownloads):
                 json.dumps(records, ensure_ascii=False), encoding="utf-8"
             )
             return self.submit(
-                identifier, [Path(item["path"]) for item in records], names, target, options, local_input=True
+                identifier,
+                [Path(item["path"]) for item in records],
+                names,
+                target,
+                options,
+                local_input=True,
+                inputs=inputs,
             )
         except BaseException:
             shutil.rmtree(self.root / identifier, ignore_errors=True)
             raise
 
-    def _snapshot(self, job):
-        result = job.model_copy(deep=True)
-        if job.status == "queued":
-            queue = sorted(
-                (j for j in self.jobs.values() if j.status == "queued"), key=lambda j: j.created_at
-            )
-            result.queue_position = next(index + 1 for index, item in enumerate(queue) if item.id == job.id)
-        return result
-
     def retry(self, identifier):
         with self.lock:
             job = self.jobs[identifier]
-            indices = [item.index for item in job.failures] if job.failures else list(range(len(job.names)))
+            if job.status not in ("failed", "cancelled", "partial"):
+                raise ConversionError(
+                    "Повтор недоступен. Добавьте исходные файлы заново.", code="retry_unavailable"
+                )
+            indices = (
+                sorted({item.index for item in job.failures}) if job.failures else list(range(len(job.names)))
+            )
+            if not indices or any(not 0 <= index < len(job.names) for index in indices):
+                raise ConversionError(
+                    "Некорректный список файлов для повтора. Добавьте файлы заново.",
+                    code="retry_files_invalid",
+                )
+            selected_inputs = [job.inputs[index].model_copy(deep=True) for index in indices]
+            options = legacy_options(job.options, selected_inputs)
             selected_sources = [self._sources(job)[index] for index in indices]
             selected_names = [job.names[index] for index in indices]
             if job.status not in ("failed", "cancelled", "partial") or not all(
                 path.is_file() for path in selected_sources
             ):
-                raise ConversionError("Повтор недоступен. Добавьте исходные файлы заново.")
+                raise ConversionError(
+                    "Повтор недоступен. Добавьте исходные файлы заново.", code="retry_unavailable"
+                )
             if job.local_input:
                 result = self.submit_local(
                     [self._local_records(identifier)[index] for index in indices],
                     selected_names,
                     job.target,
-                    job.options,
+                    options,
+                    inputs=selected_inputs,
                 )
                 self.update(result.id, retry_of=identifier)
                 result.retry_of = identifier
@@ -127,7 +160,9 @@ class JobStore(JobHistory, JobExecution, JobDownloads):
                     )
                     shutil.copyfile(original, destination)
                     sources.append(destination)
-                result = self.submit(fresh, sources, selected_names, job.target, job.options)
+                result = self.submit(
+                    fresh, sources, selected_names, job.target, options, inputs=selected_inputs
+                )
                 self.update(fresh, retry_of=identifier)
                 result.retry_of = identifier
                 return result
@@ -136,39 +171,63 @@ class JobStore(JobHistory, JobExecution, JobDownloads):
                 raise
 
     def cancel(self, identifier):
+        return self.scheduler.cancel(identifier)
+
+    def close(self):
+        self.scheduler.close()
+        self.temporary.close()
+
+    def _protected_temporary_paths(self):
         with self.lock:
-            job = self.jobs[identifier]
-            if job.status == "cancelled":
-                return self._snapshot(job)
-            if job.status not in ("queued", "running", "cancelling"):
-                raise ConversionError("Задание уже завершено.")
-            self._events[identifier].set()
-            future = self._futures.get(identifier)
-            if future and future.cancel():
-                self._finish_cancel(identifier)
-            else:
-                self.update(identifier, status="cancelling", message="Останавливаем обработку…")
-            return self.get(identifier)
+            paths = []
+            for job in self.jobs.values():
+                if job.local_input:
+                    try:
+                        paths.extend(record["path"] for record in self._local_records(job.id))
+                    except (OSError, ValueError, KeyError):
+                        # An unreadable manifest must not cause deletion of its inputs.
+                        paths.extend(self.temporary.root.glob("*.png"))
+            return paths
 
-    def _finish_cancel(self, identifier):
-        folder = self.root / identifier
-        shutil.rmtree(folder / "work", ignore_errors=True)
-        shutil.rmtree(folder / "output", ignore_errors=True)
-        (folder / "results.zip").unlink(missing_ok=True)
-        self.update(
-            identifier,
-            status="cancelled",
-            phase="cancelled",
-            message="Отменено",
-            outputs=[],
-            output_size=0,
-            error=None,
-            error_action=None,
-            progress_indeterminate=False,
-            finished_at=time.time(),
-            retry_available=self._retain_retry(identifier),
-            input_progress=finish_inputs(self.get(identifier), "cancelled"),
-        )
+    def _save(self, job):
+        return self.history._save(job)
 
-    def close(self) -> None:
-        self.executor.shutdown(wait=True)
+    def _sources(self, job):
+        return self.history._sources(job)
+
+    def _local_records(self, identifier):
+        return self.history._local_records(identifier)
+
+    def _retain_retry(self, identifier):
+        return self.history._retain_retry(identifier)
+
+    def get(self, identifier):
+        return self.history.get(identifier)
+
+    def delete(self, identifier):
+        result = self.history.delete(identifier)
+        self.temporary.cleanup()
+        return result
+
+    def file_path(self, identifier, output):
+        return self.history.file_path(identifier, output)
+
+    def update(self, identifier, **changes):
+        return self.history.update(identifier, **changes)
+
+    def list_jobs(self):
+        return self.history.list_jobs()
+
+    def cleanup(self):
+        self.history.cleanup()
+        self.temporary.cleanup()
+        cleanup_workspaces(config.STORAGE_DIR / "temporary")
+
+    def acquire_download(self, identifier):
+        return self.downloads.acquire_download(identifier)
+
+    def release_download(self, identifier):
+        return self.downloads.release_download(identifier)
+
+    def archive(self, identifier):
+        return self.downloads.archive(identifier)

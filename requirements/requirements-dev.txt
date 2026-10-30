@@ -1,3 +1,4 @@
+# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.
 -r requirements.txt
 pytest==9.1.1
 httpx==0.28.1

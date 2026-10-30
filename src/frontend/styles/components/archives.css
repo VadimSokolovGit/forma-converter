@@ -1,0 +1,74 @@
+/* archives: component rules. */
+
+#archive-preview {
+  width: min(880px, 94vw);
+  max-height: 90dvh;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+#archive-preview[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#archive-preview::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#archive-preview h2 {
+  margin: 0px;
+  font-size: 22px;
+}
+
+#archive-preview-name {
+  margin: 5px 0px 0px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+#archive-preview-search {
+  width: 100%;
+  padding: var(--space-3);
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font: inherit;
+}
+
+.archive-preview-actions,
+#archive-preview footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+#archive-preview footer {
+  justify-content: space-between;
+  font-size: var(--font-small);
+  color: var(--muted);
+}
+
+#archive-preview footer > span {
+  flex: 1 1 0%;
+  min-width: 200px;
+}
+
+#archive-preview-tree {
+  overflow: auto;
+  min-height: 100px;
+  max-height: 48dvh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+#archive-preview-apply {
+  width: auto;
+  padding: 0px 20px;
+}

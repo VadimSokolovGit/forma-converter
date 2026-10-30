@@ -38,13 +38,16 @@ def video_filter(options):
     return ",".join(filters)
 
 
-def convert(source: Path, output: Path, target: str, options: Options) -> list[Path]:
+def convert(source: Path, output: Path, target: str, options: Options, *, video_bitrate=None) -> list[Path]:
     executable = ffmpeg()
     if not executable:
-        from app.installation import component_hint
+        from app.installation import component_hint, component_hint_info
 
-        raise ConversionError(component_hint("Аудио и видео — FFmpeg"))
-    report(None, "Читаем длительность медиа")
+        info = component_hint_info("media")
+        raise ConversionError(
+            component_hint("Аудио и видео — FFmpeg"), code=info["code"], parameters=info["parameters"]
+        )
+    report(None, "Читаем длительность медиа", code="progress_media_duration")
     duration, streams = inspect(executable, source)
     progress_file = output.parent / "ffmpeg-progress.txt"
     watchdog = ProgressWatchdog()
@@ -77,6 +80,8 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
                 media_elapsed=min(elapsed, duration) if duration else elapsed,
                 media_duration=duration,
                 eta_seconds=eta,
+                code="progress_media_processed" if duration else "progress_media_processing",
+                parameters={"elapsed": f"{elapsed:.1f}", "duration": f"{duration:.1f}"} if duration else {},
             )
         except (OSError, ValueError):
             pass
@@ -86,7 +91,7 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
         nonlocal watchdog, estimate
         watchdog = ProgressWatchdog()
         estimate = MediaEstimate()
-        report(None, "Запускаем обработку медиа")
+        report(None, "Запускаем обработку медиа", code="progress_media_start")
         progress_file.unlink(missing_ok=True)
         return run(
             [*arguments, "-progress", str(progress_file), "-nostats", str(output)],
@@ -102,22 +107,26 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
     if video and options.video_mode != "encode" and not (options.video_mode == "auto" and transforms):
         compatible = can_copy(target, streams)
         if compatible:
-            report(None, "Копируем потоки без перекодирования")
+            report(None, "Копируем потоки без перекодирования", code="progress_media_copy")
             copy = [*base, "-map", "0", "-map_metadata", "0", "-map_chapters", "0", "-c", "copy"]
             if target in ("mp4", "mov", "m4v"):
                 copy += ["-movflags", "+faststart"]
             result = execute(copy, check=False)
             if result.returncode == 0 and output.is_file() and output.stat().st_size:
-                report(1, "Готово без перекодирования и потери качества")
+                report(1, "Готово без перекодирования и потери качества", code="progress_media_copied")
                 return [output]
             output.unlink(missing_ok=True)
         if options.video_mode == "copy":
             raise ConversionError(
                 "Кодеки или дополнительные потоки несовместимы с контейнером. "
-                "Выберите автоматический режим, перекодирование или другой формат."
+                "Выберите автоматический режим, перекодирование или другой формат.",
+                code="media_copy_incompatible",
             )
         if compatible:
-            warn("Контейнер не принял исходные потоки. Видео перекодировано вместо прямого копирования.")
+            warn(
+                "Контейнер не принял исходные потоки. Видео перекодировано вместо прямого копирования.",
+                code="warning_container_fallback",
+            )
     args = [*base, "-threads", "2"]
     encoder = None
     if target in AUDIO:
@@ -143,10 +152,11 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
             warn(
                 "При перекодировании сохраняются видео и звуковые дорожки. "
                 "Субтитры, вложения и служебные потоки в этот результат не перенесены. "
-                "Для полного сохранения попробуйте MKV без перекодирования."
+                "Для полного сохранения попробуйте MKV без перекодирования.",
+                code="warning_media_streams",
             )
         if sum(kind == "Video" for kind, _ in streams) > 1:
-            warn("При перекодировании сохранена первая видеодорожка.")
+            warn("При перекодировании сохранена первая видеодорожка.", code="warning_first_video")
         if target == "webm":
             args += [
                 "-c:v",
@@ -182,10 +192,13 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
             ]
         else:
             if options.video_encoder == "auto":
-                report(None, "Проверяем аппаратный кодировщик")
+                report(None, "Проверяем аппаратный кодировщик", code="progress_encoder_check")
                 encoder = hardware_h264(executable)
                 if not encoder:
-                    warn("Аппаратный кодировщик недоступен. Видео обработано процессором.")
+                    warn(
+                        "Аппаратный кодировщик недоступен. Видео обработано процессором.",
+                        code="warning_hardware_unavailable",
+                    )
             args += [
                 *h264_arguments(encoder, options.video_speed, options.quality),
                 "-c:a",
@@ -199,15 +212,35 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
         if target in ("webm", "avi", "wmv", "mpeg", "mpg", "3gp"):
             args += ["-b:a", f"{options.audio_bitrate}k"]
 
-    report(None, f"Кодируем видео · {encoder or 'CPU'}" if video else "Кодируем медиа")
+    if video_bitrate:
+        # A quality-based CRF would override the bitrate budget. Use ABR with a bounded buffer.
+        for flag in ("-crf", "-cq", "-global_quality"):
+            while flag in args:
+                index = args.index(flag)
+                del args[index : index + 2]
+        if "-b:v" in args:
+            args[args.index("-b:v") + 1] = str(video_bitrate)
+        else:
+            args += ["-b:v", str(video_bitrate)]
+        args += ["-maxrate", str(video_bitrate), "-bufsize", str(video_bitrate * 2)]
+
+    report(
+        None,
+        f"Кодируем видео · {encoder or 'CPU'}" if video else "Кодируем медиа",
+        code="progress_video_encode" if video else "progress_media_encode",
+        parameters={"encoder": encoder or "CPU"} if video else {},
+    )
     result = execute(args, check=not encoder)
     if encoder and result.returncode:
-        warn("Аппаратное кодирование не удалось для этого файла. Видео повторно обработано процессором.")
+        warn(
+            "Аппаратное кодирование не удалось для этого файла. Видео повторно обработано процессором.",
+            code="warning_hardware_failed",
+        )
         output.unlink(missing_ok=True)
         hardware = h264_arguments(encoder, options.video_speed, options.quality)
         position = args.index("-c:v")
         args[position : position + len(hardware)] = h264_arguments(None, options.video_speed, options.quality)
-        report(None, "Повторяем кодирование · CPU")
+        report(None, "Повторяем кодирование · CPU", code="progress_cpu_retry")
         execute(args)
-    report(1, "Медиа преобразовано")
+    report(1, "Медиа преобразовано", code="progress_media_done")
     return [output]

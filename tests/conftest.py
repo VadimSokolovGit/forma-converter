@@ -1,5 +1,7 @@
 import io
+import json
 import time
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -7,6 +9,13 @@ from PIL import Image
 
 from app import config as app_config
 from app.main import app
+
+
+def pytest_collection_modifyitems(items):
+    root = Path(__file__).resolve().parents[1]
+    unit = set(json.loads((root / "config/test-suites.json").read_text("utf-8"))["unit"])
+    for item in items:
+        item.add_marker(pytest.mark.unit if item.path.name in unit else pytest.mark.integration)
 
 
 def pytest_configure(config):

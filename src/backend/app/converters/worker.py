@@ -7,12 +7,14 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from app.converters.process import run
 from app.errors import ConversionError
 from app.execution import Cancelled, cancellation_event, check_cancelled, task_context
+from app.execution_plan import ExecutionPlan
+from app.input_files import ConversionInput, bind_files
 from app.resources import ResourceBudget, requirements
+from app.temporary_files import temporary_directory as TemporaryDirectory
 from app.timeouts import ProgressWatchdog, operation_timeout
 
 MIN_PARALLEL_BYTES = 16 * 1024 * 1024
@@ -30,7 +32,8 @@ def resource_budget():
 
 class WorkerError(ConversionError):
     def __init__(self, failure):
-        super().__init__(failure["message"])
+        info = failure.get("message_info") or {}
+        super().__init__(failure["message"], code=info.get("code"), parameters=info.get("parameters"))
         self.failure = failure
 
 
@@ -48,6 +51,23 @@ def convert(source, output, target, options, on_progress):
 
 
 def convert_many(items, target, options, on_progress):
+    from app.compression_budget import allocate
+
+    bound = bind_files([source.name for source, _ in items], options, "direct")
+    files = [
+        item.file if isinstance(item, ConversionInput) else bound[index] for index, item in enumerate(items)
+    ]
+    items = [(source, output) for source, output in items]
+    targets = (
+        allocate(
+            [source.stat().st_size for source, _ in items],
+            options.compression_total_bytes,
+            options.compression_target_bytes,
+        )
+        if options.operation == "compress" and options.compression_total_bytes
+        else []
+    )
+    plan = ExecutionPlan(files=files, input_targets=targets)
     budget = resource_budget()
     needs = [requirements(source, target) for source, _ in items]
     light = [index for index, (_, heavy) in enumerate(needs) if not heavy]
@@ -82,19 +102,13 @@ def convert_many(items, target, options, on_progress):
                             fractions[position] = max(fractions[position], min(1.0, max(0.0, fraction)))
                         on_progress({**value, "index": position, "overall": sum(fractions) / len(items)})
 
-                grouped_options = (
-                    options.model_copy(
-                        update={
-                            "input_rotations": [
-                                options.input_rotations[index] if index < len(options.input_rotations) else 0
-                                for index in indices
-                            ]
-                        }
-                    )
-                    if options.input_rotations
-                    else options
+                paths = _convert_group(
+                    [items[index] for index in indices],
+                    target,
+                    options,
+                    progress,
+                    plan.select(indices),
                 )
-                paths = _convert_group([items[index] for index in indices], target, grouped_options, progress)
                 with progress_lock:
                     failures.extend(
                         {**item, "index": indices[item["index"]]} for item in getattr(paths, "failures", [])
@@ -120,14 +134,14 @@ def convert_many(items, target, options, on_progress):
     )
 
 
-def _convert_group(items, target, options, on_progress):
+def _convert_group(items, target, options, on_progress, plan=None):
     # Protocol files must never share names or lifetimes with user outputs.
     # Each lane owns its directory; cleanup also runs on cancellation/failure.
     with TemporaryDirectory(prefix="forma-worker-") as temporary:
-        return _run_group(items, target, options, on_progress, Path(temporary))
+        return _run_group(items, target, options, on_progress, Path(temporary), plan or ExecutionPlan())
 
 
-def _run_group(items, target, options, on_progress, folder):
+def _run_group(items, target, options, on_progress, folder, plan):
     request = folder / "request.json"
     progress, result = folder / "progress.json", folder / "result.json"
     request.write_text(
@@ -139,6 +153,7 @@ def _run_group(items, target, options, on_progress, folder):
                 ],
                 "target": target,
                 "options": options.model_dump(),
+                "plan": plan.model_dump(),
                 "progress": str(progress.resolve()),
                 "result": str(result.resolve()),
             },
@@ -170,7 +185,9 @@ def _run_group(items, target, options, on_progress, folder):
                 for item in update.get("files", [update]):
                     item_index = item.get("index", 0)
                     if not isinstance(item_index, int) or not 0 <= item_index < len(items):
-                        raise ConversionError("Некорректный индекс прогресса файла.")
+                        raise ConversionError(
+                            "Некорректный индекс прогресса файла.", code="worker_index_invalid"
+                        )
                     if previous_items.get(item_index) != item:
                         on_progress(item)
                         previous_items[item_index] = item
@@ -180,7 +197,9 @@ def _run_group(items, target, options, on_progress, folder):
         watchdog.check()
         if time.monotonic() - started > limits[current_index]:
             raise ConversionError(
-                f"Превышено допустимое время обработки файла ({limits[current_index] / 60:g} мин)."
+                f"Превышено допустимое время обработки файла ({limits[current_index] / 60:g} мин).",
+                code="worker_input_timeout",
+                parameters={"minutes": f"{limits[current_index] / 60:g}"},
             )
 
     process = run(
@@ -197,13 +216,18 @@ def _run_group(items, target, options, on_progress, folder):
             process.returncode,
             process.stderr.decode(errors="replace")[-4000:],
         )
-        raise ConversionError("Движок завершился без результата. Проверьте файл и доступную память.")
+        raise ConversionError(
+            "Движок завершился без результата. Проверьте файл и доступную память.",
+            code="worker_result_missing",
+        )
     payload = json.loads(result.read_text(encoding="utf-8"))
     # Final snapshot is authoritative even if the last atomic progress write was blocked by Windows.
     for item in payload.get("progress", []):
         item_index = item.get("index", 0)
         if not isinstance(item_index, int) or not 0 <= item_index < len(items):
-            raise ConversionError("Некорректный индекс итогового прогресса.")
+            raise ConversionError(
+                "Некорректный индекс итогового прогресса.", code="worker_final_index_invalid"
+            )
         if previous_items.get(item_index) != item:
             on_progress(item)
     if "error" in payload:
@@ -216,20 +240,20 @@ def _run_group(items, target, options, on_progress, folder):
     failures = payload.get("failures", [])
     failed_indices = {item["index"] for item in failures}
     if any(not isinstance(index, int) or not 0 <= index < len(items) for index in failed_indices):
-        raise ConversionError("Движок вернул некорректные ошибки файлов.")
+        raise ConversionError("Движок вернул некорректные ошибки файлов.", code="worker_failures_invalid")
     if (not paths and not failures) or any(
         not any(path.resolve().is_relative_to(root) for root in allowed) for path in paths
     ):
-        raise ConversionError("Движок вернул некорректные пути результатов.")
+        raise ConversionError("Движок вернул некорректные пути результатов.", code="worker_paths_invalid")
     groups = [[Path(value) for value in group] for group in payload["groups"]]
     if len(groups) != len(items) or [path for group in groups for path in group] != paths:
-        raise ConversionError("Движок вернул некорректный порядок результатов.")
+        raise ConversionError("Движок вернул некорректный порядок результатов.", code="worker_order_invalid")
     if any(
         (not group) != (index in failed_indices)
         or any(not path.resolve().is_relative_to(root) for path in group)
         for index, (group, root) in enumerate(zip(groups, allowed, strict=True))
     ):
-        raise ConversionError("Движок вернул некорректные пути результатов.")
+        raise ConversionError("Движок вернул некорректные пути результатов.", code="worker_paths_invalid")
     for notice in payload.get("warnings", []):
         on_progress(
             {
@@ -237,6 +261,7 @@ def _run_group(items, target, options, on_progress, folder):
                 "fraction": 1,
                 "detail": notice["message"],
                 "warning": notice["message"],
+                "warning_info": notice.get("message_info"),
             }
         )
     return BatchResult(groups, failures)

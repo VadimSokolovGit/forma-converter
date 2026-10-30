@@ -1,0 +1,31 @@
+{
+  "unit": [
+    "test_settings_models.py",
+    "test_failure_categories.py",
+    "test_error_metadata.py",
+    "test_backend_message_contract.py",
+    "test_project_metadata.py",
+    "test_installer_layout.py",
+    "test_job_preparation.py"
+  ],
+  "browser": [
+    "test-preferences-ui.cjs",
+    "test-frontend-lifecycle-ui.cjs",
+    "test-localized-state-ui.cjs",
+    "test-presets-ui.cjs",
+    "test-archive-ui.cjs",
+    "test-compression-ui.cjs",
+    "test-target-size-ui.cjs",
+    "test-pdf-editor-ui.cjs",
+    "test-image-editor-ui.cjs",
+    "test-editor-text-ui.cjs",
+    "test-scan-editor-ui.cjs",
+    "test-shell-ui.cjs",
+    "test-ui.cjs"
+  ],
+  "browser-extended": [
+    "test-settings-ui.cjs",
+    "test-photo-ui.cjs",
+    "test-file-grid-ui.cjs"
+  ]
+}

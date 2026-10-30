@@ -1,0 +1,321 @@
+/* images: component rules. */
+
+.pdf-editor-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+#image-editor {
+  width: min(1500px, 96vw);
+  max-width: none;
+  height: 94dvh;
+  max-height: 94dvh;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+#image-editor[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+#image-editor::backdrop {
+  background: rgba(0, 0, 0, 0.667);
+}
+
+.image-editor-header,
+#image-editor footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.image-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.image-editor-header h2 {
+  margin: 0px;
+  font-size: 21px;
+}
+
+#image-editor-name {
+  margin: 4px 0px 0px;
+  font-size: var(--font-small);
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+#image-editor button:not(.primary-button),
+#image-editor select {
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
+  font-size: var(--font-small);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+#image-editor button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#image-editor [aria-pressed="true"],
+#image-editor button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+#image-editor-tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#image-editor label {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--font-small);
+}
+
+#image-editor input[type="range"] {
+  width: 90px;
+}
+
+#image-editor input[type="color"] {
+  width: 32px;
+  height: 30px;
+  border-width: medium;
+  border-style: none;
+  border-color: currentcolor;
+  border-image: none;
+  padding: 0px;
+}
+
+.image-editor-actions {
+  justify-content: flex-start;
+}
+
+#image-editor-filmstrip {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+#image-editor-filmstrip button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  max-width: 210px;
+}
+
+#image-editor-filmstrip img {
+  width: 38px;
+  height: 34px;
+  object-fit: contain;
+}
+
+#image-editor-filmstrip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#image-editor-stage {
+  flex: 1 1 0%;
+  min-height: 100px;
+  overflow: auto;
+  border-radius: var(--radius-small);
+}
+
+#image-editor-stage .canvas-container {
+  margin: auto;
+}
+
+#image-editor-message {
+  margin: 0px;
+  min-height: 18px;
+  font-size: var(--font-small);
+  color: var(--muted);
+}
+
+#image-editor footer {
+  flex-shrink: 0;
+  font-size: var(--font-caption);
+  color: var(--muted);
+}
+
+#image-editor footer > span {
+  flex: 1 1 0%;
+  min-width: 200px;
+}
+
+#image-editor-apply {
+  width: auto;
+  padding: 0px 22px;
+}
+
+@media (max-width: 640px) {
+  #image-editor {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0px;
+    padding: var(--space-3);
+  }
+}
+
+#image-editor-stage {
+  background: var(--subtle);
+  padding: var(--space-6);
+}
+
+#image-editor-stage .canvas-container {
+  outline: 2px solid var(--border);
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 4px 20px;
+  background-color: white;
+  background-image: conic-gradient(rgb(221, 221, 221) 25%, white 0deg, white 50%, rgb(221, 221, 221) 0deg, rgb(221, 221, 221) 75%, white 0deg);
+  background-size: 16px 16px;
+}
+
+#image-editor-font-size {
+  width: 66px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.scan-controls {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  padding: 10px 12px;
+  max-height: 30dvh;
+  overflow: auto;
+}
+
+.scan-controls summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--font-body);
+}
+
+.scan-settings,
+.scan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.scan-controls .field-help {
+  margin: 10px 0px;
+}
+
+#scan-angle {
+  width: 64px;
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 6px;
+}
+
+.scan-controls input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+@media (min-width: 820px) {
+  #image-editor:has(#image-editor-scan[open])[open] {
+    display: grid;
+    grid-template: "heading heading" "files files" "actions actions" "scan message" "scan image" minmax(180px, 1fr) "scan-actions scan-actions" "footer footer" / 300px minmax(0px, 1fr);
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) .image-editor-header {
+    grid-area: heading;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) #image-editor-filmstrip {
+    grid-area: files;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) #image-editor-tools {
+    display: none;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) .image-editor-actions {
+    grid-area: actions;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) #image-editor-scan {
+    grid-area: scan;
+    max-height: none;
+    min-height: 0px;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) #image-editor-message {
+    grid-area: message;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) #image-editor-stage {
+    grid-area: image;
+    min-height: 0px;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) > .scan-actions {
+    grid-area: scan-actions;
+    margin: 0px;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) footer {
+    grid-area: footer;
+  }
+  
+  #image-editor:has(#image-editor-scan[open]) .scan-settings {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+#image-editor:not(:has(#image-editor-scan[open])):not(.scan-preview-pending) > .scan-actions {
+  display: none;
+}
+
+#image-editor-scan summary {
+  position: sticky;
+  top: 0px;
+  background: var(--surface);
+  padding-bottom: 8px;
+}

@@ -11,8 +11,8 @@ from pypdf import PdfReader, PdfWriter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src/backend"))
-from app.converters import worker
-from app.models import Options, PdfPageEdit
+from app.converters import worker  # noqa: E402
+from app.models import Options, PdfPageEdit  # noqa: E402
 
 
 def main():
@@ -42,9 +42,7 @@ def main():
         )
         pdf = PdfReader(result[0])
         assert (
-            len(pdf.pages) == 2
-            and pdf.pages[0].rotation == 90
-            and float(pdf.pages[0].mediabox.width) == 220
+            len(pdf.pages) == 2 and pdf.pages[0].rotation == 90 and float(pdf.pages[0].mediabox.width) == 220
         )
         image = Image.new("RGB", (1200, 500), "white")
         draw = ImageDraw.Draw(image)
@@ -66,7 +64,8 @@ def main():
             assert "Привет" in after[0].get_text() and after[0].search_for("12345")
             assert before[0].get_pixmap().samples == after[0].get_pixmap().samples
         print(
-            "Frozen PDF editor passed: reorder, rotate, selection, Russian/English OCR, searchable text, exact artwork"
+            "Frozen PDF editor passed: reorder, rotate, selection, Russian/English OCR, "
+            "searchable text, exact artwork"
         )
 
 

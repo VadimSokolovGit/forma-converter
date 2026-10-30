@@ -1,284 +1,250 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f1117" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Forma — инструменты для файлов</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
-    <link rel="stylesheet" href="/styles/layout.css" />
-    <link rel="stylesheet" href="/styles/appearance.css" />
-    <link rel="stylesheet" href="/styles/desktop.css" />
-    <link rel="stylesheet" href="/styles/tasks.css" />
-    <link rel="stylesheet" href="/styles/compact.css" />
-    <link rel="stylesheet" href="/styles/workflow.css" />
-    <link rel="stylesheet" href="/styles/format-preview.css" />
-    <link rel="stylesheet" href="/styles/calm.css" />
-    <link rel="stylesheet" href="/styles/adaptive.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f1117">
+    <meta name="color-scheme" content="light dark">
+    <title data-i18n="interface.formaFileTools">Forma — инструменты для файлов</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+    <link rel="stylesheet" href="/styles/app.css">
     <script src="/js/theme.js"></script>
     <script type="module" src="/js/app.js"></script>
-  <link rel="stylesheet" href="/styles/compression.css" />
-<link rel="stylesheet" href="/styles/pdf-editor.css" />
-<link rel="stylesheet" href="/styles/file-grid.css" />
-</head>
+  </head>
   <body class="converter-open">
     <header class="app-header">
-      <a class="brand" href="/" aria-label="Forma — главная"
-        ><img src="/assets/logo.svg" alt="" width="28" height="28" />Forma</a
-      >
-      <nav aria-label="Основная навигация">
-        <button class="nav-item active" data-view="converter">Конвертация</button>
-        <button class="nav-item" data-view="compression">Сжатие и архивы</button>
-        <button class="nav-item" data-view="history">
+      <a class="brand" href="/" aria-label="Forma — главная" data-i18n-aria-label="interface.formaHome"><img src="/assets/logo.svg" alt="" width="28" height="28">Forma</a>
+      <nav aria-label="Основная навигация" data-i18n-aria-label="interface.mainNavigation">
+        <button class="nav-item active" data-view="converter" data-i18n="interface.convert">Конвертация</button>
+        <button class="nav-item" data-view="compression" data-i18n="interface.compressionArchives">Сжатие и архивы</button>
+        <button class="nav-item" data-view="history" data-i18n-parts="0:interface.history">
           История <span id="history-count" class="nav-count">0</span>
         </button>
-        <button class="nav-item" data-view="settings">Настройки</button>
+        <button class="nav-item" data-view="settings" data-i18n="settings.title">Настройки</button>
       </nav>
-      <span class="header-tools"
-        ><span class="local-badge"><span class="status-dot"></span>Локально</span
-        ><button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Переключить тему" title="Тема: авто / светлая / тёмная"></button
-      ></span>
+      <span class="header-tools"><label class="language-control"><span class="sr-only" data-i18n="interface.interfaceLanguage">Язык интерфейса</span><select id="interface-language" data-i18n-aria-label="interface.interfaceLanguage" aria-label="Язык интерфейса"><option value="ru">Русский</option><option value="en">English</option></select></label><span class="local-badge" data-i18n-parts="1:interface.local"><span class="status-dot"></span>Локально</span><button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Переключить тему" title="Тема: авто / светлая / тёмная" data-i18n-title="interface.themeSystemLightDark" data-i18n-aria-label="interface.switchTheme"></button></span>
     </header>
     <main>
       <section id="converter-view" class="view">
         <div class="page-intro">
           <div class="intro-copy">
-            <h1>Конвертер файлов</h1>
+            <h1 data-i18n="interface.fileConverter">Конвертер файлов</h1>
           </div>
 
         </div>
-        <button id="pdf-editor-jump" class="text-button" type="button" hidden>Редактор страниц PDF ниже ↓</button>
+        <button id="pdf-editor-jump" data-i18n="pdf.jump" class="text-button" type="button" hidden>Редактор страниц PDF ниже ↓</button>
         <p id="job-announcement" class="sr-only" role="status"></p>
-        <section id="active-job" class="active-job panel" hidden tabindex="-1" aria-label="Текущее задание"></section>
+        <section id="active-job" class="active-job panel" hidden tabindex="-1" aria-label="Текущее задание" data-i18n-aria-label="interface.currentJob"></section>
         <div class="workspace">
           <section class="upload-panel panel" aria-labelledby="upload-heading">
             <div class="panel-heading">
-              <h2 id="upload-heading">Файлы</h2>
-              <span id="file-counter" class="muted">До 20 файлов</span>
+              <h2 id="upload-heading" data-i18n="conversion.files">Файлы</h2>
+              <span id="file-counter" class="muted" data-i18n="files.limit">До 20 файлов</span>
             </div>
             <p id="upload-error" class="job-error upload-error" role="alert" hidden></p>
-            <input type="file" id="file-input" multiple hidden />
+            <input type="file" id="file-input" multiple hidden>
             <div id="file-area" class="file-area">
-            <button id="drop-zone" class="drop-zone" type="button" title="Добавить файлы. Изображение можно вставить через Ctrl+V">
-              <span class="upload-art" data-icon="upload"></span><strong>Перетащите файлы сюда</strong>
-              <span>или <em>выберите на компьютере</em></span
-              ><small id="upload-limits">До 100 МБ на файл · до 500 МБ за раз</small>
+            <button id="drop-zone" class="drop-zone" type="button" title="Добавить файлы. Изображение можно вставить через Ctrl+V" data-i18n-title="interface.addFilesPasteAnImageWithCtrlV">
+              <span class="upload-art" data-icon="upload"></span><strong data-i18n="files.drop">Перетащите файлы сюда</strong>
+              <span data-i18n-parts="0:interface.or">или <em data-i18n="interface.browseYourComputer">выберите на компьютере</em></span><small id="upload-limits" data-i18n="interface.upTo100MbPerFile500Mb">До 100 МБ на файл · до 500 МБ за раз</small>
             </button>
-            <div id="file-list" class="file-list" role="list" aria-label="Выбранные файлы"></div>
+            <div id="file-list" class="file-list" role="list" aria-label="Выбранные файлы" data-i18n-aria-label="interface.selectedFiles"></div>
             </div>
             <div class="upload-bottom">
-              <button id="clear-files" class="text-button" hidden>Очистить</button>
+              <button id="edit-input-files" class="secondary-button" type="button" disabled data-i18n="interface.edit">Редактировать</button>
+              <button id="clear-files" class="text-button" hidden data-i18n="interface.clear">Очистить</button>
             </div>
           </section>
           <section class="settings-panel panel" aria-labelledby="settings-heading">
             <div class="panel-heading">
-              <h2 id="settings-heading">Результат</h2>
+              <h2 id="settings-heading" data-i18n="preview.result.title">Результат</h2>
             </div>
             <div class="preset-controls">
-              <label class="field-label" for="task-preset">Профиль настроек</label>
-              <select id="task-preset" aria-describedby="preset-hint">
-                <option value="">Вручную</option>
+              <label class="field-label" for="task-preset" data-i18n="profiles.label">Профиль настроек</label>
+              <select id="task-preset" data-no-translate aria-describedby="preset-hint">
+                <option value="" data-i18n="profiles.manual">Вручную</option>
               </select>
-              <p id="preset-hint" class="field-help" role="status" hidden></p>
+              <p id="preset-hint" data-no-translate class="field-help" role="status" hidden></p>
               <div class="preset-actions">
-                <button type="button" id="save-preset" class="text-button">Сохранить настройки</button>
-                <button type="button" id="delete-preset" class="text-button" hidden>Удалить профиль</button>
+                <button type="button" id="save-preset" data-i18n="profiles.add" class="text-button">Добавить профиль</button>
+                <button type="button" id="delete-preset" data-i18n="profiles.delete" class="text-button" hidden>Удалить профиль</button>
               </div>
-              <form id="preset-form" hidden>
-                <label class="field-label" for="preset-name">Название нового профиля</label>
-                <input id="preset-name" type="text" maxlength="60" required autocomplete="off" placeholder="Например, Фото для каталога">
-                <div class="preset-actions">
-                  <button type="submit" id="confirm-preset" class="text-button">Сохранить</button>
-                  <button type="button" id="cancel-preset" class="text-button">Отмена</button>
-                </div>
-                <p id="preset-error" class="job-error" role="alert" hidden></p>
-              </form>
+
             </div>
-            <label class="field-label" for="format-trigger">Выходной формат</label>
+            <label class="field-label" for="format-trigger" data-i18n="picker.title">Выходной формат</label>
             <button type="button" id="format-trigger" class="format-trigger" aria-haspopup="dialog" aria-controls="format-picker" aria-describedby="format-hint" disabled>
-              <span id="target-badge" class="format-badge">PDF</span
-              ><span id="format-choice-label">Документ для просмотра и печати</span><span data-icon="chevron"></span>
+              <span id="target-badge" class="format-badge">PDF</span><span id="format-choice-label" data-no-translate data-i18n="formats.description.pdf">Документ для просмотра и печати</span><span data-icon="chevron"></span>
             </button>
-            <select id="target-format" hidden tabindex="-1" aria-hidden="true"><option value="pdf">PDF</option></select>
-            <p id="format-hint" class="field-help" hidden></p>
-            <label class="toggle-row" id="merge-control"
-              ><span><strong>Объединить в один PDF</strong></span
-              ><input id="merge" type="checkbox" role="switch" /><span
-                class="toggle"
-                aria-hidden="true"
-              ></span
-            ></label>
+            <select id="target-format" data-no-translate hidden tabindex="-1" aria-hidden="true"><option value="pdf">PDF</option></select>
+            <p id="format-hint" data-no-translate class="field-help" hidden></p>
+            <label class="toggle-row" id="merge-control"><span><strong data-i18n="interface.mergeIntoOnePdf">Объединить в один PDF</strong></span><input id="merge" type="checkbox" role="switch"><span class="toggle" aria-hidden="true"></span></label>
             <details class="advanced-options" id="advanced-options">
-              <summary><span class="settings-overview"><span class="field-label">Параметры</span><strong id="settings-summary">PDF</strong></span><span class="settings-edit">Изменить</span></summary>
+              <summary><span class="settings-overview"><span class="field-label" data-i18n="interface.options">Параметры</span><strong id="settings-summary" data-no-translate>PDF</strong></span><span class="settings-edit" data-i18n="conversion.edit">Изменить</span></summary>
               <div class="advanced-content">
-                <p class="field-help" id="preset-description" hidden></p>
+                <p class="field-help" id="preset-description" data-no-translate hidden></p>
                 <div class="option-block" id="sheet-control" hidden>
-                  <label class="field-label" for="sheet-mode">Листы XLSX</label>
+                  <label class="field-label" for="sheet-mode" data-i18n="interface.xlsxWorksheets">Листы XLSX</label>
                   <select id="sheet-mode">
-                    <option value="single">Один лист</option>
-                    <option value="all">Все листы — отдельными файлами</option>
+                    <option value="single" data-i18n="interface.oneWorksheet">Один лист</option>
+                    <option value="all" data-i18n="interface.allWorksheetsAsSeparateFiles">Все листы — отдельными файлами</option>
                   </select>
-                  <label class="field-label" for="sheet-name">Лист для экспорта</label>
-                  <select id="sheet-name"><option value="">Первый лист каждой книги</option></select>
-                  <p class="field-help" id="sheet-help" role="status">Список листов загружается после добавления XLSX.</p>
+                  <label class="field-label" for="sheet-name" data-i18n="interface.worksheetToExport">Лист для экспорта</label>
+                  <select id="sheet-name" data-no-translate><option value="" data-i18n="sheets.first">Первый лист каждой книги</option></select>
+                  <p class="field-help" id="sheet-help" data-i18n="sheets.initial" data-no-translate role="status">Список листов загружается после добавления XLSX.</p>
                 </div>
                 <div class="option-block" id="csv-control" hidden>
                   <div id="csv-delimiter-control">
-                    <label class="field-label" for="csv-delimiter">Разделитель CSV</label>
+                    <label class="field-label" for="csv-delimiter" data-i18n="interface.csvDelimiter">Разделитель CSV</label>
                     <select id="csv-delimiter">
-                      <option value=",">Запятая (,)</option>
-                      <option value=";">Точка с запятой (;)</option>
-                      <option value="tab">Табуляция</option>
-                      <option value="|">Вертикальная черта (|)</option>
+                      <option value="," data-i18n="interface.comma">Запятая (,)</option>
+                      <option value=";" data-i18n="interface.semicolon">Точка с запятой (;)</option>
+                      <option value="tab" data-i18n="interface.tab">Табуляция</option>
+                      <option value="|" data-i18n="interface.pipe">Вертикальная черта (|)</option>
                     </select>
                   </div>
-                  <label class="field-label" for="csv-encoding">Кодировка результата</label>
+                  <label class="field-label" for="csv-encoding" data-i18n="interface.outputEncoding">Кодировка результата</label>
                   <select id="csv-encoding">
-                    <option value="utf-8-sig">UTF-8 с BOM — для Excel</option>
-                    <option value="utf-8">UTF-8 без BOM</option>
-                    <option value="cp1251">Windows-1251 — старые программы</option>
+                    <option value="utf-8-sig" data-i18n="interface.utf8WithBomForExcel">UTF-8 с BOM — для Excel</option>
+                    <option value="utf-8" data-i18n="interface.utf8WithoutBom">UTF-8 без BOM</option>
+                    <option value="cp1251" data-i18n="interface.windows1251LegacySoftware">Windows-1251 — старые программы</option>
                     <option value="utf-16">UTF-16</option>
                   </select>
-                  <p class="field-help">Для TSV разделитель всегда табуляция. Если часть символов не помещается в кодировку, выберите UTF-8.</p>
+                  <p class="field-help" data-i18n="interface.tsvAlwaysUsesTabsChooseUtf8If">Для TSV разделитель всегда табуляция. Если часть символов не помещается в кодировку, выберите UTF-8.</p>
                 </div>
                 <div class="option-block" id="photo-control" hidden>
-                  <h3>Цвет и метаданные фото</h3>
-                  <label class="field-label" for="color-profile">Цветовой профиль</label>
-                  <select id="color-profile"><option value="preserve">Сохранить исходный ICC</option><option value="srgb">Преобразовать в sRGB — для экранов и сайтов</option><option value="remove">Удалить ICC без управления цветом</option></select>
-                  <label class="field-label" for="photo-metadata">Метаданные EXIF</label>
-                  <select id="photo-metadata"><option value="no_gps" selected>Сохранить EXIF камеры, удалить GPS</option><option value="preserve">Сохранить EXIF, включая GPS</option><option value="remove">Удалить все EXIF</option></select>
-                  <p class="field-help">Переносятся стандартные EXIF. XMP/IPTC, MakerNote и встроенные миниатюры не копируются. Для PDF исходный ICC и EXIF не переносятся; при управлении цветом используется sRGB.</p>
-                  <label class="field-label" for="photo-background">Фон вместо прозрачности — JPEG, BMP и PDF</label>
-                  <input id="photo-background" type="color" value="#ffffff" /><span id="photo-background-value">#ffffff</span>
-                  <p class="field-help">В форматах с прозрачностью фон остаётся прозрачным. Если исходного ICC нет, RGB считается sRGB.</p>
+                  <h3 data-i18n="interface.photoColorMetadata">Цвет и метаданные фото</h3>
+                  <label class="field-label" for="color-profile" data-i18n="interface.colorProfile">Цветовой профиль</label>
+                  <select id="color-profile"><option value="preserve" data-i18n="interface.keepOriginalIccProfile">Сохранить исходный ICC</option><option value="srgb" data-i18n="interface.convertToSrgbScreensAndWebsites">Преобразовать в sRGB — для экранов и сайтов</option><option value="remove" data-i18n="interface.removeIccWithoutColorManagement">Удалить ICC без управления цветом</option></select>
+                  <label class="field-label" for="photo-metadata" data-i18n="interface.exifMetadata">Метаданные EXIF</label>
+                  <select id="photo-metadata"><option value="no_gps" selected data-i18n="interface.keepCameraExifRemoveGps">Сохранить EXIF камеры, удалить GPS</option><option value="preserve" data-i18n="interface.keepExifIncludingGps">Сохранить EXIF, включая GPS</option><option value="remove" data-i18n="interface.removeAllExif">Удалить все EXIF</option></select>
+                  <p class="field-help" data-i18n="interface.standardExifIsPreservedXmpIptcMakernoteAnd">Переносятся стандартные EXIF. XMP/IPTC, MakerNote и встроенные миниатюры не копируются. Для PDF исходный ICC и EXIF не переносятся; при управлении цветом используется sRGB.</p>
+                  <label class="field-label" for="photo-background" data-i18n="interface.backgroundInsteadOfTransparencyJpegBmpAndPdf">Фон вместо прозрачности — JPEG, BMP и PDF</label>
+                  <input id="photo-background" type="color" value="#ffffff"><span id="photo-background-value">#ffffff</span>
+                  <p class="field-help" data-i18n="interface.transparencyIsKeptInFormatsThatSupportIt">В форматах с прозрачностью фон остаётся прозрачным. Если исходного ICC нет, RGB считается sRGB.</p>
                 </div>
                 <div class="option-block" id="ocr-control" hidden>
-                  <label class="field-label" for="ocr-mode">Распознавание текста — OCR</label>
+                  <label class="field-label" for="ocr-mode" data-i18n="interface.textRecognitionOcr">Распознавание текста — OCR</label>
                   <select id="ocr-mode">
-                    <option value="auto">Автоматически — страницы со сканами</option>
-                    <option value="always">Распознать весь документ</option>
-                    <option value="off">Выключено — только готовый текст</option>
+                    <option value="auto" data-i18n="interface.automaticScannedPages">Автоматически — страницы со сканами</option>
+                    <option value="always" data-i18n="interface.recognizeTheEntireDocument">Распознать весь документ</option>
+                    <option value="off" data-i18n="interface.offExistingTextOnly">Выключено — только готовый текст</option>
                   </select>
-                  <label class="field-label" for="ocr-language">Язык текста</label>
+                  <label class="field-label" for="ocr-language" data-i18n="interface.documentLanguage">Язык текста</label>
                   <select id="ocr-language">
-                    <option value="rus+eng">Русский и английский</option>
-                    <option value="rus">Русский</option>
-                    <option value="eng">Английский</option>
+                    <option value="rus+eng" data-i18n="interface.russianAndEnglish">Русский и английский</option>
+                    <option value="rus" data-i18n="interface.russian">Русский</option>
+                    <option value="eng" data-i18n="interface.english">Английский</option>
                   </select>
-                  <label class="field-label" for="ocr-profile">Режим OCR</label>
+                  <label class="field-label" for="ocr-profile" data-i18n="interface.ocrMode">Режим OCR</label>
                   <select id="ocr-profile">
-                    <option value="quality">Точный — 300 DPI, определение поворота</option>
-                    <option value="fast">Быстрый — 200 DPI, ровные страницы</option>
+                    <option value="quality" data-i18n="interface.accurate300DpiRotationDetection">Точный — 300 DPI, определение поворота</option>
+                    <option value="fast" data-i18n="interface.fast200DpiStraightPages">Быстрый — 200 DPI, ровные страницы</option>
                   </select>
-                  <p class="field-help">Быстрый режим подходит для чётких ровных сканов. Мелкий текст и повороты лучше распознавать в точном.</p>
+                  <p class="field-help" data-i18n="interface.fastModeSuitsClearStraightScansUseAccurate">Быстрый режим подходит для чётких ровных сканов. Мелкий текст и повороты лучше распознавать в точном.</p>
                 </div>
                 <div class="option-block" id="video-control" hidden>
-                  <label class="field-label" for="video-mode">Обработка видео</label>
+                  <label class="field-label" for="video-mode" data-i18n="interface.videoProcessing">Обработка видео</label>
                   <select id="video-mode">
-                    <option value="auto">Автоматически — копировать совместимые потоки</option>
-                    <option value="copy">Без перекодирования — сохранить качество</option>
-                    <option value="encode">Перекодировать — изменить качество и скорость</option>
+                    <option value="auto" data-i18n="interface.automaticCopyCompatibleStreams">Автоматически — копировать совместимые потоки</option>
+                    <option value="copy" data-i18n="interface.copyStreamsPreserveQuality">Без перекодирования — сохранить качество</option>
+                    <option value="encode" data-i18n="interface.reEncodeAdjustQualityAndSpeed">Перекодировать — изменить качество и скорость</option>
                   </select>
                   <div id="video-encoding-options" hidden>
-                    <label class="field-label" for="video-speed">Скорость кодирования</label>
+                    <label class="field-label" for="video-speed" data-i18n="interface.encodingSpeed">Скорость кодирования</label>
                     <select id="video-speed">
-                      <option value="fast">Быстро</option>
-                      <option value="balanced" selected>Баланс</option>
-                      <option value="quality">Качество — медленнее</option>
+                      <option value="fast" data-i18n="interface.fast">Быстро</option>
+                      <option value="balanced" selected data-i18n="interface.balanced">Баланс</option>
+                      <option value="quality" data-i18n="interface.qualitySlower">Качество — медленнее</option>
                     </select>
                     <div id="video-encoder-control">
-                      <label class="field-label" for="video-encoder">Кодировщик</label>
+                      <label class="field-label" for="video-encoder" data-i18n="interface.encoder">Кодировщик</label>
                       <select id="video-encoder">
-                        <option value="cpu">Процессор</option>
-                        <option value="auto">GPU, если доступен — иначе процессор</option>
+                        <option value="cpu" data-i18n="interface.cpu">Процессор</option>
+                        <option value="auto" data-i18n="interface.gpuIfAvailableOtherwiseCpu">GPU, если доступен — иначе процессор</option>
                       </select>
-                      <p class="field-help">Поддержка GPU проверяется при конвертации. Качество и размер могут отличаться от кодирования процессором.</p>
+                      <p class="field-help" data-i18n="interface.gpuSupportIsCheckedDuringConversionQualityAnd">Поддержка GPU проверяется при конвертации. Качество и размер могут отличаться от кодирования процессором.</p>
                     </div>
                   </div>
                 </div>
                 <div class="option-block" id="media-control" hidden>
                   <div id="audio-bitrate-control">
-                    <label class="field-label" for="audio-bitrate">Битрейт звука, кбит/с</label>
+                    <label class="field-label" for="audio-bitrate" data-i18n="interface.audioBitrateKbps">Битрейт звука, кбит/с</label>
                     <select id="audio-bitrate">
-                      <option value="64">64 — речь</option><option value="96">96</option>
-                      <option value="128">128 — компактно</option><option value="192" selected>192 — баланс</option>
-                      <option value="256">256</option><option value="320">320 — больше деталей</option>
+                      <option value="64" data-i18n="interface.64Speech">64 — речь</option><option value="96">96</option>
+                      <option value="128" data-i18n="interface.128Compact">128 — компактно</option><option value="192" selected data-i18n="interface.192Balanced">192 — баланс</option>
+                      <option value="256">256</option><option value="320" data-i18n="interface.320MoreDetail">320 — больше деталей</option>
                     </select>
                   </div>
                   <div id="video-dimensions-control">
-                    <label class="field-label" for="video-max-height">Максимальная высота видео</label>
+                    <label class="field-label" for="video-max-height" data-i18n="interface.maximumVideoHeight">Максимальная высота видео</label>
                     <select id="video-max-height">
-                      <option value="">Исходная</option><option value="480">480 px</option>
+                      <option value="" data-i18n="interface.original">Исходная</option><option value="480">480 px</option>
                       <option value="720">720 px</option><option value="1080">1080 px</option>
                       <option value="2160">2160 px</option>
                     </select>
-                    <label class="field-label" for="video-fps">Частота кадров</label>
+                    <label class="field-label" for="video-fps" data-i18n="interface.frameRate">Частота кадров</label>
                     <select id="video-fps">
-                      <option value="">Исходная · для GIF — 12 кадров/с</option>
-                      <option value="12">12 кадров/с</option><option value="24">24 кадра/с</option>
-                      <option value="25">25 кадров/с</option><option value="30">30 кадров/с</option>
-                      <option value="60">60 кадров/с</option>
+                      <option value="" data-i18n="interface.original12FpsForGif">Исходная · для GIF — 12 кадров/с</option>
+                      <option value="12" data-i18n="interface.12Fps">12 кадров/с</option><option value="24" data-i18n="interface.24Fps">24 кадра/с</option>
+                      <option value="25" data-i18n="interface.25Fps">25 кадров/с</option><option value="30" data-i18n="interface.30Fps">30 кадров/с</option>
+                      <option value="60" data-i18n="interface.60Fps">60 кадров/с</option>
                     </select>
                   </div>
-                  <p class="field-help">В автоматическом режиме изменение качества, битрейта, размера или частоты кадров включает перекодирование. Режим «Без перекодирования» сохраняет исходные параметры. Маленькое видео не увеличивается.</p>
+                  <p class="field-help" data-i18n="interface.inAutomaticModeChangingQualityBitrateSizeOr">В автоматическом режиме изменение качества, битрейта, размера или частоты кадров включает перекодирование. Режим «Без перекодирования» сохраняет исходные параметры. Маленькое видео не увеличивается.</p>
                 </div>
                 <div class="option-block" id="quality-control">
-                  <label for="quality">Качество <output id="quality-value" for="quality">90%</output></label
-                  ><input type="range" id="quality" min="20" max="100" value="90" />
-                  <div class="range-labels"><span>Меньше размер</span><span>Больше деталей</span></div>
+                  <label for="quality" data-i18n-parts="0:interface.quality">Качество <output id="quality-value" for="quality">90%</output></label><input type="range" id="quality" min="20" max="100" value="90">
+                  <div class="range-labels"><span data-i18n="interface.smallerSize">Меньше размер</span><span data-i18n="interface.moreDetail">Больше деталей</span></div>
                 </div>
                 <div class="option-block" id="dpi-control" hidden>
-                  <label class="field-label" for="dpi">Разрешение страниц</label
-                  ><select id="dpi">
-                    <option value="72">72 DPI — компактно</option>
-                    <option value="150" selected>150 DPI — оптимально</option>
-                    <option value="300">300 DPI — для печати</option>
+                  <label class="field-label" for="dpi" data-i18n="interface.pageResolution">Разрешение страниц</label><select id="dpi">
+                    <option value="72" data-i18n="interface.72DpiCompact">72 DPI — компактно</option>
+                    <option value="150" selected data-i18n="interface.150DpiBalanced">150 DPI — оптимально</option>
+                    <option value="300" data-i18n="interface.300DpiPrint">300 DPI — для печати</option>
                   </select>
                 </div>
                 <div class="option-block" id="resize-control" hidden>
-                  <label class="field-label" for="max-side">Размер изображения</label
-                  ><select id="max-side">
-                    <option value="">Оригинальный</option>
-                    <option value="3840">До 3840 px — 4K</option>
-                    <option value="1920">До 1920 px — Full HD</option>
-                    <option value="1280">До 1280 px — для сайта</option>
-                    <option value="800">До 800 px — для почты</option>
+                  <label class="field-label" for="max-side" data-i18n="interface.imageDimensions">Размер изображения</label><select id="max-side">
+                    <option value="" data-i18n="interface.originalLabel">Оригинальный</option>
+                    <option value="3840" data-i18n="interface.upTo3840Px4K">До 3840 px — 4K</option>
+                    <option value="1920" data-i18n="interface.upTo1920PxFullHd">До 1920 px — Full HD</option>
+                    <option value="1280" data-i18n="interface.upTo1280PxWeb">До 1280 px — для сайта</option>
+                    <option value="800" data-i18n="interface.upTo800PxEmail">До 800 px — для почты</option>
                   </select>
                 </div>
 
               </div>
             </details>
-            <div class="conversion-bar" id="conversion-bar" role="region" aria-label="Запуск конвертации">
+            <div class="conversion-bar" id="conversion-bar" role="region" aria-label="Запуск конвертации" data-i18n-aria-label="interface.startConversion">
               <div class="conversion-bar-inner">
                 <div class="conversion-bar-info">
-                  <p class="convert-caption sr-only" id="convert-caption">Добавьте файлы для конвертации.</p>
-                <aside id="conversion-warnings" class="conversion-warnings" aria-label="Возможные потери при конвертации" hidden>
-                  <p id="warning-brief"></p><details id="warning-details"><summary>Подробнее</summary><ul id="warning-list"></ul></details>
+                  <p class="convert-caption sr-only" id="convert-caption" data-i18n="conversion.addFiles">Добавьте файлы для конвертации.</p>
+                <aside id="conversion-warnings" class="conversion-warnings" aria-label="Возможные потери при конвертации" hidden data-i18n-aria-label="interface.potentialConversionLosses">
+                  <p id="warning-brief" data-no-translate></p><details id="warning-details"><summary data-i18n="interface.details">Подробнее</summary><ul id="warning-list" data-no-translate></ul></details>
                 </aside>
                 </div>
                 <button id="convert-button" class="primary-button" aria-describedby="convert-caption" disabled>
-                  <span>Конвертировать</span><span data-icon="arrow"></span>
+                  <span data-i18n="conversion.submit">Конвертировать</span><span data-icon="arrow"></span>
                 </button>
               </div>
             </div>
           </section>
         </div>
-        <section id="pdf-editor" class="panel pdf-editor" aria-labelledby="pdf-editor-heading" hidden>
-          <div class="pdf-editor-heading"><div><h2 id="pdf-editor-heading" tabindex="-1">Редактор страниц PDF</h2><p>Поворот, порядок и выбор страниц. Изменения сохраняются в новую копию.</p></div><button id="pdf-editor-pick" type="button" class="secondary-button">Открыть PDF</button><input id="pdf-editor-file" type="file" accept="application/pdf,.pdf" hidden /></div>
-          <label class="field-label" for="pdf-editor-source">Документ</label><select id="pdf-editor-source" aria-label="Документ для редактирования"></select>
-          <div id="pdf-editor-ready-row" class="pdf-range" hidden><label for="pdf-editor-ready">Готовые PDF</label><select id="pdf-editor-ready"></select><button id="pdf-editor-ready-open" type="button" class="secondary-button">Открыть в редакторе</button></div>
-          <p id="pdf-editor-status" role="status">Добавьте PDF или выберите документ из списка файлов выше.</p>
+        <section id="pdf-editor" class="panel pdf-editor" aria-labelledby="pdf-editor-heading" hidden data-no-translate="">
+          <div class="pdf-editor-heading"><div><h2 id="pdf-editor-heading" tabindex="-1" data-i18n="pdf.static.pdfPageEditor">Редактор страниц PDF</h2><p data-i18n="pdf.static.rotateReorderAndSelectPagesChangesAreSaved">Поворот, порядок и выбор страниц. Изменения сохраняются в новую копию.</p></div><button id="pdf-editor-pick" type="button" class="secondary-button" data-i18n="pdf.static.openPdf">Открыть PDF</button><input id="pdf-editor-file" type="file" accept="application/pdf,.pdf" hidden></div>
+          <label class="field-label" for="pdf-editor-source" data-i18n="pdf.static.document">Документ</label><select id="pdf-editor-source" aria-label="Документ для редактирования" data-i18n-aria-label="pdf.static.documentToEdit"></select>
+          <div id="pdf-editor-ready-row" class="pdf-range" hidden><label for="pdf-editor-ready" data-i18n="pdf.static.completedPdfs">Готовые PDF</label><select id="pdf-editor-ready"></select><button id="pdf-editor-ready-open" type="button" class="secondary-button" data-i18n="pdf.static.openInEditor">Открыть в редакторе</button></div>
+          <p id="pdf-editor-status" role="status" data-i18n="pdf.static.addAPdfOrChooseADocumentFrom">Добавьте PDF или выберите документ из списка файлов выше.</p>
           <div id="pdf-editor-controls" hidden>
-            <div class="pdf-editor-toolbar" role="group" aria-label="Действия со страницами">
-              <button type="button" id="pdf-quick-save" class="secondary-button">Сохранить PDF</button><button type="button" id="pdf-select-all">Выбрать все</button><button type="button" id="pdf-select-none">Снять выбор</button><button type="button" id="pdf-rotate">Повернуть на 90°</button><button type="button" id="pdf-delete">Удалить выбранные</button><button type="button" id="pdf-undo">Отменить изменение</button><button type="button" id="pdf-reset">Вернуть оригинал</button>
+            <div class="pdf-editor-toolbar" role="group" aria-label="Действия со страницами" data-i18n-aria-label="pdf.static.pageActions">
+              <button type="button" id="pdf-quick-save" class="secondary-button" data-i18n="pdf.static.savePdf">Сохранить PDF</button><button type="button" id="pdf-select-all" data-i18n="pdf.static.selectAll">Выбрать все</button><button type="button" id="pdf-select-none" data-i18n="pdf.static.deselectAll">Снять выбор</button><button type="button" id="pdf-rotate" data-i18n="pdf.static.rotate90">Повернуть на 90°</button><button type="button" id="pdf-delete" data-i18n="pdf.static.deleteSelected">Удалить выбранные</button><button type="button" id="pdf-undo" data-i18n="pdf.static.undoChange">Отменить изменение</button><button type="button" id="pdf-reset" data-i18n="pdf.static.restoreOriginal">Вернуть оригинал</button>
             </div>
-            <label class="field-label" for="pdf-page-range">Выбрать по исходным номерам страниц</label><div class="pdf-range"><input id="pdf-page-range" placeholder="Например: 1, 3–5" /><button id="pdf-range-apply" type="button" class="secondary-button">Выбрать</button></div>
-            <p id="pdf-editor-count" aria-live="polite"></p><p class="field-help">Номер под миниатюрой — страница оригинала.</p>
+            <label class="field-label" for="pdf-page-range" data-i18n="pdf.static.selectByOriginalPageNumbers">Выбрать по исходным номерам страниц</label><div class="pdf-range"><input id="pdf-page-range" placeholder="Например: 1, 3–5" data-i18n-placeholder="pdf.static.forExample135"><button id="pdf-range-apply" type="button" class="secondary-button" data-i18n="pdf.static.select">Выбрать</button></div>
+            <p id="pdf-editor-count" aria-live="polite"></p><p class="field-help" data-i18n="pdf.static.theNumberBelowEachThumbnailIsTheOriginal">Номер под миниатюрой — страница оригинала.</p>
             <div id="pdf-editor-pages" class="pdf-editor-pages"></div>
-            <div class="pdf-editor-save"><label><input id="pdf-searchable" type="checkbox" /> Добавить поиск и копирование текста (OCR)</label><p class="field-help">Русский и английский. Распознаются только страницы без текста, внешний вид сохраняется. OCR требует установленного компонента.</p>
-              <p class="field-help">Пересохранение PDF может нарушить цифровые подписи и межстраничные ссылки.</p>
-              <div class="pdf-editor-actions"><button id="pdf-save" type="button" class="primary-button">Сохранить PDF</button><button id="pdf-extract" type="button" class="secondary-button">Извлечь выбранные</button><button id="pdf-split" type="button" class="secondary-button">Каждую страницу в отдельный PDF</button><button id="pdf-cancel" type="button" class="secondary-button" hidden>Отменить обработку</button></div>
+            <div class="pdf-editor-save"><label data-i18n-parts="1:pdf.static.enableTextSearchAndCopyingOcr"><input id="pdf-searchable" type="checkbox"> Добавить поиск и копирование текста (OCR)</label><p class="field-help" data-i18n="pdf.static.russianAndEnglishOnlyPagesWithoutTextAre">Русский и английский. Распознаются только страницы без текста, внешний вид сохраняется. OCR требует установленного компонента.</p>
+              <p class="field-help" data-i18n="pdf.static.savingAPdfMayInvalidateDigitalSignaturesAnd">Пересохранение PDF может нарушить цифровые подписи и межстраничные ссылки.</p>
+              <div class="pdf-editor-actions"><button id="pdf-save" type="button" class="primary-button" data-i18n="pdf.static.savePdf">Сохранить PDF</button><button id="pdf-extract" type="button" class="secondary-button" data-i18n="pdf.static.extractSelected">Извлечь выбранные</button><button id="pdf-split" type="button" class="secondary-button" data-i18n="pdf.static.eachPageAsASeparatePdf">Каждую страницу в отдельный PDF</button><button id="pdf-cancel" type="button" class="secondary-button" hidden data-i18n="pdf.static.cancelProcessing">Отменить обработку</button></div>
             </div>
           </div>
           <div id="pdf-editor-result" aria-live="polite"></div>
@@ -286,109 +252,162 @@
       </section>
       <section id="history-view" class="view" hidden>
         <div class="page-intro">
-          <h1>История</h1>
-          <p id="history-help">Результаты доступны один час.</p>
+          <h1 data-i18n="interface.history">История</h1>
+          <p id="history-help" data-i18n="interface.resultsAreAvailableForOneHour">Результаты доступны один час.</p>
         </div>
         <div id="history-list" class="history-list"></div>
       </section>
       <section id="compression-view" class="view" hidden>
-        <div class="page-intro"><div class="intro-copy"><h1>Сжатие и архивы</h1></div></div>
+        <div class="page-intro"><div class="intro-copy"><h1 data-i18n="interface.compressionArchives">Сжатие и архивы</h1></div></div>
         <form id="compression-form" class="workspace compression-workspace">
           <section class="upload-panel panel compression-inputs" aria-labelledby="compression-heading">
-            <div class="panel-heading"><h2 id="compression-heading">Файлы</h2><span id="compression-counter" class="muted">До 20 файлов</span></div>
+            <div class="panel-heading"><h2 id="compression-heading" data-i18n="conversion.files">Файлы</h2><span id="compression-counter" class="muted" data-i18n="files.limit">До 20 файлов</span></div>
             <p id="compression-error" class="job-error upload-error" role="alert" hidden></p>
-            <input id="compression-files" type="file" multiple hidden />
+            <input id="compression-files" type="file" multiple hidden>
             <div id="compression-file-area" class="file-area">
-              <button id="compression-drop-zone" class="drop-zone" type="button" title="Добавить файлы. Изображение можно вставить через Ctrl+V">
-                <span class="upload-art" data-icon="upload"></span><strong>Перетащите файлы сюда</strong>
-                <span>или <em>выберите на компьютере</em></span><small id="compression-limits">До 100 МБ на файл · до 500 МБ за раз</small>
+              <button id="compression-drop-zone" class="drop-zone" type="button" title="Добавить файлы. Изображение можно вставить через Ctrl+V" data-i18n-title="interface.addFilesPasteAnImageWithCtrlV">
+                <span class="upload-art" data-icon="upload"></span><strong data-i18n="files.drop">Перетащите файлы сюда</strong>
+                <span data-i18n-parts="0:interface.or">или <em data-i18n="interface.browseYourComputer">выберите на компьютере</em></span><small id="compression-limits" data-i18n="interface.upTo100MbPerFile500Mb">До 100 МБ на файл · до 500 МБ за раз</small>
               </button>
-              <div id="compression-selection" class="file-list" role="list" aria-label="Выбранные файлы"></div>
+              <div id="compression-selection" class="file-list" role="list" aria-label="Выбранные файлы" data-i18n-aria-label="interface.selectedFiles"></div>
             </div>
-            <div class="upload-bottom"><button id="compression-clear" class="text-button" type="button" hidden>Очистить</button></div>
+            <div class="upload-bottom"><button id="compression-clear" class="text-button" type="button" hidden data-i18n="interface.clear">Очистить</button></div>
           </section>
-          <section class="settings-panel panel compression-settings"><div class="panel-heading"><h2>Действие</h2></div>
-            <label class="field-label" for="compression-action">Что сделать</label>
-            <select id="compression-action"><option value="compress">Уменьшить размер файла</option><option value="pack">Создать архив для каждого файла</option><option value="extract">Распаковать архивы</option></select>
-            <div id="compression-format-row"><label class="field-label" for="compression-format">Формат архива</label><select id="compression-format"><option value="zip">ZIP — совместимость</option><option value="7z">7Z / LZMA2 — плотное сжатие</option><option value="tgz">TAR.GZ — скорость и совместимость</option><option value="xz">TAR.XZ — плотное сжатие</option></select></div>
-            <div id="compression-level-row"><label class="field-label" for="compression-level">Приоритет</label><select id="compression-level"><option value="fast">Скорость</option><option value="balanced" selected>Баланс</option><option value="small">Меньший размер</option></select></div>
+          <section class="settings-panel panel compression-settings"><div class="panel-heading"><h2 data-i18n="interface.action">Действие</h2></div>
+            <label class="field-label" for="compression-action" data-i18n="interface.whatToDo">Что сделать</label>
+            <select id="compression-action"><option value="compress" data-i18n="interface.reduceFileSize">Уменьшить размер файла</option><option value="pack" data-i18n="interface.createAnArchiveForEachFile">Создать архив для каждого файла</option><option value="extract" data-i18n="interface.extractArchives">Распаковать архивы</option></select>
+            <div id="compression-format-row"><label class="field-label" for="compression-format" data-i18n="interface.archiveFormat">Формат архива</label><select id="compression-format"><option value="zip" data-i18n="interface.zipCompatibility">ZIP — совместимость</option><option value="7z" data-i18n="interface.7zLzma2HighCompression">7Z / LZMA2 — плотное сжатие</option><option value="tgz" data-i18n="interface.tarGzSpeedAndCompatibility">TAR.GZ — скорость и совместимость</option><option value="xz" data-i18n="interface.tarXzHighCompression">TAR.XZ — плотное сжатие</option></select></div>
+            <div id="compression-level-row"><label class="field-label" for="compression-level" data-i18n="interface.priority">Приоритет</label><select id="compression-level"><option value="fast" data-i18n="interface.speed">Скорость</option><option value="balanced" selected data-i18n="interface.balanced">Баланс</option><option value="small" data-i18n="interface.smallerSizeLabel">Меньший размер</option></select></div>
+            <div id="compression-target-row">
+              <label class="toggle-row"><span><strong data-i18n="interface.compressToATargetSize">Сжать до размера</strong></span><input id="compression-target-enabled" type="checkbox" role="switch"><span class="toggle" aria-hidden="true"></span></label>
+              <div id="compression-target-fields" hidden>
+                <div class="compression-size-input"><label class="field-label" for="compression-target-value" data-i18n="interface.limitPerFile">Лимит на каждый файл</label><input id="compression-target-value" type="number" min="0.01" max="33554432" step="any" value="1" disabled><select id="compression-target-unit" aria-label="Единица размера" disabled data-i18n-aria-label="interface.sizeUnit"><option value="1024" data-i18n="units.kb">КБ</option><option value="1048576" selected data-i18n="units.mb">МБ</option><option value="1073741824" data-i18n="units.gb">ГБ</option></select></div>
+                <p class="field-help" data-i18n="interface.photosMayLoseQualityAndResolutionMediaMay">Фото может потерять качество и разрешение, медиа — качество. PDF сжимается без изменения содержимого. Если лимит недостижим, покажем фактический размер. 1 КБ = 1024 байта.</p>
+              </div>
+            </div>
+            <div id="compression-total-row">
+              <label class="toggle-row"><span><strong data-i18n="interface.totalSizeLimit">Суммарный лимит</strong></span><input id="compression-total-enabled" type="checkbox" role="switch"><span class="toggle" aria-hidden="true"></span></label>
+              <div id="compression-total-fields" hidden>
+                <div class="compression-size-input"><label class="field-label" for="compression-total-value" data-i18n="interface.combinedSizeOfAllFiles">Размер всех файлов вместе</label><input id="compression-total-value" type="number" min="0.01" max="33554432" step="any" value="10" disabled><select id="compression-total-unit" aria-label="Единица суммарного размера" disabled data-i18n-aria-label="interface.totalSizeUnit"><option value="1024" data-i18n="units.kb">КБ</option><option value="1048576" selected data-i18n="units.mb">МБ</option><option value="1073741824" data-i18n="units.gb">ГБ</option></select></div>
+                <p class="field-help" data-i18n="interface.theBudgetIsSharedAccordingToFileSizes">Распределим бюджет между файлами с учётом их размера. Можно включить оба лимита. Учитывается сумма результатов без упаковки в ZIP. Минимум — 1 КБ на файл.</p>
+              </div>
+            </div>
             <p id="compression-help" class="field-help"></p>
-            <button class="primary-button" id="compression-submit" type="submit">Уменьшить размер</button>
+            <button class="primary-button" id="compression-submit" type="submit" data-i18n="compression.submit.compress">Уменьшить размер</button>
           </section>
         </form>
-        <section id="compression-result" class="panel compression-result" aria-live="polite" hidden><h2>Результат</h2><p id="compression-status"></p><button id="compression-cancel" type="button" class="secondary-button" hidden>Отменить</button><div id="compression-results"></div></section>
+        <section id="compression-result" class="panel compression-result" aria-live="polite" hidden><h2 data-i18n="preview.result.title">Результат</h2><p id="compression-status" data-no-translate></p><button id="compression-cancel" type="button" class="secondary-button" hidden data-i18n="jobs.cancel">Отменить</button><div id="compression-results" data-no-translate></div></section>
       </section>
       <section id="settings-view" class="view" hidden>
         <div class="page-intro"><div class="intro-copy">
-          <h1>Настройки</h1>
+          <h1 data-i18n="settings.title">Настройки</h1>
         </div></div>
-        <div class="settings-tabs" role="tablist" aria-label="Разделы настроек">
-          <button id="settings-formats-tab" class="settings-tab" type="button" role="tab" aria-selected="true" aria-controls="formats-view" tabindex="0">Форматы</button>
-          <button id="settings-saving-tab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="saving-settings" tabindex="-1" hidden>Сохранение файлов</button>
+        <div class="settings-tabs" role="group" aria-label="Разделы настроек" data-i18n-aria-label="settings.sections">
+          <button id="settings-formats-tab" class="settings-tab" type="button" aria-expanded="false" aria-controls="formats-view" tabindex="0"><span class="settings-section-icon" data-icon="layers"></span><span data-i18n="settings.formats">Форматы</span><span class="settings-section-chevron" data-icon="chevron"></span></button>
+          <button id="settings-tools-tab" class="settings-tab" type="button" aria-expanded="false" aria-controls="tools-settings"><span class="settings-section-icon" data-icon="grid"></span><span data-i18n="settings.tools">Подключённые инструменты</span><span class="settings-section-chevron" data-icon="chevron"></span></button>
+          <button id="settings-saving-tab" data-i18n="settings.saving" class="settings-tab" type="button" aria-expanded="false" aria-controls="saving-settings" tabindex="0" hidden>Сохранение файлов</button>
         </div>
-      <section id="formats-view" role="tabpanel" aria-labelledby="settings-formats-tab">
+        <section id="tools-settings" role="region" aria-labelledby="settings-tools-tab" hidden>
+          <h2 data-i18n="settings.tools">Подключённые инструменты</h2>
+          <div id="engine-list" data-no-translate class="engine-list"></div>
+        </section>
+      <section id="formats-view" role="region" aria-labelledby="settings-formats-tab" hidden>
         <div class="page-intro">
-          <h2>Поддерживаемые форматы</h2>
-          <p id="format-summary">Доступные направления конвертации.</p>
+          <h2 data-i18n="settings.supported">Поддерживаемые форматы</h2>
+          <p id="format-summary" data-no-translate data-i18n="settings.availableRoutes">Доступные направления конвертации.</p>
         </div>
-        <details class="engine-details">
-          <summary>Подключённые инструменты</summary>
-          <div id="engine-list" class="engine-list"></div>
-        </details>
-        <label class="search-field"
-          ><span data-icon="search"></span
-          ><input
-            id="format-search"
-            type="search"
-            placeholder="Найти формат, например DOCX или MP3"
-            aria-label="Найти формат"
-        /></label>
-        <div id="formats-list" class="formats-list"></div>
+        <label class="search-field"><span data-icon="search"></span><input id="format-search" data-i18n-placeholder="settings.searchPlaceholder" data-i18n-aria-label="settings.searchLabel" type="search" placeholder="Найти формат, например DOCX или MP3" aria-label="Найти формат"></label>
+        <div id="formats-list" data-no-translate class="formats-list"></div>
         <details class="format-notes">
-          <summary>Ограничения и распознавание текста</summary>
+          <summary data-i18n="interface.limitationsAndTextRecognition">Ограничения и распознавание текста</summary>
           <ul>
-            <li><strong>PDF → Word:</strong> восстанавливаются текст, таблицы, изображения и расположение блоков. На сканах OCR создаёт редактируемый текст; сложная вёрстка может отличаться.</li>
-            <li>
+            <li data-i18n-parts="1:interface.textTablesImagesAndBlockPositionsAreReconstructed"><strong>PDF → Word:</strong> восстанавливаются текст, таблицы, изображения и расположение блоков. На сканах OCR создаёт редактируемый текст; сложная вёрстка может отличаться.</li>
+            <li data-i18n-parts="2:interface.photosAndScansAreRecognizedInRussianAnd">
               <strong>OCR:</strong> фотографии и сканы распознаются на русском и английском без
               интернета. Результат можно сохранить в TXT или Word. Рукопись и сложные таблицы могут
               распознаваться неточно.
             </li>
-            <li><strong>XLSX → CSV, TSV, JSON:</strong> выберите один лист или экспортируйте все отдельными файлами. Формулы используют сохранённые значения.</li>
-            <li>
-              <strong>SVG и RAW:</strong> экспорт в растровые изображения или PDF. Обратная векторизация и запись RAW не выполняются.
+            <li data-i18n-parts="1:interface.chooseOneWorksheetOrExportAllAsSeparate"><strong>XLSX → CSV, TSV, JSON:</strong> выберите один лист или экспортируйте все отдельными файлами. Формулы используют сохранённые значения.</li>
+            <li data-i18n-parts="2:interface.exportToBitmapImagesOrPdfVectorizationAnd">
+              <strong data-i18n="interface.svgAndRaw">SVG и RAW:</strong> экспорт в растровые изображения или PDF. Обратная векторизация и запись RAW не выполняются.
             </li>
-            <li><strong>Архивы:</strong> ZIP, 7Z, TAR, TGZ, GZ, BZ2 и XZ перепаковываются с сохранением файлов и папок. GZ/BZ2/XZ на выходе содержат TAR. Максимум 2000 элементов и 500 МБ после распаковки; ссылки, пароли и RAR не поддерживаются.</li>
-            <li><strong>Книги и разметка:</strong> EPUB, FB2, MOBI, AZW3, HTML и Markdown. DRM не снимается. Сложные стили могут отличаться; внешние ресурсы и сценарии HTML не переносятся.</li>
+            <li data-i18n-parts="1:interface.zip7ZTarTgzGzBz2AndXz"><strong data-i18n="interface.archives">Архивы:</strong> ZIP, 7Z, TAR, TGZ, GZ, BZ2 и XZ перепаковываются с сохранением файлов и папок. GZ/BZ2/XZ на выходе содержат TAR. Максимум 2000 элементов и 500 МБ после распаковки; ссылки, пароли и RAR не поддерживаются.</li>
+            <li data-i18n-parts="1:interface.epubFb2MobiAzw3HtmlAndMarkdownDrm"><strong data-i18n="interface.ebooksAndMarkup">Книги и разметка:</strong> EPUB, FB2, MOBI, AZW3, HTML и Markdown. DRM не снимается. Сложные стили могут отличаться; внешние ресурсы и сценарии HTML не переносятся.</li>
           </ul>
         </details>
       </section>
-        <section id="saving-settings" class="panel desktop-settings-panel" role="tabpanel" aria-labelledby="settings-saving-tab" hidden>
-          <h2 id="saving-heading">Сохранение файлов</h2>
-          <label class="field-label" for="results-folder">Папка результатов</label>
+        <section id="saving-settings" class="panel desktop-settings-panel" role="region" aria-labelledby="settings-saving-tab" hidden>
+          <h2 id="saving-heading" data-i18n="settings.saving">Сохранение файлов</h2>
+          <label class="field-label" for="results-folder" data-i18n="interface.resultsFolder">Папка результатов</label>
           <div class="folder-picker">
-            <input id="results-folder" type="text" readonly aria-label="Папка результатов" />
-            <button id="choose-results-folder" class="secondary-button" type="button">Выбрать папку</button>
+            <input id="results-folder" type="text" readonly aria-label="Папка результатов" data-i18n-aria-label="interface.resultsFolder">
+            <button id="choose-results-folder" class="secondary-button" type="button" data-i18n="interface.chooseFolder">Выбрать папку</button>
           </div>
-          <button id="open-results-folder" class="text-button" type="button">Открыть папку результатов</button>
+          <button id="open-results-folder" class="text-button" type="button" data-i18n="interface.openResultsFolder">Открыть папку результатов</button>
           <label class="toggle-row auto-save-row"><span>
-            <strong>Автоматически сохранять результаты</strong>
-          </span><input id="auto-save" type="checkbox" role="switch" /><span class="toggle" aria-hidden="true"></span></label>
-          <p class="field-help">При совпадении имён добавится номер. Существующие файлы сохранятся.</p>
-          <p class="field-help">Файлы в этой папке остаются у вас. Очистка временных результатов через час их не затрагивает.</p>
+            <strong data-i18n="interface.automaticallySaveResults">Автоматически сохранять результаты</strong>
+          </span><input id="auto-save" type="checkbox" role="switch"><span class="toggle" aria-hidden="true"></span></label>
+          <p class="field-help" data-i18n="interface.aNumberIsAddedForDuplicateNamesExisting">При совпадении имён добавится номер. Существующие файлы сохранятся.</p>
+          <p class="field-help" data-i18n="interface.filesInThisFolderAreYoursToKeep">Файлы в этой папке остаются у вас. Очистка временных результатов через час их не затрагивает.</p>
         </section>
       </section>
 
     </main>
-    <dialog id="format-picker" aria-labelledby="format-picker-title">
-      <div class="format-picker-heading"><h2 id="format-picker-title">Выходной формат</h2><button type="button" id="close-format-picker" class="icon-button" aria-label="Закрыть выбор формата">×</button></div>
-      <label class="field-label" for="format-query">Поиск по формату или назначению</label>
-      <input type="search" id="format-query" placeholder="Например, PNG, Word или звук" autocomplete="off" />
-      <div id="format-groups" role="group" aria-label="Группы форматов"></div>
-      <p id="format-picker-count" class="field-help" role="status"></p><div id="format-results"></div>
+    <dialog id="archive-preview" data-no-translate aria-labelledby="archive-preview-title">
+      <div class="image-editor-header"><div><h2 id="archive-preview-title" data-i18n="archives.title">Содержимое архива</h2><p id="archive-preview-name" data-no-translate></p></div><button id="archive-preview-close" data-i18n="actions.cancel" type="button" class="secondary-button">Отмена</button></div>
+      <p id="archive-preview-message" role="status"></p>
+      <label class="field-label" for="archive-preview-search" data-i18n="archives.searchLabel">Найти файл или папку</label><input id="archive-preview-search" data-i18n-placeholder="archives.searchPlaceholder" type="search" placeholder="Поиск внутри архива">
+      <div class="archive-preview-actions"><button id="archive-preview-all" data-i18n="archives.selectAll" type="button" class="secondary-button">Выбрать все</button><button id="archive-preview-none" data-i18n="archives.deselectAll" type="button" class="secondary-button">Снять выбор</button><span id="archive-preview-count" role="status"></span></div>
+      <div id="archive-preview-tree" data-i18n-aria-label="archives.treeLabel" role="group" aria-label="Файлы и папки архива"></div>
+      <footer><span data-i18n="archives.help">Выберите файлы или целую папку. Распаковка начнётся после нажатия «Распаковать» в основном окне.</span><button id="archive-preview-apply" data-i18n="archives.apply" type="button" class="primary-button" disabled>Использовать выбор</button></footer>
     </dialog>
-    <dialog id="preview-dialog" aria-labelledby="preview-name">
+    <dialog id="image-editor" aria-labelledby="image-editor-title" data-no-translate="">
+      <header class="image-editor-header"><div><h2 id="image-editor-title" data-i18n="images.static.imageEditor">Редактор изображений</h2><p id="image-editor-name" data-no-translate></p></div><button id="image-editor-close" class="secondary-button" type="button" data-i18n="images.static.cancel">Отмена</button></header>
+      <div id="image-editor-filmstrip" aria-label="Изображения для редактирования" data-i18n-aria-label="images.static.imagesToEdit"></div>
+      <div id="image-editor-tools" role="group" aria-label="Инструменты редактора" data-i18n-aria-label="images.static.editorTools">
+        <button type="button" data-edit-tool="select" title="Выбор, перемещение и размер добавленных пометок" data-i18n="images.static.annotations" data-i18n-title="images.static.selectMoveAndResizeAddedAnnotations">Пометки</button><button type="button" data-edit-tool="pen" data-i18n="images.static.brush">Кисть</button><button type="button" data-edit-tool="marker" data-i18n="images.static.highlighter">Маркер</button><button type="button" data-edit-tool="line" data-i18n="images.static.line">Линия</button><button type="button" data-edit-tool="arrow" data-i18n="images.static.arrow">Стрелка</button><button type="button" data-edit-tool="rect" data-i18n="images.static.rectangle">Рамка</button><button type="button" data-edit-tool="ellipse" data-i18n="images.static.ellipse">Эллипс</button><button type="button" data-edit-tool="text" data-i18n="images.static.text">Текст</button><button type="button" data-edit-tool="blur" data-i18n="images.static.blur">Размыть</button><button type="button" data-edit-tool="pixelate" data-i18n="images.static.pixelate">Мозаика</button><button type="button" data-edit-tool="redact" data-i18n="images.static.redact">Скрыть</button><button type="button" data-edit-tool="crop" data-i18n="images.static.crop">Обрезать</button>
+        <label data-i18n-parts="0:images.static.color">Цвет <input id="image-editor-color" type="color" value="#e53935"></label><label data-i18n-parts="0:images.static.textSize">Размер текста <input id="image-editor-font-size" type="number" min="8" max="500" value="36" step="1"></label><label data-i18n-parts="0:images.static.width">Толщина <input id="image-editor-width" type="range" min="1" max="40" value="6"></label>
+      </div>
+      <div class="image-editor-actions"><button id="image-editor-undo" type="button" data-i18n="images.static.undo">Назад</button><button id="image-editor-redo" type="button" data-i18n="images.static.redo">Вперёд</button><button id="image-editor-delete" type="button" data-i18n="images.static.deleteSelected">Удалить выделенное</button><button id="image-editor-rotate" type="button" data-i18n="images.static.rotate90">Повернуть на 90°</button><button id="image-editor-reset" type="button" data-i18n="images.static.resetEdits">Сбросить правки</button><label data-i18n-parts="0:images.static.zoom">Масштаб <select id="image-editor-zoom"><option value="fit" data-i18n="images.static.fit">Вписать</option><option value="1">100%</option><option value="2">200%</option></select></label></div>
+      <details id="image-editor-scan" class="scan-controls"><summary data-i18n="images.static.enhanceScan">Улучшить скан</summary>
+        <div class="scan-settings">
+          <label data-i18n-parts="1:images.static.autoDeskew"><input id="scan-auto" type="checkbox" checked>Автовыравнивание наклона</label>
+          <label data-i18n-parts="0:images.static.manualAngle">Угол вручную <input id="scan-angle" type="number" min="-15" max="15" step="0.1" value="0" disabled>°</label>
+          <label data-i18n-parts="1:images.static.autoCropMargins"><input id="scan-crop" type="checkbox">Обрезать поля автоматически</label>
+          <label data-i18n-parts="1:images.static.reduceShadows"><input id="scan-shadows" type="checkbox" checked>Ослабить тени</label>
+          <label data-i18n-parts="1:images.static.enhanceContrast"><input id="scan-contrast" type="checkbox" checked>Улучшить контраст</label>
+          <label data-i18n-parts="0:images.static.scanAppearance">Вид скана <select id="scan-mode"><option value="color" data-i18n="images.static.colorLabel">Цветной</option><option value="gray" data-i18n="images.static.grayscale">Оттенки серого</option><option value="bw" data-i18n="images.static.blackAndWhiteText">Чёрно-белый текст</option></select></label>
+        </div>
+        <p class="field-help" data-i18n="images.static.checkSmallTextStampsAndPageEdgesProcessing">Проверьте мелкий текст, печати и края страницы. Обработка применяется ко всему изображению, включая пометки. Прозрачный фон станет белым.</p>
+
+      </details>
+        <div class="scan-actions"><button id="scan-preview" type="button" data-i18n="images.static.previewCleanup">Предпросмотр обработки</button><button id="scan-compare" type="button" hidden data-i18n="images.static.showOriginal">Показать оригинал</button><button id="scan-apply" type="button" hidden data-i18n="images.static.applyCleanup">Применить обработку</button><button id="scan-cancel" type="button" hidden data-i18n="images.static.cancelPreview">Отменить просмотр</button></div>
+      <p id="image-editor-message" role="status"></p><div id="image-editor-stage"><canvas id="image-editor-canvas"></canvas></div>
+      <footer><span data-i18n="images.static.editedImagesAreSavedAsPngWithoutExif">Изменённые изображения будут сохранены в PNG без EXIF. Оригиналы на диске сохранятся. Для секретных данных используйте «Скрыть».</span><button id="image-editor-copy" class="secondary-button" type="button" data-i18n="images.static.copyImage">Копировать изображение</button><button id="image-editor-apply" class="primary-button" type="button" data-i18n="images.static.applyChanges">Применить изменения</button></footer>
+    </dialog>
+    <dialog id="preset-dialog" aria-labelledby="preset-dialog-title">
+      <h2 id="preset-dialog-title" data-i18n="profiles.dialogTitle">Новый профиль</h2>
+      <p id="preset-snapshot" data-no-translate class="field-help"></p>
+              <form id="preset-form">
+                <label class="field-label" for="preset-name" data-i18n="profiles.nameLabel">Название нового профиля</label>
+                <input id="preset-name" data-i18n-placeholder="profiles.namePlaceholder" type="text" maxlength="60" required autocomplete="off" placeholder="Например, Фото для каталога">
+                <div class="preset-actions">
+                  <button type="submit" id="confirm-preset" data-i18n="actions.save" class="text-button">Сохранить</button>
+                  <button type="button" id="cancel-preset" data-i18n="actions.cancel" class="text-button">Отмена</button>
+                </div>
+                <p id="preset-error" class="job-error" role="alert" hidden></p>
+              </form>
+    </dialog>
+    <dialog id="format-picker" data-no-translate aria-labelledby="format-picker-title">
+      <div class="format-picker-heading"><h2 id="format-picker-title" data-i18n="picker.title">Выходной формат</h2><button type="button" id="close-format-picker" data-i18n-aria-label="picker.close" class="icon-button" aria-label="Закрыть выбор формата">×</button></div>
+      <label class="field-label" for="format-query" data-i18n="picker.searchLabel">Поиск по формату или назначению</label>
+      <input type="search" id="format-query" data-i18n-placeholder="picker.queryPlaceholder" placeholder="Например, PNG, Word или звук" autocomplete="off">
+      <div id="format-groups" data-no-translate data-i18n-aria-label="picker.groups" role="group" aria-label="Группы форматов"></div>
+      <p id="format-picker-count" data-no-translate class="field-help" role="status"></p><div id="format-results" data-no-translate></div>
+    </dialog>
+    <dialog id="preview-dialog" data-no-translate aria-labelledby="preview-name">
       <div class="preview-heading"><div><h2 id="preview-name"></h2><p id="preview-info"></p></div>
-        <button id="close-preview" class="icon-button" aria-label="Закрыть предпросмотр">×</button>
+        <button id="close-preview" data-i18n-aria-label="preview.close" class="icon-button" aria-label="Закрыть предпросмотр">×</button>
       </div><div id="preview-pages"></div>
     </dialog>
     <div id="toast" class="toast" role="alert" hidden></div>

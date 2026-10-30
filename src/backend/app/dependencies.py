@@ -7,7 +7,7 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
-from app.installation import component_hint
+from app.installation import component_hint, component_hint_info
 from app.ocr_resources import INSTALL_HINT as OCR_INSTALL_HINT
 from app.ocr_resources import available as ocr_available
 from app.paths import user_data_dir
@@ -99,22 +99,27 @@ def capabilities() -> dict:
             "available": ocr_available(),
             "name": "Tesseract · русский и английский",
             "hint": OCR_INSTALL_HINT,
+            "hint_info": component_hint_info("ocr"),
+            "name_info": {"code": "engine_ocr_name", "parameters": {}},
         },
         "data": {"available": True, "name": "openpyxl"},
         "media": {
             "available": bool(ffmpeg()),
             "name": "FFmpeg",
             "hint": component_hint("Аудио и видео — FFmpeg"),
+            "hint_info": component_hint_info("media"),
         },
         "markup": {
             "available": bool(pandoc()),
             "name": "Pandoc + PyMuPDF Story",
             "hint": component_hint("Документы и разметка — Pandoc"),
+            "hint_info": component_hint_info("markup"),
         },
         "ebooks": {
             "available": bool(calibre()),
             "name": "Calibre",
             "hint": component_hint("Электронные книги — Calibre"),
+            "hint_info": component_hint_info("ebooks"),
         },
         "archives": {"available": True, "name": "py7zr + zipfile + tarfile"},
         **{
@@ -122,6 +127,7 @@ def capabilities() -> dict:
                 "available": bool(office) or ms_office(family),
                 "name": "LibreOffice" if office else "Microsoft Office",
                 "hint": "Установите LibreOffice и перезапустите приложение.",
+                "hint_info": {"code": "hint_libreoffice", "parameters": {}},
             }
             for family in ("document", "spreadsheet", "presentation")
         },

@@ -17,7 +17,10 @@ def searchable(writer, language):
     from app.ocr_resources import available, tessdata_dir
 
     if not available():
-        raise ConversionError("Для поискового PDF установите компонент OCR с русским и английским языками.")
+        raise ConversionError(
+            "Для поискового PDF установите компонент OCR с русским и английским языками.",
+            code="pdf_searchable_ocr_missing",
+        )
     models = tessdata_dir().resolve()
     content = io.BytesIO()
     writer.write(content)
@@ -28,12 +31,19 @@ def searchable(writer, language):
         os.chdir(models)
         for index, page in enumerate(document):
             check_cancelled()
-            report(index / len(document), f"OCR: страница {index + 1}/{len(document)}")
+            report(
+                index / len(document),
+                f"OCR: страница {index + 1}/{len(document)}",
+                code="progress_pdf_ocr_page",
+                parameters={"page": index + 1, "total": len(document)},
+            )
             if page.get_text().strip():
                 continue
             page.set_rotation(0)
             if page.rect.width * page.rect.height * (300 / 72) ** 2 > MAX_PIXELS:
-                raise ConversionError("Страница слишком большая для OCR при 300 DPI.")
+                raise ConversionError(
+                    "Страница слишком большая для OCR при 300 DPI.", code="pdf_searchable_pixels"
+                )
             pixmap = page.get_pixmap(dpi=300, alpha=False, colorspace=pymupdf.csRGB)
             layer_reader = PdfReader(io.BytesIO(pixmap.pdfocr_tobytes(language=language, tessdata=".")))
             layer_writer = PdfWriter()
@@ -52,7 +62,10 @@ def searchable(writer, language):
     finally:
         document.close()
         os.chdir(previous)
-    warn("Поисковый слой создан для страниц без текста. Проверьте распознавание имён и чисел.")
+    warn(
+        "Поисковый слой создан для страниц без текста. Проверьте распознавание имён и чисел.",
+        code="warning_pdf_searchable",
+    )
 
 
 def convert(source, output, target, options):
@@ -63,16 +76,23 @@ def convert(source, output, target, options):
 
         pages = [PdfPageEdit(index=index) for index in range(len(pdf.pages))]
     if not pages:
-        raise ConversionError("Оставьте хотя бы одну страницу.")
+        raise ConversionError("Оставьте хотя бы одну страницу.", code="pdf_pages_empty")
     if len({page.index for page in pages}) != len(pages) or any(
         page.index >= len(pdf.pages) for page in pages
     ):
-        raise ConversionError("Список страниц не соответствует документу. Загрузите PDF заново.")
+        raise ConversionError(
+            "Список страниц не соответствует документу. Загрузите PDF заново.", code="pdf_page_list_invalid"
+        )
     writer = PdfWriter()
     try:
         for position, edit in enumerate(pages):
             check_cancelled()
-            report(position / len(pages), f"Подготавливаем страницу {position + 1}/{len(pages)}")
+            report(
+                position / len(pages),
+                f"Подготавливаем страницу {position + 1}/{len(pages)}",
+                code="progress_pdf_prepare_page",
+                parameters={"page": position + 1, "total": len(pages)},
+            )
             writer.append(pdf, pages=[edit.index], import_outline=False)
             writer.pages[-1].rotate(edit.rotation)
         if options.pdf_searchable:
@@ -91,7 +111,8 @@ def convert(source, output, target, options):
             outputs.append(output)
         warn(
             "Сохранена новая копия PDF. Редактирование может нарушить "
-            "цифровые подписи и межстраничные ссылки."
+            "цифровые подписи и межстраничные ссылки.",
+            code="warning_pdf_edit",
         )
         return outputs
     finally:

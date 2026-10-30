@@ -4,7 +4,7 @@ Set-Location -LiteralPath $projectRoot
 
 # Не привязываемся к компьютеру автора. Ищем совместимый Python 3.11–3.14.
 $pythonCandidates = @()
-foreach ($version in @('3.14', '3.13', '3.12', '3.11')) {
+foreach ($version in @('3.12', '3.14', '3.13', '3.11')) {
     if (Get-Command py -ErrorAction SilentlyContinue) {
         $ErrorActionPreference = 'Continue'
         $candidate = & py "-$version" -c 'import sys; print(sys.executable)' 2>$null
@@ -55,7 +55,15 @@ if ($pipExitCode -ne 0) {
     }
     if ($LASTEXITCODE -ne 0) { throw 'Could not install pip in .venv.' }
 }
-& $venvPython -m pip install -r requirements\requirements.txt
+& $venvPython tools/sync_dependencies.py --check
+if ($LASTEXITCODE -ne 0) { throw 'Dependency metadata is out of date.' }
+$pythonMinor = & $venvPython -c 'import sys; print(sys.version_info.minor)'
+if ($pythonMinor -eq '12') {
+    & $venvPython -m pip install --require-hashes -r requirements/requirements-runtime-lock.txt
+} else {
+    Write-Warning 'Reproducible platform locks target Python 3.12; this interpreter uses direct pins.'
+    & $venvPython -m pip install -r requirements/requirements.txt
+}
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed. Check your internet connection.' }
 & $venvPython tools\fetch_ocr_models.py
 if ($LASTEXITCODE -ne 0) { throw 'OCR model installation failed. Check your internet connection.' }

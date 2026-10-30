@@ -14,7 +14,7 @@ from app.models import Job
 logger = logging.getLogger(__name__)
 
 
-class ResultError(ValueError):
+class ResultError(ConversionError, ValueError):
     pass
 
 
@@ -74,7 +74,9 @@ class ResultService:
     def choose_folder(self, folder: Path) -> dict:
         folder = folder.resolve(strict=True)
         if not folder.is_dir() or folder.is_relative_to(self._store.root.resolve()):
-            raise ResultError("Выберите обычную папку вне временного хранилища заданий Forma.")
+            raise ResultError(
+                "Выберите обычную папку вне временного хранилища заданий Forma.", code="result_folder_invalid"
+            )
         with self._lock:
             self._folder = folder
             self._persist()
@@ -82,7 +84,7 @@ class ResultService:
 
     def set_auto_save(self, enabled: bool) -> dict:
         if not isinstance(enabled, bool):
-            raise ResultError("Недопустимое значение автосохранения.")
+            raise ResultError("Недопустимое значение автосохранения.", code="result_autosave_invalid")
         with self._lock:
             self._auto_save = enabled
             self._persist()
@@ -90,10 +92,12 @@ class ResultService:
 
     def _job(self, identifier: str) -> Job:
         if not isinstance(identifier, str) or not re.fullmatch(r"[a-f0-9]{32}", identifier):
-            raise ResultError("Некорректное задание.")
+            raise ResultError("Некорректное задание.", code="result_job_invalid")
         job = self._store.get(identifier)
         if job is None or job.status not in ("done", "partial"):
-            raise ResultError("Результат недоступен. Возможно, срок временного хранения уже истёк.")
+            raise ResultError(
+                "Результат недоступен. Возможно, срок временного хранения уже истёк.", code="result_expired"
+            )
         return job
 
     @staticmethod
@@ -126,7 +130,9 @@ class ResultService:
                 destination.unlink(missing_ok=True)
                 raise
             return destination
-        raise ResultError("Слишком много файлов с одинаковым именем. Выберите другую папку.")
+        raise ResultError(
+            "Слишком много файлов с одинаковым именем. Выберите другую папку.", code="result_name_conflict"
+        )
 
     def _save(self, job: Job, file_id: str | None = None) -> dict:
         with self._lock:
@@ -134,7 +140,7 @@ class ResultService:
             try:
                 outputs = [item for item in job.outputs if file_id is None or item.id == file_id]
                 if not outputs:
-                    raise ResultError("Файл не найден в результатах задания.")
+                    raise ResultError("Файл не найден в результатах задания.", code="result_file_missing")
                 for item in outputs:
                     existing = record["files"].get(item.id)
                     if existing and Path(existing).is_file():
@@ -145,12 +151,14 @@ class ResultService:
                     # Сохраняем после каждого файла: частичный успех переживёт сбой диска.
                     self._persist()
                 record["error"] = None
+                record["error_info"] = None
             except OSError as exc:
                 logger.exception("Cannot save desktop result")
                 record["error"] = (
                     "Не удалось сохранить файл. Проверьте папку, свободное место и права доступа."
                 )
-                raise ResultError(record["error"]) from exc
+                record["error_info"] = {"code": "result_save_failed", "parameters": {}}
+                raise ResultError(record["error"], code="result_save_failed") from exc
             finally:
                 self._persist()
             return self.saved_jobs([job.id])[job.id]
@@ -159,7 +167,12 @@ class ResultService:
         with self._lock:
             if not self._auto_save:
                 return
-        self._store.update(job.id, message="Сохраняем результаты в папку", progress=98)
+        self._store.update(
+            job.id,
+            message="Сохраняем результаты в папку",
+            progress=98,
+            message_info={"code": "job_saving", "parameters": {}},
+        )
         try:
             self._save(job)
         except (OSError, ResultError):
@@ -171,7 +184,7 @@ class ResultService:
         try:
             self._store.acquire_download(identifier)
         except ConversionError as exc:
-            raise ResultError(str(exc)) from exc
+            raise ResultError(str(exc), code=exc.code, parameters=exc.parameters) from exc
         try:
             return self._save(job, file_id)
         finally:
@@ -179,12 +192,12 @@ class ResultService:
 
     def saved_jobs(self, identifiers: list[str]) -> dict:
         if not isinstance(identifiers, list) or len(identifiers) > 30:
-            raise ResultError("Некорректный список заданий.")
+            raise ResultError("Некорректный список заданий.", code="result_jobs_invalid")
         with self._lock:
             result = {}
             for identifier in identifiers:
                 if not isinstance(identifier, str) or not re.fullmatch(r"[a-f0-9]{32}", identifier):
-                    raise ResultError("Некорректное задание.")
+                    raise ResultError("Некорректное задание.", code="result_job_invalid")
                 record = self._jobs.get(identifier, {})
                 result[identifier] = {
                     "files": {
@@ -192,11 +205,13 @@ class ResultService:
                     },
                     "error": record.get("error"),
                 }
+                if record.get("error_info") is not None:
+                    result[identifier]["error_info"] = record["error_info"]
             return result
 
     def saved_file(self, identifier: str, file_id: str) -> Path:
         if not isinstance(file_id, str) or not re.fullmatch(r"\d{4}", file_id):
-            raise ResultError("Некорректный файл.")
+            raise ResultError("Некорректный файл.", code="result_file_invalid")
         existing = self.saved_jobs([identifier])[identifier]["files"].get(file_id)
         if existing:
             # Постоянная копия доступна и после удаления временного задания.

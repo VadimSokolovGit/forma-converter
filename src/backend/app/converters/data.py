@@ -25,7 +25,9 @@ def read_text(source: Path) -> str:
             return data.decode(encoding)
         except UnicodeError:
             continue
-    raise ConversionError("Не удалось прочитать кодировку. Сохраните файл в UTF-8.")
+    raise ConversionError(
+        "Не удалось прочитать кодировку. Сохраните файл в UTF-8.", code="data_encoding_read"
+    )
 
 
 def read_rows(source: Path, options: Options | None = None) -> list[list]:
@@ -39,7 +41,10 @@ def read_rows(source: Path, options: Options | None = None) -> list[list]:
             for row in sheet.iter_rows(values_only=True):
                 count += len(row)
                 if len(rows) >= MAX_ROWS or count > MAX_CELLS:
-                    raise ConversionError("Таблица слишком большая: максимум 100 000 строк и 1 млн ячеек.")
+                    raise ConversionError(
+                        "Таблица слишком большая: максимум 100 000 строк и 1 млн ячеек.",
+                        code="data_table_limit",
+                    )
                 rows.append(list(row))
             return rows
         finally:
@@ -48,18 +53,25 @@ def read_rows(source: Path, options: Options | None = None) -> list[list]:
     if ext == ".json":
         value = json.loads(text)
         if not isinstance(value, list) or not value:
-            raise ConversionError("Для таблицы нужен непустой JSON-массив объектов или массивов.")
+            raise ConversionError(
+                "Для таблицы нужен непустой JSON-массив объектов или массивов.", code="data_json_array"
+            )
         if len(value) > MAX_ROWS:
-            raise ConversionError("Таблица слишком большая: максимум 100 000 строк.")
+            raise ConversionError("Таблица слишком большая: максимум 100 000 строк.", code="data_rows_limit")
         if all(isinstance(item, dict) for item in value):
             keys = list(dict.fromkeys(key for item in value for key in item))
             if (len(value) + 1) * len(keys) > MAX_CELLS:
-                raise ConversionError("Таблица слишком большая: максимум 1 млн ячеек.")
+                raise ConversionError(
+                    "Таблица слишком большая: максимум 1 млн ячеек.", code="data_cells_limit"
+                )
             rows = [keys, *[[item.get(key) for key in keys] for item in value]]
         elif all(isinstance(item, list) for item in value):
             rows = value
         else:
-            raise ConversionError("Все строки JSON должны быть объектами либо массивами одного типа.")
+            raise ConversionError(
+                "Все строки JSON должны быть объектами либо массивами одного типа.",
+                code="data_json_row_types",
+            )
     else:
         try:
             dialect = csv.Sniffer().sniff(text[:8192], delimiters=",;\t|")
@@ -69,10 +81,14 @@ def read_rows(source: Path, options: Options | None = None) -> list[list]:
         for row in csv.reader(io.StringIO(text), dialect):
             count += len(row)
             if len(rows) >= MAX_ROWS or count > MAX_CELLS:
-                raise ConversionError("Таблица слишком большая: максимум 100 000 строк и 1 млн ячеек.")
+                raise ConversionError(
+                    "Таблица слишком большая: максимум 100 000 строк и 1 млн ячеек.", code="data_table_limit"
+                )
             rows.append(row)
     if len(rows) > MAX_ROWS or sum(map(len, rows)) > MAX_CELLS:
-        raise ConversionError("Таблица слишком большая: максимум 100 000 строк и 1 млн ячеек.")
+        raise ConversionError(
+            "Таблица слишком большая: максимум 100 000 строк и 1 млн ячеек.", code="data_table_limit"
+        )
     return rows
 
 
@@ -93,7 +109,7 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
 
 def write_rows(rows, output, target, options):
     if not rows:
-        raise ConversionError("В таблице нет данных.")
+        raise ConversionError("В таблице нет данных.", code="data_empty")
     if target == "xlsx":
         workbook = Workbook()
         sheet = workbook.active
@@ -118,7 +134,8 @@ def write_rows(rows, output, target, options):
         except UnicodeEncodeError as exc:
             output.unlink(missing_ok=True)
             raise ConversionError(
-                "Выбранная кодировка не поддерживает часть символов. Выберите UTF-8."
+                "Выбранная кодировка не поддерживает часть символов. Выберите UTF-8.",
+                code="data_encoding_write",
             ) from exc
     return [output]
 
@@ -144,7 +161,11 @@ def export_sheets(source, output, target, options):
             sheets = workbook.worksheets
         elif options.sheet_name:
             if options.sheet_name not in workbook.sheetnames:
-                raise ConversionError(f"В книге нет листа «{options.sheet_name}». Выберите лист из списка.")
+                raise ConversionError(
+                    f"В книге нет листа «{options.sheet_name}». Выберите лист из списка.",
+                    code="data_sheet_missing",
+                    parameters={"sheet": options.sheet_name},
+                )
             sheets = [workbook[options.sheet_name]]
         else:
             sheets = [workbook.worksheets[0]]
@@ -156,13 +177,17 @@ def export_sheets(source, output, target, options):
                 row_count += 1
                 if row_count > MAX_ROWS or cells > MAX_CELLS:
                     raise ConversionError(
-                        "Таблица слишком большая: максимум 100 000 строк и 1 млн ячеек на экспорт."
+                        "Таблица слишком большая: максимум 100 000 строк и 1 млн ячеек на экспорт.",
+                        code="data_export_limit",
                     )
                 rows.append([scalar(value) for value in row])
             # A numbered prefix prevents collisions after sanitizing sheet names.
             name = re.sub(r'[\\/:*?"<>|\x00-\x1f]', "_", sheet.title).strip(" .")[:70] or "Лист"
-            destination = (output.with_name(f"{output.stem} — {index + 1:02d} {name}.{target}")
-                           if options.sheet_mode == "all" else output)
+            destination = (
+                output.with_name(f"{output.stem} — {index + 1:02d} {name}.{target}")
+                if options.sheet_mode == "all"
+                else output
+            )
             if not rows:
                 rows = [[None]]  # Preserve empty sheets as separate, valid files.
             outputs.extend(write_rows(rows, destination, target, options))

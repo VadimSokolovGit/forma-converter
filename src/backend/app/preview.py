@@ -40,10 +40,12 @@ def thumbnail(image, zoom=1):
 
 def _render(content: bytes | Path, extension: str, page=None, zoom=1) -> dict:
     if zoom not in (1, 2, 3) or page is not None and page < 0:
-        raise ConversionError("Некорректная страница или масштаб предпросмотра.")
+        raise ConversionError(
+            "Некорректная страница или масштаб предпросмотра.", code="preview_page_zoom_invalid"
+        )
     size = content.stat().st_size if isinstance(content, Path) else len(content)
     if not size or size > MAX_FILE_BYTES:
-        raise ConversionError("Для предпросмотра нужен непустой файл до 100 МБ.")
+        raise ConversionError("Для предпросмотра нужен непустой файл до 100 МБ.", code="preview_file_limit")
     try:
         if extension == "pdf":
             with (
@@ -52,16 +54,22 @@ def _render(content: bytes | Path, extension: str, page=None, zoom=1) -> dict:
             ):
                 count = len(document)
                 if not count or count > MAX_PAGES:
-                    raise ConversionError(f"Предпросмотр поддерживает PDF до {MAX_PAGES} страниц.")
+                    raise ConversionError(
+                        f"Предпросмотр поддерживает PDF до {MAX_PAGES} страниц.",
+                        code="preview_pdf_pages_limit",
+                        parameters={"maximum": MAX_PAGES},
+                    )
                 pages = []
                 if page is not None and page >= count:
-                    raise ConversionError("Такой страницы в PDF нет.")
+                    raise ConversionError("Такой страницы в PDF нет.", code="preview_page_missing")
                 for index in [page] if page is not None else range(min(count, 4)):
                     pdf_page = document[index]
                     try:
                         width, height = pdf_page.get_size()
                         if width <= 0 or height <= 0:
-                            raise ConversionError("В PDF некорректный размер страницы.")
+                            raise ConversionError(
+                                "В PDF некорректный размер страницы.", code="pdf_page_size_invalid"
+                            )
                         scale = min(800 * zoom / width, 1100 * zoom / height)
                         bitmap = pdf_page.render(scale=scale)
                         try:
@@ -95,7 +103,10 @@ def _render(content: bytes | Path, extension: str, page=None, zoom=1) -> dict:
             else Image.open(content if isinstance(content, Path) else io.BytesIO(content)) as image
         ):
             if image.width * image.height > MAX_PIXELS:
-                raise ConversionError("Изображение больше 40 мегапикселей. Уменьшите его для предпросмотра.")
+                raise ConversionError(
+                    "Изображение больше 40 мегапикселей. Уменьшите его для предпросмотра.",
+                    code="preview_pixels_limit",
+                )
             count = getattr(image, "n_frames", 1)
             with ImageOps.exif_transpose(image) as corrected:
                 width, height = source_size or corrected.size
@@ -108,12 +119,13 @@ def _render(content: bytes | Path, extension: str, page=None, zoom=1) -> dict:
                     "size": size,
                 }
     except Image.DecompressionBombError as exc:
-        raise ConversionError("Изображение больше 40 мегапикселей.") from exc
+        raise ConversionError("Изображение больше 40 мегапикселей.", code="image_pixels_limit") from exc
     except Exception as exc:
         if isinstance(exc, ConversionError):
             raise
         raise ConversionError(
-            "Предпросмотр недоступен: проверьте, что файл открывается и не защищён паролем."
+            "Предпросмотр недоступен: проверьте, что файл открывается и не защищён паролем.",
+            code="preview_read_failed",
         ) from exc
 
 
@@ -128,7 +140,10 @@ def from_path(path: Path, page=None, zoom=1):
     path = path.resolve()
     stat = path.stat()
     if stat.st_size > MAX_FILE_BYTES:
-        raise ConversionError("Файл больше 100 МБ. Откройте сохранённый результат обычной программой.")
+        raise ConversionError(
+            "Файл больше 100 МБ. Откройте сохранённый результат обычной программой.",
+            code="preview_saved_limit",
+        )
     from app.inspection import source_extension
 
     key = (str(path), stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino, page, zoom)
@@ -145,7 +160,10 @@ def from_path(path: Path, page=None, zoom=1):
         data = _render(path, source_extension(path), page, zoom)
         current = path.stat()
         if (current.st_size, current.st_mtime_ns, current.st_ctime_ns, current.st_ino) != key[1:5]:
-            raise ConversionError("Исходный файл изменился во время предпросмотра. Добавьте его заново.")
+            raise ConversionError(
+                "Исходный файл изменился во время предпросмотра. Добавьте его заново.",
+                code="preview_source_changed",
+            )
         weight = sum(len(item["image"]) for item in data["pages"])
         with _cache_lock:
             if key not in _cache and weight <= _CACHE_BYTES:

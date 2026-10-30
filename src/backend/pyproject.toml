@@ -1,21 +1,39 @@
 [project]
 name = "forma-converter"
-version = "1.2.23"
+dynamic = ["version"]
 description = "Локальный конвертер популярных форматов на готовых движках"
 requires-python = ">=3.11,<3.15"
 dependencies = [
-  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20,<1",
-  "Pillow>=11.3,<14", "pillow-heif>=1,<2", "pypdf>=6,<7",
-  "pypdfium2>=4.30,<6", "imageio-ffmpeg>=0.6,<1", "openpyxl>=3.1,<4",
-  "python-docx>=1.2,<2", "pywin32>=310; sys_platform == 'win32'",
-  "filetype>=1.2,<2",
-  "pdf2docx==0.5.13", "PyMuPDF==1.26.7", "numpy==2.2.6", "opencv-python-headless==4.12.0.88",
-  "tesserocr==2.12.0", "docxcompose==2.2.0",
+  "fastapi==0.143.3",
+  "uvicorn==0.54.0",
+  "python-multipart==0.0.32",
+  "Pillow==13.0.0",
+  "pillow-heif==1.8.1",
+  "pypdf==6.21.1",
+  "pypdfium2==5.14.0",
+  "imageio-ffmpeg==0.6.0",
+  "openpyxl==3.1.5",
+  "python-docx==1.2.0",
+  "pdf2docx==0.5.13",
+  "PyMuPDF==1.26.7",
+  "numpy==2.2.6",
+  "opencv-python-headless==4.12.0.88",
+  "tesserocr==2.12.0",
+  "docxcompose==2.2.0",
+  "filetype==1.2.0",
+  "pywin32==312; sys_platform == 'win32'",
+  "resvg-py==0.5.0",
+  "rawpy==0.27.1; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "rawpy==0.25.1; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "py7zr==1.1.4",
+  "pypandoc_binary==1.17",
+  "defusedxml==0.7.1",
+  "psutil==7.2.2",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
-desktop = ["pywebview>=6.2,<7", "pyinstaller>=6.22,<7"]
+dev = ["pytest==9.1.1", "httpx==0.28.1", "ruff==0.17.1"]
+desktop = ["pywebview==6.2.1", "pyinstaller==6.22.3"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -24,10 +42,17 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["app*", "forma_desktop*"]
 
+[tool.setuptools.dynamic]
+version = {file = "app/VERSION"}
+
+[tool.setuptools.package-data]
+app = ["VERSION"]
+
 [tool.pytest.ini_options]
 testpaths = ["../../tests"]
 pythonpath = ["."]
 cache_dir = "../../storage/cache/pytest"
+markers = ["unit: isolated contracts and models", "integration: API, files, engines and platform integration"]
 
 [tool.ruff]
 line-length = 110

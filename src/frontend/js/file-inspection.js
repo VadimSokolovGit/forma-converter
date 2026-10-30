@@ -1,9 +1,0 @@
-import { extension } from './ui.js';
-
-/** Добавляем определённое расширение только копии в браузере; исходник на диске не меняется. */
-export async function prepareFile(file, conversions, inspect) {
-  if (conversions[extension(file.name)]) return file;
-  const result = await inspect(file);
-  if (!conversions[result.extension]) throw new Error('Формат файла пока не поддерживается.');
-  return new File([file], result.name, { type: result.mime || file.type, lastModified: file.lastModified });
-}

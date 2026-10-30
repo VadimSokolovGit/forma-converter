@@ -1,4 +1,4 @@
-﻿param([string]$Version = '1.2.14', [string]$Installer = '')
+﻿param([string]$Version = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/backend/app/VERSION') -Raw).Trim(), [string]$Installer = '')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $msi = if ($Installer) { (Resolve-Path -LiteralPath $Installer).Path } else { Join-Path $projectRoot "storage/installer-tests/Forma-Test-$Version-x64.msi" }

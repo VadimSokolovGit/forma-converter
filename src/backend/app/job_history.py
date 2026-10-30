@@ -1,15 +1,17 @@
-"""Manifest persistence, history, retention and cleanup. Uses JobStore's shared lock."""
+"""Repository owns job snapshots, their lock, manifests and retention policy."""
 
 import json
 import logging
 import re
 import shutil
+import threading
 import time
 from pathlib import Path
 
 from app.config import MAX_RETRY_BYTES, RESULT_TTL_SECONDS
 from app.errors import ConversionError
 from app.input_progress import finish_inputs
+from app.job_status import JobStatus, validate_transition
 from app.local_files import validate_originals
 from app.models import Job, OutputFile
 
@@ -17,6 +19,23 @@ logger = logging.getLogger(__name__)
 
 
 class JobHistory:
+    def __init__(self, root: Path, *, is_pinned=lambda identifier: False, on_deleted=None):
+        self.root = root
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.lock = threading.RLock()
+        self.jobs: dict[str, Job] = {}
+        self.is_pinned = is_pinned
+        self.on_deleted = on_deleted
+
+    def _snapshot(self, job):
+        result = job.model_copy(deep=True)
+        if job.status == "queued":
+            queue = sorted(
+                (j for j in self.jobs.values() if j.status == "queued"), key=lambda j: j.created_at
+            )
+            result.queue_position = next(i + 1 for i, item in enumerate(queue) if item.id == job.id)
+        return result
+
     def _load_history(self):
         for manifest in self.root.glob("*/job.json"):
             try:
@@ -24,11 +43,14 @@ class JobHistory:
                 if manifest.parent.name != job.id:
                     continue
                 if job.status in ("queued", "running", "cancelling"):
-                    job.status = "failed"
+                    job.status = JobStatus.FAILED
                     job.error = "Приложение было закрыто во время обработки."
+                    job.error_info = {"code": "job_interrupted", "parameters": {}}
+                    job.message_info = None
                     job.error_action = (
                         "Нажмите «Повторить», если исходники ещё доступны, или загрузите файлы заново."
                     )
+                    job.error_action_info = {"code": "advice_interrupted", "parameters": {}}
                     job.finished_at = time.time()
                     job.phase = "failed"
                     shutil.rmtree(manifest.parent / "work", ignore_errors=True)
@@ -94,7 +116,7 @@ class JobHistory:
             for job in sorted(candidates, key=lambda j: j.created_at):
                 if total <= MAX_RETRY_BYTES:
                     break
-                if self._downloads.get(job.id):
+                if self.is_pinned(job.id):
                     continue
                 shutil.rmtree(self.root / job.id / "input", ignore_errors=True)
                 total -= job.input_size
@@ -113,6 +135,14 @@ class JobHistory:
     def update(self, identifier: str, **changes) -> None:
         with self.lock:
             job = self.jobs[identifier]
+            if "warnings" in changes and "warning_details" not in changes:
+                changes["warning_details"] = []
+            # A legacy caller's new text must never retain an earlier message's identity.
+            for field in ("message", "error", "error_action"):
+                if field in changes and field + "_info" not in changes:
+                    changes[field + "_info"] = None
+            if "status" in changes:
+                changes["status"] = validate_transition(job.status, changes["status"])
             for key, value in changes.items():
                 setattr(job, key, value)
             self._save(job)
@@ -135,14 +165,15 @@ class JobHistory:
             if not job:
                 return False
             if job.status in ("queued", "running", "cancelling"):
-                raise ConversionError("Дождитесь завершения задания перед удалением.")
-            if self._downloads.get(identifier):
-                raise ConversionError("Дождитесь завершения скачивания перед удалением.")
+                raise ConversionError("Дождитесь завершения задания перед удалением.", code="delete_wait_job")
+            if self.is_pinned(identifier):
+                raise ConversionError(
+                    "Дождитесь завершения скачивания перед удалением.", code="delete_wait_download"
+                )
             shutil.rmtree(self.root / identifier)
             del self.jobs[identifier]
-            self._events.pop(identifier, None)
-            self._futures.pop(identifier, None)
-            self._archive_locks.pop(identifier, None)
+            if self.on_deleted:
+                self.on_deleted(identifier)
             return True
 
     def cleanup(self) -> None:
@@ -150,7 +181,7 @@ class JobHistory:
             for job in list(self.jobs.values()):
                 if (
                     job.status not in ("queued", "running", "cancelling")
-                    and not self._downloads.get(job.id)
+                    and not self.is_pinned(job.id)
                     and time.time() - (job.finished_at or job.created_at) > RESULT_TTL_SECONDS
                 ):
                     self.delete(job.id)

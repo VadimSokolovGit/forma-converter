@@ -11,8 +11,8 @@ on:
         default: false
         description: Build installers and test install/upgrade/uninstall on a fresh runner
       version:
-        default: '1.2.14'
-        description: Installer version for a manual release check
+        default: ''
+        description: Optional version assertion; defaults to src/backend/app/VERSION
       baseline_url:
         description: HTTPS URL of an older Base installer; alternatively set FORMA_BASELINE_URL repository variable
       baseline_sha256:
@@ -34,33 +34,46 @@ jobs:
       - name: Install pinned test dependencies and engines
         shell: pwsh
         run: |
+          python tools/sync_dependencies.py --check
+          if ($LASTEXITCODE) { throw 'Dependency metadata check failed' }
           python -m venv .venv
-          ./.venv/Scripts/python.exe -m pip install -r requirements/requirements-desktop-lock.txt
+          ./.venv/Scripts/python.exe -m pip install --require-hashes -r requirements/requirements-desktop-lock.txt
           if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+          ./.venv/Scripts/python.exe -m pip check
+          if ($LASTEXITCODE) { throw 'Dependency consistency check failed' }
           ./.venv/Scripts/python.exe tools/prepare_calibre.py
           if ($LASTEXITCODE) { throw 'Calibre preparation failed' }
           ./.venv/Scripts/python.exe tools/fetch_ocr_models.py
           if ($LASTEXITCODE) { throw 'OCR model preparation failed' }
-          npm install --prefix config/ui-tests --ignore-scripts
+          npm ci --prefix config/ui-tests --ignore-scripts
           if ($LASTEXITCODE) { throw 'Browser test dependencies failed' }
           ./config/ui-tests/node_modules/.bin/playwright.cmd install chromium
           if ($LASTEXITCODE) { throw 'Browser installation failed' }
       - name: Python and JavaScript tests
         shell: pwsh
-        run: ./tools/check.ps1
+        run: |
+          ./tools/check.ps1 -Group quick
+          ./tools/check.ps1 -Group integration
       - name: Browser regression tests
         shell: pwsh
         env:
           FORMA_TEST_PYTHON: .venv/Scripts/python.exe
         run: |
           $env:NODE_PATH = Join-Path $PWD 'config/ui-tests/node_modules'
-          node tools/test-ui.cjs
+          ./.venv/Scripts/python.exe tools/test.py browser
           if ($LASTEXITCODE) { throw 'Browser regression tests failed' }
-      - uses: actions/upload-artifact@v4
+          ./.venv/Scripts/python.exe tools/test.py browser-extended
+          if ($LASTEXITCODE) { throw 'Browser regression tests failed' }
+      - name: Save test logs and screenshots
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: browser-test-results
-          path: storage/ui-tests/
+          name: regression-results
+          path: |
+            storage/test-results/runs/
+            storage/test-results/*.png
+            storage/ui-tests/
+          if-no-files-found: warn
   build:
     needs: checks
     if: startsWith(github.ref, 'refs/tags/v') || inputs.build_release
@@ -74,9 +87,13 @@ jobs:
       - name: Prepare and build application
         shell: pwsh
         run: |
+          python tools/sync_dependencies.py --check
+          if ($LASTEXITCODE) { throw 'Dependency metadata check failed' }
           python -m venv .venv
-          ./.venv/Scripts/python.exe -m pip install -r requirements/requirements-desktop-lock.txt
+          ./.venv/Scripts/python.exe -m pip install --require-hashes -r requirements/requirements-desktop-lock.txt
           if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+          ./.venv/Scripts/python.exe -m pip check
+          if ($LASTEXITCODE) { throw 'Dependency consistency check failed' }
           ./tools/build-desktop.ps1
       - name: Verify packaged code and frozen conversions
         shell: pwsh
@@ -90,6 +107,7 @@ jobs:
           MANUAL_VERSION: ${{ inputs.version }}
         run: |
           $version = if ($env:RELEASE_TAG -match '^v(\d+\.\d+\.\d+)$') { $Matches[1] } else { $env:MANUAL_VERSION }
+          if (-not $version) { $version = (Get-Content src/backend/app/VERSION -Raw).Trim() }
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'A valid release version is required' }
           ./tools/build-installer.ps1 -Version $version
       - uses: actions/upload-artifact@v4

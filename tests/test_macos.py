@@ -3,8 +3,9 @@
 import sys
 from pathlib import Path
 
-from app.paths import user_data_dir
 from forma_desktop import bridge, window
+
+from app.paths import user_data_dir
 
 
 def test_mac_data_is_outside_readonly_application(monkeypatch, tmp_path):

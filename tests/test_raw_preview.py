@@ -50,5 +50,6 @@ def test_missing_raw_thumbnail_does_not_trigger_full_development(monkeypatch):
             raise rawpy.LibRawNoThumbnailError()
 
     monkeypatch.setattr(rawpy, "RawPy", WithoutThumbnail)
-    with pytest.raises(ConversionError, match="можно конвертировать без предпросмотра"):
+    with pytest.raises(ConversionError, match="можно конвертировать без предпросмотра") as error:
         preview.create(b"test raw", "nef")
+    assert error.value.error_info == {"code": "raw_thumbnail_missing", "parameters": {}}

@@ -13,6 +13,12 @@ exports.testFormatPreview = async function(browser, ready, report, checks, error
   const page = await browser.newPage({viewport:{width:1140,height:800},colorScheme:'dark'});
   page.setDefaultTimeout(20000);
   page.on('pageerror', (error) => errors.push(error.message));
+  let comparisonRequests=0;
+  page.on('request',request=>{if (/\/api\/jobs\/.*\/preview/.test(new URL(request.url()).pathname)) comparisonRequests++;});
+  async function language(value) {
+    await page.evaluate(value=>{const field=document.querySelector('#interface-language');field.value=value;field.dispatchEvent(new Event('change'));},value);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  }
   const choose = async (extension) => {
     await page.locator('#format-trigger').click();
     await page.locator('#format-query').fill(extension);
@@ -61,6 +67,15 @@ exports.testFormatPreview = async function(browser, ready, report, checks, error
   assert.ok(Math.abs(Number(await page.locator('#compare-split').inputValue())-25)<2);
   await page.locator('#compare-split').focus(); await page.keyboard.press('ArrowRight');
   assert.ok(Number(await page.locator('#compare-split').inputValue())>25);
+  const divider=await page.locator('#compare-split').inputValue(), requestsBeforeSplitLanguage=comparisonRequests;
+  await page.evaluate(()=>{window.localePreviewImages=[...document.querySelectorAll('.before-after-stage img')];});
+  await language('en');
+  assert.equal(await page.locator('#compare-mode').inputValue(),'split');
+  assert.equal(await page.locator('#compare-split').inputValue(),divider);
+  assert.deepEqual(await page.locator('.split-caption span').allTextContents(),['Original','Result']);
+  assert.ok(await page.evaluate(()=>window.localePreviewImages.every((image,index)=>image===document.querySelectorAll('.before-after-stage img')[index])));
+  assert.equal(comparisonRequests,requestsBeforeSplitLanguage);
+  await language('ru');
   await page.locator('#preview-dialog').evaluate((node) => { node.scrollTop = 0; });
   await page.screenshot({path:path.join(report,'before-after.png')});
   await page.keyboard.press('Escape');
@@ -122,11 +137,26 @@ exports.testFormatPreview = async function(browser, ready, report, checks, error
   await page.waitForFunction(()=>[...document.querySelectorAll('.comparison-pane [role="status"]')].every((node)=>node.textContent==='6 / 6'));
   await page.waitForTimeout(400);
   assert.equal(await before.locator('[role="status"]').textContent(),'6 / 6');
+  const requestsBeforePdfLanguage=comparisonRequests;
+  await page.locator('#compare-page').fill('2'); // An uncommitted page-number draft.
+  await page.evaluate(()=>{window.localePreviewImages=[...document.querySelectorAll('.comparison-pane img')];});
+  await language('en');
+  assert.equal(await page.locator('#compare-page').inputValue(),'2');
+  assert.equal(await page.locator('#compare-zoom').inputValue(),'fit');
+  assert.equal(await page.locator('#compare-sync').isChecked(),true);
+  assert.equal(await page.locator('#compare-scroll').isChecked(),false);
+  assert.equal(await before.locator('[role="status"]').textContent(),'6 / 6');
+  assert.equal(await before.locator('h3').innerText(),'Original');
+  assert.match(await before.locator('img').getAttribute('alt'),/^Original: six.pdf, page 6$/);
+  assert.ok(await page.evaluate(()=>window.localePreviewImages.every((image,index)=>image===document.querySelectorAll('.comparison-pane img')[index])));
+  assert.equal(comparisonRequests,requestsBeforePdfLanguage);
+  await language('ru');
+  assert.equal(await page.locator('#compare-page').inputValue(),'2');
   await page.screenshot({path:path.join(report,'linked-pdf.png')});
   assert.equal(await page.locator('#compare-mode option[value="split"]').evaluate((node) => node.disabled), true);
   await page.setViewportSize({width:390,height:720});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.screenshot({path:path.join(report,'comparison-mobile.png')});
   await page.close();
-  checks.push('Two real PDFs: linked page numbers and zoom, independent controls, fit-whole, invalid page rejection, linked/independent scroll and narrow layout');
+  checks.push('Two real PDFs: linked page numbers and zoom, independent controls, fit-whole, invalid page rejection, linked/independent scroll, RU/EN preserves image nodes, divider, page draft and requests, and narrow layout');
 };

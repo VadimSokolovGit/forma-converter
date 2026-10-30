@@ -1,8 +1,11 @@
-﻿param([string]$Version = '1.2.14', [switch]$TestMode, [string]$TestVariant = '', [switch]$StageOnly)
+﻿param([string]$Version = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/backend/app/VERSION') -Raw).Trim(), [switch]$TestMode, [string]$TestVariant = '', [switch]$StageOnly)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid MSI version.' }
+if (-not $TestMode -and $Version -ne (Get-Content src/backend/app/VERSION -Raw).Trim()) {
+    throw 'Release MSI version must match src/backend/app/VERSION.'
+}
 if ($TestVariant -and $TestVariant -notmatch '^[a-z0-9-]+$') { throw 'Invalid test variant.' }
 & .venv/Scripts/python.exe tools/prepare_msi_toolchain.py
 if ($LASTEXITCODE -ne 0) { throw 'MSI toolchain preparation failed.' }

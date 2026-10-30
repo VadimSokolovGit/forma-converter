@@ -1,4 +1,4 @@
-﻿param([string]$Version = '1.2.14')
+﻿param([string]$Version = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/backend/app/VERSION') -Raw).Trim())
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version.' }

@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const source = await readFile(new URL('../src/frontend/js/presets.js', import.meta.url), 'utf8');
-const { builtins, defaults, presetAvailable, sameSettings } = await import(`data:text/javascript,${encodeURIComponent(source)}`);
+import {builtins, defaults, presetAvailable, sameSettings} from '../src/frontend/js/features/profiles/data.js';
+import {setLocale} from '../src/frontend/js/shared/i18n.js';
 const catalog = {
   groups: [{id: 'images', extensions: ['png', 'jpg']}, {id: 'video', extensions: ['mov', 'mp4']}],
   engines: {ocr: {available: true}},
@@ -15,6 +14,20 @@ const catalog = {
     pdf: [{extension: 'docx', available: true}],
   },
 };
+
+test('built-in names follow locale without changing profile IDs, snapshots or custom names', () => {
+  const photo = builtins.find(preset => preset.id === 'photo');
+  const options = JSON.stringify(photo.options), custom = {name:'Фото для отправки', options:{...photo.options}};
+  setLocale('en');
+  try {
+    assert.equal(photo.name, 'Photos for sharing');
+    assert.match(photo.description, /80% quality/);
+    assert.equal(photo.id, 'photo');
+    assert.equal(JSON.stringify(photo.options), options);
+    assert.equal(custom.name, 'Фото для отправки');
+  } finally { setLocale('ru'); }
+  assert.equal(photo.name, 'Фото для отправки');
+});
 
 test('built-in tasks carry complete settings and explicit encoding/OCR modes', () => {
   assert.equal(builtins.length, 5);

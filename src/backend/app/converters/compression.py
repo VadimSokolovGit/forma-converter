@@ -23,7 +23,10 @@ def validate(extension, target, options):
         return
     if options.operation == "compress" and extension in IMAGES | MEDIA | {"pdf"}:
         return
-    raise ConversionError("Этот файл не поддерживает выбранную операцию. Выберите упаковку в архив.")
+    raise ConversionError(
+        "Этот файл не поддерживает выбранную операцию. Выберите упаковку в архив.",
+        code="unsupported_operation",
+    )
 
 
 def convert(source, output, target, options):
@@ -60,10 +63,10 @@ def convert(source, output, target, options):
     if options.operation == "extract":
         root = output.parent / "extracted"
         root.mkdir()
-        archives.unpack(source, root, output.stem)
+        archives.unpack(source, root, output.stem, selected=options.archive_members)
         paths = sorted(p for p in root.rglob("*") if p.is_file())
         if not paths:
-            raise ConversionError("В архиве нет файлов.")
+            raise ConversionError("В архиве нет файлов.", code="archive_no_files")
         # Flatten with stable indices; preserve the original relative path in the filename.
         results = []
         for index, path in enumerate(paths):
@@ -72,6 +75,10 @@ def convert(source, output, target, options):
             path.replace(destination)
             results.append(destination)
         return results
+    if options.compression_target_bytes:
+        from app.converters.target_size import convert as sized
+
+        return sized(source, output.with_suffix(source.suffix), options)
     output = output.with_suffix(source.suffix)
     quality = {"fast": 85, "balanced": 75, "small": 55}[options.compression_level]
     settings = options.model_copy(
@@ -82,11 +89,16 @@ def convert(source, output, target, options):
 
         with Image.open(source) as image:
             if getattr(image, "n_frames", 1) > 1:
-                raise ConversionError("Для анимированного PNG используйте упаковку без потерь.")
+                raise ConversionError(
+                    "Для анимированного PNG используйте упаковку без потерь.", code="compression_animated_png"
+                )
         images.convert(source, output, "png", settings)
     elif extension in IMAGES:
         images.convert(source, output, "jpg" if extension == "jpeg" else extension, settings)
-        warn("JPEG/WebP: возможно снижение качества. PNG оптимизируется без потери пикселей.")
+        warn(
+            "JPEG/WebP: возможно снижение качества. PNG оптимизируется без потери пикселей.",
+            code="warning_image_compression",
+        )
     elif extension == "pdf":
         from pypdf import PdfReader, PdfWriter
 
@@ -99,11 +111,17 @@ def convert(source, output, target, options):
             writer.write(output)
     else:
         media.convert(source, output, extension, settings)
-        warn("Медиа перекодировано с потерей качества; проверьте дорожки и субтитры.")
+        warn(
+            "Медиа перекодировано с потерей качества; проверьте дорожки и субтитры.",
+            code="warning_media_compression",
+        )
     metadata_change = extension in IMAGES and (
         options.photo_metadata != "preserve" or options.color_profile != "preserve" or options.rotation
     )
     if output.stat().st_size >= source.stat().st_size and not metadata_change:
         shutil.copyfile(source, output)
-        warn("Уменьшить размер не удалось: сохранена исходная версия без дополнительных потерь.")
+        warn(
+            "Уменьшить размер не удалось: сохранена исходная версия без дополнительных потерь.",
+            code="warning_original_kept",
+        )
     return [output]

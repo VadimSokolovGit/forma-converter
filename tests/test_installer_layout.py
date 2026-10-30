@@ -1,7 +1,7 @@
 from app import ocr_resources
 from app.errors import ConversionError
 from app.failure import describe
-from app.installation import component_hint
+from app.installation import COMPONENT_NAMES, component_hint, component_hint_info
 from tools.installer_layout import COMPONENTS, component_for, generate
 
 
@@ -33,13 +33,8 @@ def test_distribution_partition_is_complete_and_disjoint(tmp_path):
 
 
 def test_component_advice_points_to_single_installer():
-    for component in (
-        "OCR",
-        "Аудио и видео — FFmpeg",
-        "Документы и разметка — Pandoc",
-        "Электронные книги — Calibre",
-    ):
-        failure = describe(ConversionError(component_hint(component)))
+    for identifier, component in COMPONENT_NAMES.items():
+        failure = describe(ConversionError(component_hint(component), **component_hint_info(identifier)))
         assert failure["code"] == "engine_missing"
         assert "экране компонентов" in failure["action"]
         assert "из папки" not in failure["action"]

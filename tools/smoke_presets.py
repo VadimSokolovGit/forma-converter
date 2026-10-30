@@ -27,9 +27,7 @@ def main():
     if not node:
         raise RuntimeError("Node.js is needed to read the frontend profile definitions.")
     script = (
-        "import{readFile}from'node:fs/promises';"
-        "const s=await readFile('src/frontend/js/presets.js','utf8');"
-        "const m=await import('data:text/javascript,'+encodeURIComponent(s));"
+        "const m=await import('./src/frontend/js/features/profiles/data.js');"
         "console.log(JSON.stringify(m.builtins));"
     )
     definitions = json.loads(subprocess.check_output(
@@ -86,9 +84,9 @@ def main():
         try:
             client = start()
             with client:
-                response = client.get("/js/presets.js")
+                response = client.get("/js/features/profiles/data.js")
                 response.raise_for_status()
-                assert response.content == (ROOT / "src/frontend/js/presets.js").read_bytes()
+                assert response.content == (ROOT / "src/frontend/js/features/profiles/data.js").read_bytes()
                 saved = client.post("/api/presets", json={
                     "name": "Мои фотографии", "target": "jpg", "options": presets["photo"]["options"]
                 })

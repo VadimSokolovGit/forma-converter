@@ -39,7 +39,8 @@ def inspect(executable, source):
     )
     if not streams:
         raise ConversionError(
-            "Не удалось прочитать медиаданные. Файл повреждён или имеет неверное расширение."
+            "Не удалось прочитать медиаданные. Файл повреждён или имеет неверное расширение.",
+            code="media_read_failed",
         )
     return duration, streams
 

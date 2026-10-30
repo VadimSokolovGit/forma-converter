@@ -11,6 +11,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 from app.paths import user_data_dir
+from app.version import __version__
 
 _native_trace = None
 
@@ -73,12 +74,17 @@ def main() -> int:
         from app.ocr_worker import main as recognize
 
         return recognize(*sys.argv[2:])
+    if len(sys.argv) > 1 and sys.argv[1] == "--scan-worker":
+        from app.scan_worker import main as process_scan
+
+        return process_scan(*sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] == "--conversion-worker":
         configure_logging(Path(os.environ.get("FORMA_STORAGE_DIR", user_data_dir())), "conversion-worker.log")
         from app.conversion_worker import main as convert
 
         return convert(*sys.argv[2:])
     parser = argparse.ArgumentParser(description="Forma Desktop")
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--data-dir", type=Path, help="Папка истории, результатов и журналов")
     parser.add_argument("--debug", action="store_true")
     parser.add_argument(
@@ -110,9 +116,10 @@ def main() -> int:
     server = None
     runtime_path = storage / "runtime.json"
     try:
+        from forma_desktop.server import LocalServer
+
         from app.config import FRONTEND_DIR
         from app.main import app
-        from forma_desktop.server import LocalServer
 
         server = LocalServer(app)
         server.start()

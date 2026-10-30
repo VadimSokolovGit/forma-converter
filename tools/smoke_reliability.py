@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src/backend"))
 
 from app.converters import worker  # noqa: E402
 from app.models import Options  # noqa: E402
+from app.version import __version__  # noqa: E402
 
 
 def code_signature(code):
@@ -65,7 +66,22 @@ def main():
         "app.converters.ebooks",
         "forma_desktop.inputs",
         "forma_desktop.results",
+        "app.job_preparation",
+        "app.settings",
+        "app.input_files",
+        "app.execution_plan",
+        "app.job_scheduler",
+        "app.job_status",
+        "app.temporary_files",
+        "app.option_selection",
+        "app.filenames",
+        "app.notices",
+        "app.failure_categories",
+        "app.version",
     ]
+    modules += [f"app.api.{path.stem}" for path in sorted((ROOT / "src/backend/app/api").glob("*.py"))
+                if path.stem != "__init__"]
+    assert (distribution / "_internal/app/VERSION").read_text("utf-8").strip() == __version__
     for module in modules:
         source = ROOT / "src/backend" / (module.replace(".", "/") + ".py")
         compiled = compile(source.read_text(encoding="utf-8"), str(source), "exec")
@@ -80,7 +96,7 @@ def main():
     ]
     scratch = ROOT / "storage/test-results"
     scratch.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix="frozen1214-", dir=scratch) as temporary:
+    with TemporaryDirectory(prefix="frozen-", dir=scratch) as temporary:
         root = Path(temporary)
         os.environ["FORMA_STORAGE_DIR"] = str(root / "profile")
         sys.frozen, sys.executable = True, str(executable)
@@ -117,7 +133,7 @@ def main():
         "exe_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
         "clean_windows_installer": "not run by this check: see installer-lifecycle CI or Sandbox report",
     }
-    destination = ROOT / "docs/reports/1.2.14/frozen-check.json"
+    destination = ROOT / "docs/reports" / __version__ / "frozen-check.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))

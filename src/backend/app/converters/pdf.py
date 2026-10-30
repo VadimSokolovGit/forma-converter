@@ -17,11 +17,15 @@ PDFIUM_LOCK = threading.Lock()
 def reader(source: Path) -> PdfReader:
     document = PdfReader(source)
     if document.is_encrypted and not document.decrypt(""):
-        raise ConversionError("PDF защищён паролем. Сначала сохраните копию без пароля.")
+        raise ConversionError("PDF защищён паролем. Сначала сохраните копию без пароля.", code="pdf_password")
     if len(document.pages) > MAX_PAGES:
-        raise ConversionError(f"В PDF больше {MAX_PAGES} страниц. Разделите документ на части.")
+        raise ConversionError(
+            f"В PDF больше {MAX_PAGES} страниц. Разделите документ на части.",
+            code="pdf_pages_limit",
+            parameters={"maximum": MAX_PAGES},
+        )
     if not document.pages:
-        raise ConversionError("В PDF нет страниц.")
+        raise ConversionError("В PDF нет страниц.", code="pdf_empty")
     return document
 
 
@@ -43,12 +47,17 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
     outputs = []
     with PDFIUM_LOCK, pdfium.PdfDocument(source) as document:
         for index in range(len(document)):
-            report(index / len(document), f"Страница {index + 1}/{len(document)}")
+            report(
+                index / len(document),
+                f"Страница {index + 1}/{len(document)}",
+                code="progress_pdf_page",
+                parameters={"page": index + 1, "total": len(document)},
+            )
             page = document[index]
             try:
                 width, height = page.get_size()
                 if width * height * (options.dpi / 72) ** 2 > MAX_PIXELS:
-                    raise ConversionError("Страница слишком большая. Уменьшите DPI.")
+                    raise ConversionError("Страница слишком большая. Уменьшите DPI.", code="pdf_page_pixels")
                 bitmap = page.render(scale=options.dpi / 72)
                 try:
                     image = bitmap.to_pil()
@@ -60,7 +69,12 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
                     bitmap.close()
             finally:
                 page.close()
-            report((index + 1) / len(document), f"Готово страниц: {index + 1}/{len(document)}")
+            report(
+                (index + 1) / len(document),
+                f"Готово страниц: {index + 1}/{len(document)}",
+                code="progress_pdf_pages_done",
+                parameters={"page": index + 1, "total": len(document)},
+            )
     return outputs
 
 
@@ -71,7 +85,11 @@ def merge(sources: list[Path], output: Path) -> Path:
             pdf = reader(source)
             total += len(pdf.pages)
             if total > MAX_PAGES:
-                raise ConversionError(f"В объединённом PDF допускается максимум {MAX_PAGES} страниц.")
+                raise ConversionError(
+                    f"В объединённом PDF допускается максимум {MAX_PAGES} страниц.",
+                    code="pdf_merge_limit",
+                    parameters={"maximum": MAX_PAGES},
+                )
             writer.append(pdf)
         writer.write(output)
     return output

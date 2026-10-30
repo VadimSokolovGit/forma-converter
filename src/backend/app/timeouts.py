@@ -38,5 +38,6 @@ class ProgressWatchdog:
     def check(self):
         if time.monotonic() - self.changed > self.idle:
             raise ConversionError(
-                "Нет продвижения обработки в течение 10 минут. Проверьте файл или отмените задание."
+                "Нет продвижения обработки в течение 10 минут. Проверьте файл или отмените задание.",
+                code="progress_stalled",
             )

@@ -53,16 +53,22 @@ def load_frames(source: Path, all_frames: bool = False) -> list[Image.Image]:
         return [raw_image(source)]
     with Image.open(source) as image:
         if image.width * image.height > MAX_PIXELS:
-            raise ConversionError("Изображение слишком большое: максимум 40 мегапикселей.")
+            raise ConversionError(
+                "Изображение слишком большое: максимум 40 мегапикселей.", code="image_input_pixels"
+            )
         count = getattr(image, "n_frames", 1) if all_frames else 1
         if count > MAX_PAGES:
-            raise ConversionError(f"Слишком много кадров: максимум {MAX_PAGES}.")
+            raise ConversionError(
+                f"Слишком много кадров: максимум {MAX_PAGES}.",
+                code="image_frames_limit",
+                parameters={"maximum": MAX_PAGES},
+            )
         frames = []
         total = 0
         for frame in ImageSequence.Iterator(image):
             total += frame.width * frame.height
             if total > MAX_PIXELS * 2:
-                raise ConversionError("Суммарный размер кадров слишком большой.")
+                raise ConversionError("Суммарный размер кадров слишком большой.", code="image_frames_pixels")
             copy = ImageOps.exif_transpose(frame).copy()
             copy.info["duration"] = frame.info.get("duration", 100)
             frames.append(copy)
@@ -140,7 +146,10 @@ def convert(source: Path, output: Path, target: str, options: Options) -> list[P
             ):
                 from app.execution import warn
 
-                warn("Цветовые профили кадров различаются: они приведены к общему sRGB.")
+                warn(
+                    "Цветовые профили кадров различаются: они приведены к общему sRGB.",
+                    code="warning_frame_profiles",
+                )
                 frame_options = options.model_copy(update={"color_profile": "srgb"})
             frames = [prepare_color(frame, target, frame_options) for frame in originals]
             metadata = save_metadata(originals[0], frames[0], target, options)

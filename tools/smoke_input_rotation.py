@@ -10,8 +10,8 @@ from pypdf import PdfReader, PdfWriter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src/backend"))
 
-from app.converters import worker
-from app.models import Options
+from app.converters import worker  # noqa: E402
+from app.models import Options  # noqa: E402
 
 
 def main():

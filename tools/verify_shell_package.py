@@ -1,23 +1,19 @@
 """Read-only verification of native shell commands in the packaged Windows MSI."""
 
 import json
+import msilib
 import re
-import sys
-import tomllib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import msilib
-
 from msi_info import values
+from project_metadata import application_version
 from PyInstaller.archive.readers import CArchiveReader
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    version = tomllib.loads((ROOT / "src/backend/pyproject.toml").read_text("utf-8"))[
-        "project"
-    ]["version"]
+    version = application_version()
     path = ROOT.parent / f"Установщик/Forma-Setup-{version}-x64.msi"
     database = msilib.OpenDatabase(str(path), msilib.MSIDBOPEN_READONLY)
     rows = values(

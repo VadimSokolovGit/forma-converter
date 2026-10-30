@@ -1,7 +1,6 @@
 # Native macOS build; never mix Windows DLLs or Windows-only requirements here.
 import os
 import platform
-import tomllib
 from pathlib import Path
 
 from PyInstaller.config import CONF
@@ -10,9 +9,10 @@ from PyInstaller.utils.hooks import collect_all, collect_submodules
 root = Path(SPECPATH).resolve().parents[1]
 import sys
 sys.path.insert(0, str(root / 'tools'))
-version = tomllib.loads((root / 'src/backend/pyproject.toml').read_text('utf-8'))['project']['version']
+version = (root / 'src/backend/app/VERSION').read_text('utf-8').strip()
 datas = [(str(root / 'src/frontend'), 'frontend'),
          (str(root / 'src/backend/resources'), 'resources')]
+datas += [(str(root / 'src/backend/app/VERSION'), 'app')]
 binaries = []
 imports = ['webview.platforms.cocoa', 'uvicorn.logging', 'uvicorn.loops.auto',
            'uvicorn.protocols.http.h11_impl', 'uvicorn.lifespan.on']

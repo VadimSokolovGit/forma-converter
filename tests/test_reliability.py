@@ -113,7 +113,7 @@ def test_preview_pin_released_on_success_and_failure(client, png, monkeypatch):
 
 
 def test_download_response_releases_pin_even_if_transfer_fails(client, png):
-    from app.main import download_file
+    from app.api.files import download_file
 
     job = submit(client, [("image.png", png)], "jpg")
     store = client.app.state.store

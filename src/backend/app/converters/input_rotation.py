@@ -2,7 +2,8 @@
 
 from contextlib import contextmanager
 from pathlib import Path
-from tempfile import TemporaryDirectory
+
+from app.temporary_files import temporary_directory as TemporaryDirectory
 
 
 def rotate_frames(frames, angle):

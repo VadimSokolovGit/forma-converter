@@ -1,15 +1,12 @@
+const {startServer, serverReady, stopServer, launchBrowser} = require('./ui-test-runtime.cjs');
 const assert = require('node:assert/strict');
-const {spawn}=require('node:child_process');
-const {once}=require('node:events');
-const {createInterface}=require('node:readline');
 const path=require('node:path');
-const {chromium}=require('playwright');
 (async()=>{
- const server=spawn(path.resolve('.venv/Scripts/python.exe'),['tools/ui_test_server.py'],{windowsHide:true,env:{...process.env,PYTHONUTF8:'1'}});
+ const server = startServer();
  let browser; server.stderr.on('data',d=>process.stderr.write(d));
  try {
-  const [line]=await once(createInterface({input:server.stdout}),'line');const ready=JSON.parse(line);
-  browser=await chromium.launch({headless:true,channel:'msedge'});
+  const [line]=await serverReady(server);const ready=JSON.parse(line);
+  browser=await launchBrowser();
   const page=await browser.newPage({viewport:{width:1600,height:1000},colorScheme:'dark'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(ready.url);
@@ -53,5 +50,5 @@ const {chromium}=require('playwright');
   assert.equal(errors.length,0,errors.join('\n'));
 
   console.log('Grid passed: square cards, previews, reorder/remove without picker, external drop, mobile, clear, real mouse drag, per-file turn and converted pixels dimensions');
- }finally{if(browser)await browser.close();server.stdin.end('\n');}
+ }finally{if(browser)await browser.close();await stopServer(server);}
 })().catch(e=>{console.error(e);process.exitCode=1});

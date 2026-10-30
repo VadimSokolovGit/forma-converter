@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { PreviewQueue } from '../src/frontend/js/preview-queue.js';
+import { PreviewQueue } from '../src/frontend/js/shared/preview-queue.js';
+import {MessageError, errorText, setLocale} from '../src/frontend/js/shared/i18n.js';
 
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 
@@ -62,4 +63,15 @@ test('one failed preview does not block the remaining files', async () => {
   queue.add({ file: 'bad' }); queue.add({ file: 'good' });
   await tick(); await tick();
   assert.deepEqual(values, [['bad', null, 'Unavailable'], ['good', 'good', null]]);
+});
+
+test('preview failure keeps its typed reason while preserving the legacy string callback', async () => {
+  const reason = new MessageError('files.unsupported'), results=[];
+  const queue = new PreviewQueue(async()=>{throw reason;},(_,data,text,error)=>results.push({data,text,error}),()=>true);
+  queue.add({file:'unsupported'}); await tick(); await tick();
+  assert.equal(results[0].text,'Формат файла пока не поддерживается.');
+  assert.equal(results[0].error,reason);
+  setLocale('en');
+  try { assert.equal(errorText(results[0].error),'This file format is not supported yet.'); }
+  finally {setLocale('ru');}
 });

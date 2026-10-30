@@ -35,7 +35,7 @@ def clean_html(content):
 
 
 def html_pdf(content, output):
-    report(None, "Верстаем страницы PDF")
+    report(None, "Верстаем страницы PDF", code="progress_pdf_layout")
     page = pymupdf.Rect(0, 0, 595, 842)
     area = page + (36, 36, -36, -36)
     story = pymupdf.Story(
@@ -46,8 +46,17 @@ def html_pdf(content, output):
         while more:
             number += 1
             if number > MAX_PAGES:
-                raise ConversionError(f"В документе больше {MAX_PAGES} страниц. Разделите его на части.")
-            report(None, f"Верстаем PDF · страница {number}")
+                raise ConversionError(
+                    f"В документе больше {MAX_PAGES} страниц. Разделите его на части.",
+                    code="document_pages_limit",
+                    parameters={"maximum": MAX_PAGES},
+                )
+            report(
+                None,
+                f"Верстаем PDF · страница {number}",
+                code="progress_pdf_layout_page",
+                parameters={"page": number},
+            )
             device = writer.begin_page(page)
             more, _ = story.place(area)
             story.draw(device)
@@ -61,9 +70,12 @@ def convert(source, output, target, options):
 
     executable = pandoc()
     if not executable:
-        from app.installation import component_hint
+        from app.installation import component_hint, component_hint_info
 
-        raise ConversionError(component_hint("Документы и разметка — Pandoc"))
+        info = component_hint_info("markup")
+        raise ConversionError(
+            component_hint("Документы и разметка — Pandoc"), code=info["code"], parameters=info["parameters"]
+        )
     extension = source.suffix[1:].lower()
     reader = READERS.get(extension, extension)
     prepared = source
@@ -71,7 +83,10 @@ def convert(source, output, target, options):
         with zipfile.ZipFile(source) as archive:
             items = archive.infolist()
             if len(items) > MAX_ENTRIES or sum(i.file_size for i in items) > MAX_EXPANDED:
-                raise ConversionError("Документ слишком большой после распаковки: максимум 500 МБ.")
+                raise ConversionError(
+                    "Документ слишком большой после распаковки: максимум 500 МБ.",
+                    code="document_expanded_limit",
+                )
             for item in items:
                 safe_member(item.filename)
     if extension in ("html", "htm"):
@@ -87,7 +102,7 @@ def convert(source, output, target, options):
             text, reader = "<pre>" + escape(text) + "</pre>", "html"
         prepared.write_text(text, encoding="utf-8")
     intermediate = output.parent / "parsed.html"
-    report(None, "Читаем документ · Pandoc")
+    report(None, "Читаем документ · Pandoc", code="progress_document_read")
     run(
         [
             executable,
@@ -110,7 +125,12 @@ def convert(source, output, target, options):
     elif target in ("html", "htm"):
         output.write_text(content, encoding="utf-8")
     else:
-        report(None, "Записываем " + target.upper() + " · Pandoc")
+        report(
+            None,
+            "Записываем " + target.upper() + " · Pandoc",
+            code="progress_document_write",
+            parameters={"format": target.upper()},
+        )
         run(
             [
                 executable,

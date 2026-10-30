@@ -79,7 +79,12 @@ def convert(source: Path, output: Path, target: str, options: Options, family: s
             else:
                 run(worker_command(family, source, output, target), timeout=DOCUMENT_TIMEOUT)
         else:
-            raise ConversionError("Для Office-файлов установите LibreOffice или Microsoft Office.")
+            raise ConversionError(
+                "Для Office-файлов установите LibreOffice или Microsoft Office.", code="office_engine_missing"
+            )
     if not output.is_file() or not output.stat().st_size:
-        raise ConversionError("Office не создал результат. Проверьте, что файл открывается без пароля.")
+        raise ConversionError(
+            "Office не создал результат. Проверьте, что файл открывается без пароля.",
+            code="office_output_missing",
+        )
     return [output]

@@ -19,6 +19,8 @@ def finish_inputs(job, status=None, failures=None, outputs=None):
             item.status = "failed" if index in failed else "done"
             item.progress = 100
             item.message = failed[index].message if index in failed else "Готов"
+            item.message_info = failed[index].message_info if index in failed else {
+                "code": "input_done", "parameters": {}}
             sizes = [output.size for output in outputs if output.source_index == index]
             item.output_size = sum(sizes) if sizes else None
         elif status in ("failed", "cancelled"):
@@ -26,11 +28,14 @@ def finish_inputs(job, status=None, failures=None, outputs=None):
                 item.status = "failed"
                 if index in failed:
                     item.message = failed[index].message
+                    item.message_info = failed[index].message_info
             elif item.started_at is None:
                 item.status = "cancelled" if status == "cancelled" else "skipped"
                 item.message = (
                     "Задание отменено" if status == "cancelled" else "Не обработан из-за ошибки задания"
                 )
+                item.message_info = {"code": "input_cancelled" if status == "cancelled"
+                                     else "input_skipped", "parameters": {}}
             else:
                 item.status = "cancelled" if status == "cancelled" else "failed"
                 item.message = (
@@ -38,6 +43,9 @@ def finish_inputs(job, status=None, failures=None, outputs=None):
                     if status == "cancelled"
                     else (job.error or "Результат задания не сохранён")
                 )
+                item.message_info = ({"code": "input_cancelled_unsaved", "parameters": {}}
+                                     if status == "cancelled" else job.error_info if job.error
+                                     else {"code": "input_unsaved", "parameters": {}})
             item.output_size = None
         if item.started_at is not None and item.finished_at is None:
             item.finished_at = job.finished_at or time.time()
@@ -65,6 +73,7 @@ class InputTracker:
             fraction = value.get("fraction")
             item.progress = round(max(0, min(1, fraction)) * 100) if fraction is not None else None
             item.message = value.get("detail", "Обрабатывается")
+            item.message_info = value.get("message_info") or value.get("failure", {}).get("message_info")
             item.started_at = value.get("started_at") or item.started_at or time.time()
             if item.status in ("converted", "failed"):
                 item.finished_at = value.get("finished_at") or time.time()

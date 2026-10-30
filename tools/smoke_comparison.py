@@ -45,12 +45,8 @@ def main():
             assert runtime["frozen"]
             with httpx.Client(base_url=runtime["url"], timeout=120) as client:
                 for name in (
-                    "app",
-                    "file-controls",
-                    "preset-controls",
-                    "history-controls",
-                    "previews",
-                    "conversion-warnings",
+                    "app", "features/conversion/files", "features/profiles/controls",
+                    "features/history/controller", "shared/previews", "features/conversion/warnings",
                 ):
                     assert (
                         client.get(f"/js/{name}.js").content

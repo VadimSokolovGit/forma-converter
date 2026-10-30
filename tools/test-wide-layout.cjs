@@ -12,13 +12,13 @@ exports.testWideLayout = async (browser, ready, report, checks, errors) => {
     {width: 760, height: 800}, {width: 390, height: 720},
   ]) {
     await page.setViewportSize(viewport);
-    const workspace = await page.locator('.workspace').boundingBox();
-    const settings = await page.locator('.settings-panel').boundingBox();
+    const workspace = await page.locator('#converter-view .workspace').boundingBox();
+    const settings = await page.locator('#converter-view .settings-panel').boundingBox();
     await page.locator('#convert-button').scrollIntoViewIfNeeded();
     const button = await page.locator('#convert-button').boundingBox();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(button.x >= settings.x && button.x + button.width <= settings.x + settings.width);
-    assert.equal(await page.locator('.settings-panel #convert-button').count(), 1);
+    assert.equal(await page.locator('#converter-view .settings-panel #convert-button').count(), 1);
     assert.equal(await page.locator('#conversion-bar').evaluate(el => getComputedStyle(el).position), 'static');
     assert.ok(button.y >= 0 && button.y + button.height <= viewport.height + 1);
     if (viewport.width >= 1280) {

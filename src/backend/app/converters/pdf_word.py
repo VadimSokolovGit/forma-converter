@@ -28,5 +28,7 @@ def convert(source: Path, output: Path) -> list[Path]:
     else:
         run(worker_command(source, output), timeout=DOCUMENT_TIMEOUT)
     if not output.is_file() or not output.stat().st_size:
-        raise ConversionError("Движок PDF → Word не создал документ. Проверьте исходный PDF.")
+        raise ConversionError(
+            "Движок PDF → Word не создал документ. Проверьте исходный PDF.", code="pdf_word_output_missing"
+        )
     return [output]

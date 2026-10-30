@@ -194,7 +194,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-installer.ps1
 
 - `src/backend/forma_desktop/bridge.py` — нативный выбор папки и действия с результатами по ID.
 
-- `src/frontend/js/desktop.js` — интерфейс настроек и связь с pywebview.
+- `src/frontend/js/shared/desktop.js` — интерфейс настроек и связь с pywebview.
 
 - `src/backend/app/paths.py` — пути ресурсов исходной и собранной версии.
 

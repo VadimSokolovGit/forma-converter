@@ -84,7 +84,10 @@ class Recognizer:
                     text = (paragraph.GetUTF8Text(tesserocr.RIL.PARA) or "").strip()
                 except RuntimeError as exc:
                     if "No text returned" not in str(exc):
-                        raise OcrError("OCR не смог прочитать страницу. Проверьте качество скана.") from exc
+                        raise OcrError(
+                            "OCR не смог прочитать страницу. Проверьте качество скана.",
+                            code="ocr_page_failed",
+                        ) from exc
                     text = ""
                 if text:
                     paragraphs.append(text)
@@ -143,7 +146,8 @@ def digital_document(pdf, start: int, end: int):
 def save_result(texts, documents, output, target, recognized, language):
     if not any(text.strip() for text in texts):
         raise OcrError(
-            "OCR не нашёл читаемый текст. Попробуйте более чёткий скан и проверьте выбранный язык."
+            "OCR не нашёл читаемый текст. Попробуйте более чёткий скан и проверьте выбранный язык.",
+            code="ocr_text_missing",
         )
     if target == "txt":
         output.write_text("\n\n\f\n\n".join(texts), encoding="utf-8")
@@ -161,7 +165,8 @@ def process_pdf(pdf, analysis, output, target, language, profile="quality"):
     if profile == "fast":
         warn(
             "Быстрый OCR: снижено разрешение, поворот автоматически не определяется. "
-            "Для мелкого текста и повёрнутых страниц выберите точный режим."
+            "Для мелкого текста и повёрнутых страниц выберите точный режим.",
+            code="warning_fast_ocr",
         )
     recognizer = None
     previous_directory = os.getcwd()
@@ -170,7 +175,12 @@ def process_pdf(pdf, analysis, output, target, language, profile="quality"):
     try:
         index = 0
         while index < len(pdf):
-            report(index / len(pdf), f"OCR · страница {index + 1}/{len(pdf)}")
+            report(
+                index / len(pdf),
+                f"OCR · страница {index + 1}/{len(pdf)}",
+                code="progress_ocr_page",
+                parameters={"page": index + 1, "total": len(pdf)},
+            )
             page = pdf[index]
             if not analysis.scans[index]:
                 start = index
@@ -179,16 +189,21 @@ def process_pdf(pdf, analysis, output, target, language, profile="quality"):
                     index += 1
                 if target == "docx":
                     documents.append(digital_document(pdf, start, index - 1))
-                report(index / len(pdf), f"Восстановлено страниц: {index}/{len(pdf)}")
+                report(
+                    index / len(pdf),
+                    f"Восстановлено страниц: {index}/{len(pdf)}",
+                    code="progress_pdf_restored",
+                    parameters={"page": index, "total": len(pdf)},
+                )
                 continue
             if recognizer is None:
                 recognizer = Recognizer(language, profile)
             area = page.rect.width * page.rect.height
             if area <= 0:
-                raise OcrError("Некорректный размер страницы PDF.")
+                raise OcrError("Некорректный размер страницы PDF.", code="ocr_pdf_page_invalid")
             scale = min(recognizer.dpi / 72, math.sqrt(MAX_PIXELS / area) * 0.99)
             if scale < 1:
-                raise OcrError("Страница PDF слишком большая для OCR.")
+                raise OcrError("Страница PDF слишком большая для OCR.", code="ocr_pdf_page_limit")
             pixmap = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
             with pixmap.pil_image() as image:
                 paragraphs = recognizer.paragraphs(image)
@@ -198,7 +213,12 @@ def process_pdf(pdf, analysis, output, target, language, profile="quality"):
                 documents.append(text_document(paragraphs, page.rect.width, page.rect.height))
             recognized += 1
             index += 1
-            report(index / len(pdf), f"Распознано страниц: {index}/{len(pdf)}")
+            report(
+                index / len(pdf),
+                f"Распознано страниц: {index}/{len(pdf)}",
+                code="progress_pdf_recognized",
+                parameters={"page": index, "total": len(pdf)},
+            )
         return save_result(texts, documents, output, target, recognized, language)
     finally:
         if recognizer is not None:
@@ -219,11 +239,12 @@ def process(
         or profile not in ("quality", "fast")
         or rotation not in (0, 90, 180, 270)
     ):
-        raise OcrError("Недопустимый формат, язык или режим OCR.")
+        raise OcrError("Недопустимый формат, язык или режим OCR.", code="ocr_options_invalid")
     if profile == "fast":
         warn(
             "Быстрый OCR: снижено разрешение, поворот автоматически не определяется. "
-            "Для мелкого текста и повёрнутых страниц выберите точный режим."
+            "Для мелкого текста и повёрнутых страниц выберите точный режим.",
+            code="warning_fast_ocr",
         )
     if source.suffix.lower() == ".pdf":
         from app.pdf_text import analyze
@@ -241,7 +262,12 @@ def process(
         recognizer = Recognizer(language, profile)
         documents, texts = [], []
         for index, frame in enumerate(frames):
-            report(index / len(frames), f"OCR · изображение {index + 1}/{len(frames)}")
+            report(
+                index / len(frames),
+                f"OCR · изображение {index + 1}/{len(frames)}",
+                code="progress_ocr_image",
+                parameters={"page": index + 1, "total": len(frames)},
+            )
             paragraphs = recognizer.paragraphs(frame)
             texts.append("\n\n".join(paragraphs))
             if target == "docx":
@@ -249,7 +275,12 @@ def process(
                 documents.append(
                     text_document(paragraphs, 841.9 if landscape else 595.3, 595.3 if landscape else 841.9)
                 )
-            report((index + 1) / len(frames), f"Распознано изображений: {index + 1}/{len(frames)}")
+            report(
+                (index + 1) / len(frames),
+                f"Распознано изображений: {index + 1}/{len(frames)}",
+                code="progress_images_recognized",
+                parameters={"page": index + 1, "total": len(frames)},
+            )
         return save_result(texts, documents, output, target, len(frames), language)
     finally:
         for frame in frames:
@@ -271,6 +302,11 @@ def main(
         result = {
             "error": str(exc) if isinstance(exc, OcrError) else "OCR не смог обработать файл. Проверьте скан."
         }
+        if isinstance(exc, OcrError):
+            if exc.error_info is not None:
+                result["error_info"] = exc.error_info
+        else:
+            result["error_info"] = {"code": "ocr_scan_failed", "parameters": {}}
     status.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
     return 1 if "error" in result else 0
 

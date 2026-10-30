@@ -4,7 +4,16 @@ from app.failure import describe
 
 
 def test_missing_component_has_installation_advice():
-    error = describe(ConversionError("OCR недоступен. " + ocr_resources.INSTALL_HINT))
+    error = describe(
+        ConversionError(
+            "OCR недоступен. " + ocr_resources.INSTALL_HINT,
+            code="ocr_engine_missing",
+            parameters={
+                "hint": ocr_resources.INSTALL_HINT,
+                "hint_info": ocr_resources.INSTALL_HINT_INFO,
+            },
+        )
+    )
     assert error["code"] == "engine_missing"
     assert "Установите компонент" in error["action"]
 

@@ -1,6 +1,6 @@
 ﻿; Inno Setup 6.7+. Сборка: tools/build-installer.ps1.
 #ifndef AppVersion
-  #define AppVersion "1.2.13"
+  #error AppVersion must be supplied from src/backend/app/VERSION
 #endif
 #define ProjectRoot "..\.."
 #ifndef LoaderArchitecture

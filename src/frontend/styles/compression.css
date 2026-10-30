@@ -1,9 +1,0 @@
-.compression-settings select { width: 100%; margin: 0 0 14px; }
-.compression-settings #compression-submit { width: 100%; margin-top: auto; }
-.compression-settings #compression-help { margin: 4px 0 18px; }
-.compression-result { margin-top: 24px; padding: 24px; overflow-wrap: anywhere; }
-.compression-result h2 { margin: 0 0 12px; }
-.compression-result a { color: inherit; text-decoration: underline; }
-.compression-result #compression-cancel { margin-top: 12px; }
-#compression-view > .page-intro { padding: 20px 0 14px; }
-#compression-view h1 { font-size: 25px; letter-spacing: -.7px; margin-bottom: 5px; }

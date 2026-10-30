@@ -8,14 +8,22 @@ import sys
 from pathlib import Path
 
 from app.converters.input_rotation import prepared_source
-from app.execution import progress_snapshot, report, take_warnings
+from app.execution import progress_snapshot, report, take_warning_records, take_warnings
+from app.execution_plan import ExecutionPlan
 from app.failure import describe
 from app.formats import engine_for
 from app.inspection import source_extension
 from app.models import Options
 
 
-def main(request_file: str) -> int:
+def main(request_file) -> int:
+    from app.temporary_files import workspace_lease
+
+    with workspace_lease(Path(request_file).parent):
+        return _main(request_file)
+
+
+def _main(request_file: str) -> int:
     request = json.loads(Path(request_file).read_text(encoding="utf-8"))
     os.environ["FORMA_PROGRESS_FILE"] = request["progress"]
     os.environ["FORMA_CONVERSION_WORKER"] = "1"
@@ -27,6 +35,14 @@ def main(request_file: str) -> int:
         warnings = []
         failures = []
         options = Options.model_validate(request["options"])
+        # Read old internal worker requests as well as the new separated plan.
+        plan = ExecutionPlan.model_validate(
+            request.get("plan", {"input_targets": request["options"].get("compression_input_targets", [])})
+        )
+        if plan.files and len(plan.files) != len(items):
+            raise ValueError("Invalid file plan length")
+        if plan.input_targets and len(plan.input_targets) != len(items):
+            raise ValueError("Invalid execution plan length")
         for index, item in enumerate(items):
             os.environ["FORMA_PROGRESS_INDEX"] = str(index)
             source, output = Path(item["source"]), Path(item["output"])
@@ -36,16 +52,44 @@ def main(request_file: str) -> int:
                 else engine_for(source_extension(source), request["target"])
             )
             office = engine in ("document", "spreadsheet", "presentation")
-            report(0, "Читаем исходный файл", state="running")
+            report(0, "Читаем исходный файл", state="running", code="input_reading")
             take_warnings()
             try:
                 module = importlib.import_module(f"app.converters.{'office' if office else engine}")
-                angle = (
-                    options.input_rotations[index]
-                    if index < len(options.input_rotations)
-                    else options.rotation
-                )
-                file_options = options.model_copy(update={"rotation": angle, "input_rotations": []})
+                if plan.files:
+                    record = plan.files[index]
+                    file_options = options.model_copy(
+                        update={
+                            "rotation": record.rotation,
+                            "archive_members": record.archive_members,
+                            "input_rotations": [],
+                            "archive_selections": [],
+                            "file_settings": [],
+                        }
+                    )
+                else:
+                    # Legacy internal protocol compatibility.
+                    angle = (
+                        options.input_rotations[index]
+                        if index < len(options.input_rotations)
+                        else options.rotation
+                    )
+                    members = (
+                        options.archive_selections[index]
+                        if index < len(options.archive_selections)
+                        else options.archive_members
+                    )
+                    file_options = options.model_copy(
+                        update={
+                            "rotation": angle,
+                            "archive_members": members,
+                            "input_rotations": [],
+                        }
+                    )
+                if index < len(plan.input_targets):
+                    file_options = file_options.model_copy(
+                        update={"compression_target_bytes": plan.input_targets[index]}
+                    )
                 with prepared_source(source, file_options) as (prepared, prepared_options):
                     paths = module.convert(
                         prepared,
@@ -58,7 +102,15 @@ def main(request_file: str) -> int:
                     raise ValueError("Движок создал пустой результат")
             except Exception as exc:
                 failure = describe(exc)
-                report(1, failure["message"], state="failed", failure=failure)
+                info = failure.get("message_info") or {}
+                report(
+                    1,
+                    failure["message"],
+                    state="failed",
+                    failure=failure,
+                    code=info.get("code"),
+                    parameters=info.get("parameters"),
+                )
                 if options.merge:
                     raise
                 logging.exception("Input %s failed", index)
@@ -68,11 +120,12 @@ def main(request_file: str) -> int:
                 continue
             outputs.extend(str(path) for path in paths)
             groups.append([str(path) for path in paths])
-            warnings.extend({"index": index, "message": message} for message in take_warnings())
+            warnings.extend({**record, "index": index} for record in take_warning_records())
             report(
                 1,
                 "Файл обработан; подготавливаем результат",
                 state="converted",
+                code="input_converted",
                 output_size=sum(path.stat().st_size for path in paths),
             )
         payload = {"outputs": outputs, "groups": groups, "warnings": warnings, "failures": failures}

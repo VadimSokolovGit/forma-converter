@@ -8,6 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from installer_layout import inventory
+from project_metadata import application_version
 from shell_integrations import (
     windows_compression_entries,
     windows_entries,
@@ -517,7 +518,7 @@ def generate(version: str, test: bool):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--version", default="1.2.14")
+    parser.add_argument("--version", default=application_version())
     parser.add_argument("--test", action="store_true")
     args = parser.parse_args()
     generate(args.version, args.test)

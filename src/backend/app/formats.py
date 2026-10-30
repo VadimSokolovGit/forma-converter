@@ -92,5 +92,11 @@ def catalog() -> dict:
         "groups": [{"id": key, "name": name, "extensions": exts} for key, (name, exts) in GROUPS.items()],
         "conversions": conversions,
         "engines": engines,
+        "features": {
+            "scan_editor": True,
+            "archive_selection": True,
+            "compression_target_size": True,
+            "compression_total_size": True,
+        },
         "limits": {"files": 20, "file_mb": 100, "total_mb": 500, "retention_minutes": 60},
     }

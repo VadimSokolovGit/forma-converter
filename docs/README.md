@@ -11,6 +11,7 @@
 | [DEPENDENCIES.md](DEPENDENCIES.md) | Единственные источники зависимостей/версии и платформенные locks |
 | [Каталог tools](../tools/README.md) | Инструменты по сборке, упаковке, проверкам и диагностике |
 | [REFACTOR-PLAN.md](REFACTOR-PLAN.md) | Требования, выполненные этапы, проверки и ограничения |
+| [VERIFICATION-1.2.24.md](VERIFICATION-1.2.24.md) | Итоговые проверки Windows/macOS версии 1.2.24 и ограничения |
 | [CONVERTERS.md](CONVERTERS.md) | Готовые движки, GitHub-репозитории, версии и лицензии |
 | [PERFORMANCE-AUDIT.md](PERFORMANCE-AUDIT.md) | Причины замедления, измерения и выполненные оптимизации |
 | [VERIFICATION.md](VERIFICATION.md) | Исторические итоги проверок 1.2.7 |

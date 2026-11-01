@@ -18,7 +18,7 @@
 процент и 10 блоков. Не повторять уже сообщённый порог. Завершение этапа и важные
 ошибки также являются поводом для уведомления. Не уведомлять о неизменившемся состоянии.
 
-Последний сообщённый порог: **90%** (этап 13, фактически 92,86%).
+Последний сообщённый порог: **100%** (этап 14, фактически 100%; 2026-11-02).
 
 ## Задания и критерии завершения
 
@@ -75,7 +75,7 @@
   папки, путь задания, границы веба/десктопа, обработчики, добавление функций. tools
   организовать по сборке, упаковке, тестам, диагностике. Удалять только подтверждённо
   устаревшие дубли после проверки ссылок.
-- [ ] **14. Готовое приложение.** Проверить конвертацию, сжатие, выборочную распаковку,
+- [x] **14. Готовое приложение.** Проверить конвертацию, сжатие, выборочную распаковку,
   редакторы, OCR, профили, сохранение, отмену, повтор части задания, восстановление.
   Новая Windows-сборка и один автономный MSI; установка/обновление/удаление в доступной
   изолированной среде. Проверить включение новых модулей. macOS сборка и проверки через
@@ -84,14 +84,128 @@
 
 ## Текущий статус
 
-Этап **13 завершён и проверен** (2026-10-30). Общий прогресс **13/14 = 92,86%**.
-Шкала: **█████████░**. Последний сообщённый порог 90%.
-Следующий этап — 14, итоговые проверки и сборки Windows/macOS.
-Этап 14 начат: версия исходников повышена до 1.2.24. Публичный MSI 1.2.23 пока сохранён.
-Windows Sandbox и gh CLI на хосте не найдены; доступен отдельный TestMode MSI с
-собственным продуктом и ограничением установки внутри storage/msi-test. Нативную macOS
-нужно проверить через авторизованный GitHub Actions, локальный хост Windows.
-Автоматизация forma остаётся активной до завершения всех 14 этапов.
+**Все 14 этапов завершены и проверены. 14/14 = 100%. ██████████**
+Последний сообщённый порог **100%** (2026-11-02).
+Автоматизация `forma` удалена инструментом приложения 2026-11-02, ответ deleteStatus=deleted.
+Следующего незавершённого этапа нет. Подробные проверки и ограничения:
+[VERIFICATION-1.2.24.md](VERIFICATION-1.2.24.md). Структура: [CODE-MAP.md](CODE-MAP.md).
+
+## Этап 14 — итог
+
+- Windows EXE, portable ZIP и автономный MSI 1.2.24 собраны. Финальный MSI
+  опубликован в соседней папке Установщик; прежний 1.2.23 сохранён в
+  storage/installer-baseline. Размер 800412096 байт, SHA256
+  c7426c144ce509887e4d257a37cbb157309c2d0566155bb57c56a3072dbd247f.
+  Portable после обновления bundled документации — 588210532 байта.
+- Frozen integrity: 47 runtime-модулей и весь frontend соответствуют исходникам;
+  реальные конвертации, OCR, редакторы, архивы, профили и сохранение проверены.
+- MSI TestMode lifecycle завершён: base/add-components/repair/upgrade/remove — 0;
+  downgrade отклонён ожидаемым кодом 1603. Обычная установка и данные сохранены.
+  Отчёт docs/reports/1.2.24/msi-lifecycle.json, passed=true.
+- Windows CI 41076616016 на 258e47e1d094654a276218fd85a77cf67e9a7a73 успешен:
+  quick, integration, 13+3 браузерных сценария. Installer/build jobs в этом
+  branch-run пропущены по условию; они не считаются выполненными там.
+- macOS run41072213180 на 7f6b2f917dd83ac73610496062bcf9877962fd26: обе native
+  сборки, universal PKG и обе verify-installer jobs успешны. Автовыбор CPU,
+  установка /Applications/Forma.app, нативное окно и конвертации подтверждены
+  installer/native-smoke JSON passed=true для arm64 и x86_64.
+- После 403 служебного publish-token пользователь явно разрешил публикацию
+  того же PKG через подключённую учётную запись. Релиз macos-installer-v1.2.24
+  опубликован 2026-11-02: id430886401, draft=false, ровно один PKG asset699648467.
+  Размер 1416798282 байта. Локальный и удалённый SHA256 совпали:
+  342c55723f5a4f5be50fd0a84114c8bf69a8fe17b00d1a5a0a740cb96312a91e.
+  https://github.com/VadimSokolovGit/forma-converter/releases/tag/macos-installer-v1.2.24
+- README и MACOS ссылаются на готовую 1.2.24; итоговые проверки и ограничения
+  сохранены в VERIFICATION-1.2.24.md. Исходники отправлены только в разрешённую
+  ветку refactor/forma-1.2.24; remote main не изменён, PR/merge не выполнялись.
+
+Ограничения: чистая Windows VM/Sandbox недоступны, lifecycle выполнен в отдельном
+TestMode на текущем Windows; визуальная проверка native Windows frame не подтверждена.
+Developer ID/notarization Apple не настроены (ad-hoc подпись проверена).
+Квота GitHub Actions не позволила загрузить Windows CI-скриншоты; журналы сохранены,
+локальные снимки доступны. macOS PKG и отчёты сохранены в private releases и локально.
+Неисполненные проверки не объявлены успешными. Работа по согласованным 14 этапам завершена.
+
+## Этап 14 — история выполнения (промежуточные записи)
+
+Версия 1.2.24. Desktop/portable успешно собраны (PyInstaller 6.22.3, Python 3.12.14),
+release/Forma-Windows-x64.zip — 588208369 байт до обновления bundled документации.
+Рабочее окружение полностью совпало с Windows desktop-lock по всем закреплённым пакетам.
+smoke_reliability: 47 действующих Python-модулей и все frontend bytes совпали с source;
+реальные frozen batch/частичный отказ и PDF→6 PNG прошли. Frozen ZIP/7Z/TGZ/XZ round-trip,
+независимые повороты/оригиналы, PDF reorder/selection/OCR и неизменное изображение,
+LittleCMS/EXIF/фон также прошли. Сначала integrity-проверка требовала option_selection,
+но этот helper используется только legacy-тестами: runtime JobStore.retry уже использует
+ID/legacy_options. Список integrity и ARCHITECTURE уточнены; действующие модули включены.
+
+Настоящий Forma.exe запущен с отдельным профилем; smoke_desktop прошёл 10 API-проверок:
+frontend, PNG/PDF/PDFium, editable DOCX/layout, bilingual OCR, scanned PDF→Word,
+CSV/XLSX, WAV/MP3/WAV, Office worker, Cyrillic. Этот ручной тест первоначально не задал
+папку автосохранения: 10 созданных им файлов попали в Downloads/Forma. Все 10 сверены
+по SHA256 с output именно новых тестовых job ID и перенесены в тестовый saved-results;
+чужие файлы не перечислялись для удаления/перемещения. Аудит — профиль
+storage/test-results/desktop-1.2.24-626c5dff/relocation-audit.json. Процесс PID 2668 завершён.
+Для дальнейшего запуска сначала seed desktop-results.json с folder внутри тестового профиля.
+SDK Computer Use не вернул targetable окно скрытых тестовых процессов; визуальный
+осмотр Windows frame не подтверждён. API/frozen execution проверены фактически.
+smoke_presets, smoke_comparison, smoke_local_files прошли: реальные пресеты фото/video/OCR,
+профиль после рестарта/удаления, сравнение retained PDF, XLSX sheets/CP1251 и WAV104MiB→FLAC.
+
+MSI TestMode построен: storage/installer-tests/Forma-Test-1.2.24-x64.msi.
+Release candidate остаётся в storage/build/msi/package-release/Forma-Setup-1.2.24-x64.msi;
+public MSI 1.2.23 ещё не заменён. Metadata проверены: per-user, версия 1.2.24,
+все 6 cabinets embedded. verify_shell_package --installer проверил candidate: HKCU,
+20 shell/compression rows, 154 Open With rows, 5 команд, UserChoice не затрагивается.
+TestMode base/full install и все установленные файлы/реальные конвертации прошли.
+Первый lifecycle обнаружил старый js/api.js в repair-test, после отказа finally удалил
+только test-product. Скрипт исправлен на js/shared/api.js, upgrade fixture теперь patch+1
+от проверяемой версии вместо старого 1.2.15. Повторный lifecycle выполняется
+**exec session 65991**: base/full smoke и repair уже прошли, ожидаются upgrade/downgrade/remove.
+Последний target storage/msi-test/1cf4d631; отчёты docs/reports/1.2.24/msi-*.json/log.
+Windows Sandbox отсутствует, настоящая чистая VM Windows не проверена; TestMode имеет
+собственные Product/UpgradeCode и папку внутри storage, пользовательская установка сохранена.
+
+Пользователь ЯВНО разрешил отправку исходников в https://github.com/VadimSokolovGit/forma-converter,
+ветка refactor/forma-1.2.24, и запуск macOS CI (ответ на async question). Первое действие
+было отклонено auto-review за отсутствие явного согласия на export; после ответа успешно
+выполнены commits/push: bac416f (весь refactor), 7f6b2f9 (Mac delivery), 9ac73bc (Windows setup).
+Локальный main содержит commits, remote main не менялся, PR не создавался.
+GitHub credentials используются через GCM только в памяти, не печатаются/не записываются.
+Служебные API scripts storage/github-action.py: status, jobs RUN_ID, logs JOB_ID, validation.
+
+Первый Mac run 41070305678: native dependencies/platform tests/build/native GUI/component
+прошли ОБЕ архитектуры; upload-artifact отказал из-за полной GitHub Artifact quota.
+Mac workflow переведён на private draft release macos-ci-RUN_ID для components/reports,
+с последующей universal PKG, install-check на arm64/Intel и финальной публикацией.
+Никакие прежние cloud artifacts не удалялись. Permissions write только native release jobs;
+workflow не исполняется на PR. Повторный **run 41072213180** на 7f6b2f9 ещё работает:
+prepare + arm64 build/upload прошли, Intel и universal/installer-check/publish нужно дождаться.
+URL: https://github.com/VadimSokolovGit/forma-converter/actions/runs/41072213180.
+
+Windows CI сначала отказал до тестов в prepare_calibre: ZIP upstream имеет внешний
+Calibre Portable/ перед Calibre/. Исправлена ограниченная нормализация пути с защитой
+от выхода из собственного engine-каталога. 3 regression-теста прошли; настоящий
+SHA256-проверенный upstream EXE 218296072 байт декодирован и извлечён в новую temporary:
+1357 файлов, ebook-convert.exe присутствует, временная папка удалена контекстом.
+Audit ZIP storage/build/calibre-audit.zip. pefile импортируется только при Windows prepare,
+чтобы pure extraction tests не требовали Windows dependency на Mac. Общий Ruff и AST
+test-msi.ps1 прошли. Обоим workflows добавлен concurrency по workflow/ref.
+После 9ac73bc свежий Windows CI запущен автоматически; статус ещё прочитать (validation).
+YAML обоих workflows и зависимости jobs проверены PyYAML6.0.3 из storage/validation-tools.
+
+Промежуточный план продолжения (впоследствии выполнен; см. итог выше):
+1. Дождаться session65991, сохранить lifecycle итог. Не запускать второй installer lifecycle.
+2. После завершения lifecycle обновить bundled DESKTOP/MSI-INSTALLER docs (source уже 1.2.24),
+   заново stage release MSI: build-msi.ps1 -StageOnly, проверить metadata/shell/hash.
+   При изменении bundled docs заново package_desktop.py для согласованного portable ZIP.
+3. Дождаться Mac run41072213180 до universal/install-check/publish; исправлять реальные
+   ошибки, не объявлять пропуски успешными. Прочитать свежий Windows CI по branch.
+4. Проверенный release MSI опубликовать: сначала сохранить прежний public1.2.23 в
+   storage/installer-baseline, затем переместить staged1.2.24 в ../Установщик и finalize.
+   Публичный файл должен остаться один. Не устанавливать обычный MSI в пользовательскую систему.
+5. Обновить README/release verification и план фактическими результатами/ограничениями,
+   сохранить все изменения; после всех14 отключить automation forma и сообщить структуру.
+Прогресс всё ещё **13/14 = 92,86%**, последним сообщён порог **90%**.
 
 ## Этап 13 — завершён
 

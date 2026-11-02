@@ -29,6 +29,8 @@ datas, binaries = collect_delvewheel_libs_directory('tesserocr', datas=datas, bi
 datas += collect_data_files('pythonnet')
 binaries += collect_dynamic_libs('pythonnet')
 hiddenimports += collect_submodules('PIL')
+hiddenimports += collect_submodules('app')
+hiddenimports += collect_submodules('forma_desktop')
 hiddenimports += collect_submodules('domain')
 hiddenimports += collect_submodules('infrastructure')
 hiddenimports += collect_submodules('services')

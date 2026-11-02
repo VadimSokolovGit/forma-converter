@@ -27,6 +27,8 @@ for package in ('webview', 'imageio_ffmpeg', 'pillow_heif', 'pypdfium2_raw', 'pd
     binaries += package_binaries
     imports += package_imports
 imports += collect_submodules('PIL')
+imports += collect_submodules('app')
+imports += collect_submodules('forma_desktop')
 imports += collect_submodules('domain')
 imports += collect_submodules('infrastructure')
 imports += collect_submodules('services')

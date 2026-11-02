@@ -66,15 +66,19 @@ const assert = require('node:assert/strict');
     await page.locator('#scan-apply').click();
     await page.locator('#scan-apply').waitFor({state:'hidden'});
     await page.locator('#image-editor-undo').click();
-    await page.waitForFunction(() => document.querySelector('#image-editor-undo').disabled);
+    // Undo is disabled during asynchronous restore as well as at history start.
+    // Redo becomes enabled only after the original bitmap has finished loading.
+    await page.waitForFunction(() => document.querySelector('#image-editor-undo').disabled && !document.querySelector('#image-editor-redo').disabled);
     assert.equal(await imageData(), original);
     await page.locator('#image-editor-redo').click();
     await page.waitForFunction(() => !document.querySelector('#image-editor-undo').disabled);
     assert.equal(await imageData(), processed);
     await page.locator('[data-editor-index="1"]').click();
     await page.waitForFunction(() => document.querySelector('#image-editor-canvas').width === 96);
+    await page.waitForFunction(() => !document.querySelector('#image-editor [data-edit-tool="crop"]').disabled);
     await page.locator('[data-editor-index="0"]').click();
     await page.waitForFunction(() => document.querySelector('#image-editor-canvas').width > 100);
+    await page.waitForFunction(() => !document.querySelector('#image-editor [data-edit-tool="crop"]').disabled);
     assert.equal(await imageData(), processed);
     await page.locator('#image-editor-apply').click();
     await page.waitForFunction(() => !document.querySelector('#image-editor').open);

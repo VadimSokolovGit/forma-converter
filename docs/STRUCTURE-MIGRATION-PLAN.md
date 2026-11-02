@@ -829,3 +829,24 @@ structure-native workflow на push этой ветки: arm64/Intel, universal 
 Следующий шаг: validate workflow, snapshot commit без изменения пользовательского
 index/branch, обычный fast-forward push; затем Windows frozen проверки/MSI TestMode
 и мониторинг native CI. Этап пока не завершён, прогресс остаётся 8/9.
+
+
+Продолжение этапа 9: Windows исходная сборка завершена, portable ZIP 588258016 bytes.
+Первый frozen smoke_reliability не прошёл: отсутствовал legacy app.input_progress.
+Failed log/results сохранены отдельно. В оба spec добавлен collect_submodules для
+всех app/forma_desktop. Исправленный Windows bundle пересобирается без повторной
+упаковки ZIP до проверки: exec session61291, windows-rebuild.log.
+Восемь sequential frozen checks подготовлены в storage/run-stage9-frozen.py;
+изоляция автосохранения — storage/run-frozen-isolated.py, profiles/results только
+в storage. Прежние docs/reports скопированы в before-reports при первом smoke-run.
+
+Первый native CI 41439719787 (797ddaa) упал на Apple Silicon: старый sys.path tools
+в macOS spec затенял PyPI packaging папкой tools/packaging. Убрана вставка tools,
+добавлен root/canonical mac_info import; новый regression test прошёл (3 tools cases).
+CI commit6119376 затем дополнен legacy package inclusion; актуальный commit
+357dca1b9edfe8ff9583ac7657a9a6f36d1ba9ca отправлен fast-forward в разрешённую ветку.
+Актуальные runs: native 41440851004, Windows checks 41440851001. Предыдущие попытки
+не считать успешными; новый native workflow не публикует и не заменяет старый PKG.
+Пользовательские index и branch не менялись: commits создавались отдельным GIT_INDEX_FILE
+и commit-tree. После Windows rebuild — frozen проверки, StageOnly MSI/TestMode
+lifecycle, финальный all-run и native CI monitoring. Этап остаётся 8/9.

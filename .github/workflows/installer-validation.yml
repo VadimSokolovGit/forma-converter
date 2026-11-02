@@ -39,7 +39,7 @@ jobs:
           }
       - name: Install, convert, upgrade, uninstall in the disposable runner
         shell: pwsh
-        run: ./tools/test-installer.ps1 -DisposableWindows -Installer packages/current.msi -Baseline packages/baseline.exe -ReportDirectory reports
+        run: ./tests/installer/test-installer.ps1 -DisposableWindows -Installer packages/current.msi -Baseline packages/baseline.exe -ReportDirectory reports
       - name: Preserve logs and results
         if: always()
         uses: actions/upload-artifact@v4

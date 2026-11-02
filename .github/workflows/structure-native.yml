@@ -1,0 +1,135 @@
+name: Verify structural refactor native macOS
+on:
+  workflow_dispatch:
+  push:
+    branches: ['refactor/forma-1.2.24']
+concurrency:
+  group: forma-structure-native-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create private draft for CI packages and reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "structure-ci-${{ github.run_id }}" --draft --target "$GITHUB_SHA" --title "Forma structure native CI ${{ github.run_id }}" --notes 'Native components and test evidence for the universal installer.'
+  macos:
+    needs: prepare
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare native Python environment
+        shell: bash
+        run: |
+          python -m venv .venv
+          python tools/build/sync_dependencies.py --check
+          .venv/bin/python -m pip install --require-hashes --only-binary=rawpy -r requirements/requirements-macos-${{ matrix.arch }}-lock.txt
+          .venv/bin/python -m pip check
+          mkdir -p storage/macos-tests
+          .venv/bin/python -m pip freeze > storage/macos-tests/requirements-resolved.txt
+      - name: Check platform integration
+        shell: bash
+        run: |
+          .venv/bin/python -m pytest tests/integration/test_macos.py tests/integration/test_photo_settings.py -c src/backend/pyproject.toml -q
+      - name: Build and verify native application and Installer component
+        shell: bash
+        run: bash tools/build/build-macos.sh
+      - name: Save native component in draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "structure-ci-${{ github.run_id }}" release/installers/macos/*.pkg --clobber
+      - name: Save native test evidence
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -d storage/macos-tests ]; then
+            ditto -c -k storage/macos-tests "$RUNNER_TEMP/checks-${{ matrix.arch }}.zip"
+            gh release upload "structure-ci-${{ github.run_id }}" "$RUNNER_TEMP/checks-${{ matrix.arch }}.zip" --clobber
+          fi
+  universal:
+    permissions:
+      contents: write
+    needs: macos
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download verified native components
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python tools/build/project_metadata.py)
+          gh release download "structure-ci-${{ github.run_id }}" --pattern "Forma-$version-*.pkg" --dir storage/macos-components
+      - name: Build single universal PKG
+        shell: bash
+        run: |
+          python tools/packaging/package_macos.py universal --components storage/macos-components --output release/installers/macos
+      - name: Save universal installer candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "structure-ci-${{ github.run_id }}" release/installers/macos/*.pkg --clobber
+  verify-installer:
+    permissions:
+      contents: write
+    needs: universal
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download universal installer candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "structure-ci-${{ github.run_id }}" --pattern 'Forma-Setup-*-macOS.pkg' --dir packages
+      - name: Install test dependencies
+        shell: bash
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=rawpy -r requirements/requirements-macos-${{ matrix.arch }}-lock.txt
+          mkdir -p storage/macos-tests
+      - name: Verify automatic CPU selection, install and launch
+        shell: bash
+        run: .venv/bin/python tests/installer/macos/test_macos_installer.py packages/*.pkg
+      - name: Save installed application checks
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -d storage/macos-tests ]; then
+            ditto -c -k storage/macos-tests "$RUNNER_TEMP/installer-checks-${{ matrix.arch }}.zip"
+            gh release upload "structure-ci-${{ github.run_id }}" "$RUNNER_TEMP/installer-checks-${{ matrix.arch }}.zip" --clobber
+          fi

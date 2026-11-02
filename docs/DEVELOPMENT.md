@@ -20,10 +20,10 @@ Node.js 22 для тестов, движки из tools/setup/prepare. Уста�
 
 ## Расширение конвейера
 
-Новый формат регистрируется в app/formats.py и обработчике converters. Используйте
+Новый формат регистрируется в domain/formats.py и обработчике infrastructure/engines/converters. Используйте
 существующие движки, общие правила пути/ресурсов, прогресс, отмену и ограничение
 времени; тяжёлую работу не выполняйте в HTTP event loop. Проверьте источник и целевой
-формат через общий job_preparation, сохраняя отдельные ограничения HTTP и локальных файлов.
+формат через services.job_preparation.PreparationService, сохраняя отдельные ограничения HTTP и локальных файлов.
 Обновите обнаружение доступности движка, лицензии/ресурсы и PyInstaller hooks обеих платформ.
 
 Новая настройка относится к семейству UserSettings и плоскому адаптеру Options.
@@ -31,13 +31,16 @@ Node.js 22 для тестов, движки из tools/setup/prepare. Уста�
 исходного файла связываются по ID, а не по позиции в массиве. Не меняйте пользовательские
 параметры в сохранённой истории при повторе, отмене или перестановке.
 
-HTTP handlers используют зависимости app/api и существующий формат ответов.
+HTTP handlers используют зависимости api и существующий формат ответов.
 Desktop bridge проверяет локальные пути и возвращает совместимые ok/value/error ответы.
-Общая бизнес-проверка не должна импортировать app.main или pywebview.
+Общие сценарии живут в services, чистые правила — в domain. Services не импортируют
+app, infrastructure, bootstrap, HTTP или desktop; IO и движки передаются через ports.
+Конкретные зависимости собираются в bootstrap.py.
+HTTP/native factory и launchers: [API-DESKTOP.md](API-DESKTOP.md). Подробнее: [SERVICES.md](SERVICES.md).
 
 ## UI и локализация
 
-Создавайте контроллер внутри features, передавайте зависимости явно, возвращайте
+Создавайте контроллер внутри src/frontend/features, передавайте зависимости явно, возвращайте
 освобождение ресурсов через shared/lifecycle scope. Импорт должен оставаться безопасным
 без DOM. Опрос задания выполняется через общий job-watcher; previews сохраняют защиту
 от запоздалых ответов. Не создавайте второй набор timers при повторном startApp.
@@ -46,11 +49,13 @@ Desktop bridge проверяет локальные пути и возвращ�
 стабильный code/parameters и сохраняйте старый текстовый fallback; обновляйте decoder
 server-errors.js. Не определяйте язык/категорию ошибки по словам и не переводите имена
 файлов или пользовательские подписи. Проверьте смену языка при открытом редакторе.
-Стили добавляйте в соответствующий components/*.css с переменными tokens.css.
+Shared не импортирует features. Общие RU/EN каталоги находятся в shared/i18n.
+Стили добавляйте в shared/styles/components/*.css с переменными shared/styles/tokens.css.
+Entrypoints app.js/theme.js/docs.js находятся в корне frontend; см. [структуру](FRONTEND-STRUCTURE.md).
 
 ## Релиз и данные
 
-Изменение версии выполняется только в app/VERSION. Обновление зависимостей — в
+Изменение версии выполняется только в infrastructure/VERSION. Обновление зависимостей — в
 pyproject с последующей генерацией locks и чистой установкой. Windows строится из
 deploy/desktop/Forma.spec и deploy/msi; macOS — нативно из deploy/macos/Forma.spec.
 Не смешивайте Windows DLL с Mac или DLL Python Calibre с основным приложением.
@@ -60,3 +65,11 @@ deploy/desktop/Forma.spec и deploy/msi; macOS — нативно из deploy/ma
 Не удаляйте оригиналы. Для временных результатов используйте leases/TemporaryFiles,
 а не произвольные каталоги, и проверяйте очистку при активном чтении и перезапуске.
 Файлы/скрипты с прежними CLI-путями сохраняются, пока не проверены все ссылки/импорты.
+
+Добавляйте Python/Node unit contracts в tests/unit, API/IO — в tests/integration,
+общие генераторы — в tests/fixtures. CLI готовых сборок и установщиков не должны
+попадать в автоматический pytest collection; см. [TEST-STRUCTURE.md](TEST-STRUCTURE.md).
+
+Инструменты сборки/упаковки/диагностики добавляйте в соответствующий tools/build,
+packaging или diagnostics; стабильные пользовательские команды сохраняйте через
+короткие delegates. [Контракты путей](TOOLS-STRUCTURE.md).

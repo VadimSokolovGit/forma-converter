@@ -39,17 +39,21 @@ desktop = ["pywebview==6.2.1", "pyinstaller==6.22.3"]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+py-modules = ["bootstrap"]
+
 [tool.setuptools.packages.find]
-include = ["app*", "forma_desktop*"]
+include = ["app*", "forma_desktop*", "domain*", "infrastructure*", "services*", "api*", "desktop*"]
 
 [tool.setuptools.dynamic]
-version = {file = "app/VERSION"}
+version = {file = "infrastructure/VERSION"}
 
 [tool.setuptools.package-data]
-app = ["VERSION"]
+infrastructure = ["VERSION"]
 
 [tool.pytest.ini_options]
 testpaths = ["../../tests"]
+norecursedirs = [".*", "build", "dist", "node_modules", "storage", "tools", "*.egg-info"]
 pythonpath = ["."]
 cache_dir = "../../storage/cache/pytest"
 markers = ["unit: isolated contracts and models", "integration: API, files, engines and platform integration"]

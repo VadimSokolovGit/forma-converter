@@ -1,12 +1,2 @@
-const {startServer, serverReady, stopServer, launchBrowser} = require('./ui-test-runtime.cjs');
-const path=require('node:path');
-(async()=>{const server = startServer();let browser;server.stderr.on('data',d=>process.stderr.write(d));try{
-const [line]=await serverReady(server);const ready=JSON.parse(line);browser=await launchBrowser();const page=await browser.newPage({viewport:{width:1400,height:1000},colorScheme:'dark'});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(ready.url);
-await page.locator('#file-input').setInputFiles(path.join(ready.fixtures,'photo.png'));await page.waitForFunction(()=>!document.querySelector('#convert-button').disabled);
-await page.locator('#task-preset').selectOption('photo');await page.locator('#advanced-options > summary').click();if(!await page.locator('#photo-control').isVisible())throw Error('Missing photo controls');
-await page.locator('#color-profile').selectOption('srgb');await page.locator('#photo-metadata').selectOption('remove');await page.locator('#photo-background').evaluate(el=>{el.value='#224466';el.dispatchEvent(new Event('change',{bubbles:true}));});
-if(!await page.locator('#settings-summary').textContent().then(t=>t.includes('sRGB')&&t.includes('без EXIF')))throw Error('Missing summary');
-await page.locator('#save-preset').click();await page.locator('#preset-name').fill('Photo sRGB');await page.locator('#confirm-preset').click();await page.waitForFunction(async()=>{const p=await(await fetch('/api/presets')).json();return p.some(p=>p.name==='Photo sRGB'&&p.options.color_profile==='srgb'&&p.options.photo_metadata==='remove'&&p.options.photo_background==='#224466');});
-const sent=page.waitForResponse(r=>r.url().endsWith('/api/jobs')&&r.request().method()==='POST');await page.locator('#convert-button').click();const response=await sent;const submitted=await response.json();if(submitted.options.photo_background!=='#224466'||submitted.options.color_profile!=='srgb'||submitted.options.photo_metadata!=='remove')throw Error('Options not transmitted');await page.waitForFunction(()=>document.querySelector('#active-job').textContent.includes('Готово'),{},{timeout:30000});
-await page.screenshot({path:'storage/ui-tests/photo-settings.png',fullPage:true});if(errors.length)throw Error(errors.join('\n'));console.log('Photo UI passed: controls, sRGB/EXIF summary, saved preset, transmitted background and real conversion');
-}finally{if(browser)await browser.close();await stopServer(server);}})().catch(e=>{console.error(e);process.exitCode=1});
+/** Compatibility entrypoint; canonical implementation lives under tests. */
+module.exports = require('../tests/browser/test-photo-ui.cjs');

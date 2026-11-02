@@ -1,1 +1,1 @@
-"""Десктопная оболочка. Конвертеры остаются в пакете app."""
+"""Compatibility package; implementations live in desktop."""

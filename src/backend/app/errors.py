@@ -1,17 +1,9 @@
-class ConversionError(Exception):
-    """Ожидаемая ошибка с сообщением, которое можно показать пользователю."""
+"""Legacy request errors; domain exceptions carry no HTTP status."""
 
-    def __init__(self, *args, code: str | None = None, parameters: dict | None = None):
-        super().__init__(*args)
-        self.code = code
-        self.parameters = dict(parameters or {})
-
-    @property
-    def error_info(self) -> dict | None:
-        """Additive transport metadata; legacy str/args remain unchanged."""
-        if self.code is None:
-            return None
-        return {"code": self.code, "parameters": dict(self.parameters)}
+from domain.errors import ConversionError as ConversionError
+from domain.errors import RuleError
+from services.errors import PreparationError as ServicePreparationError
+from services.errors import RejectionReason
 
 
 class PreparationError(ConversionError):
@@ -20,3 +12,14 @@ class PreparationError(ConversionError):
     def __init__(self, message: str, status_code: int = 400, *, code=None, parameters=None):
         super().__init__(message, code=code, parameters=parameters)
         self.status_code = status_code
+
+
+def preparation_from_rule(error: RuleError) -> PreparationError:
+    status = 429 if error.code == "compression_total_minimum" else 400
+    return PreparationError(str(error), status, code=error.code, parameters=error.parameters)
+
+
+def preparation_from_service(error: ServicePreparationError) -> PreparationError:
+    status = {RejectionReason.INVALID: 400, RejectionReason.RESOURCE_LIMIT: 429,
+              RejectionReason.ENGINE_MISSING: 503}[error.reason]
+    return PreparationError(str(error), status, code=error.code, parameters=error.parameters)

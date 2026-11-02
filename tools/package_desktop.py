@@ -1,15 +1,13 @@
-"""Упаковывает portable-папку, открывая файлы только для чтения."""
+"""Compatibility command; canonical implementation lives in organized tools."""
 
-import zipfile
+import importlib
+import runpy
+import sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
-folder = root / "release" / "desktop" / "Forma"
-archive = root / "release" / "Forma-Windows-x64.zip"
-temporary = archive.with_suffix(".zip.tmp")
-with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
-    for path in sorted(folder.rglob("*")):
-        if path.is_file():
-            bundle.write(path, path.relative_to(folder.parent))
-temporary.replace(archive)
-print(f"Archive ready: {archive.name} ({archive.stat().st_size} bytes)")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+if __name__ == "__main__":
+    runpy.run_path(str(ROOT / "tools/packaging/package_desktop.py"), run_name="__main__")
+else:
+    sys.modules[__name__] = importlib.import_module("tools.packaging.package_desktop")

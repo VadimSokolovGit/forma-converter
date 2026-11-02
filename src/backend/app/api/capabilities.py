@@ -1,19 +1,6 @@
-"""HTTP routes: capabilities."""
+"""Compatibility alias; implementation lives in api.capabilities."""
 
-from fastapi import APIRouter
-from fastapi.responses import FileResponse
+import importlib
+import sys
 
-from app import config
-from app.formats import catalog
-
-router = APIRouter()
-
-
-@router.get("/api/formats")
-def formats():
-    return catalog()
-
-
-@router.get("/docs", include_in_schema=False)
-def api_docs():
-    return FileResponse(config.FRONTEND_DIR / "api.html")
+sys.modules[__name__] = importlib.import_module("api.capabilities")

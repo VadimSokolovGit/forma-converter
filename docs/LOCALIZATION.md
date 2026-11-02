@@ -7,8 +7,8 @@ MutationObserver, TreeWalker, поиск русских фраз/regex и prefer
 
 ## Форматирование и жизненный цикл
 
-`src/frontend/js/shared/i18n.js` импортируется без DOM/хранилища. `t(key, parameters,
-language?)` форматирует текст по ru-messages.js/en-messages.js и Intl.PluralRules;
+`src/frontend/shared/i18n.js` импортируется без DOM/хранилища. `t(key, parameters,
+language?)` форматирует текст по shared/i18n/ru-messages.js и en-messages.js и Intl.PluralRules;
 неизвестный ключ или отсутствующий обязательный параметр вызывает ошибку контракта.
 `t('picker.count', {count:2})` выбирает форму числа. Текст не интерпретируется как HTML.
 Параметр Error форматируется через errorText; это сохраняет вложенную идентичность

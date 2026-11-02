@@ -5,29 +5,41 @@
 ├── src/
 │   ├── backend/
 │   │   ├── run.py                 запуск веб-сервера
-│   │   ├── desktop.py             desktop и режимы worker
+│   │   ├── desktop.py             совместимый native script launcher
 │   │   ├── pyproject.toml         зависимости и конфигурация Python
-│   │   ├── app/
-│   │   │   ├── api/               HTTP-маршруты и адаптеры ошибок
-│   │   │   ├── converters/        обработчики форматов и движков
-│   │   │   ├── jobs.py            фасад компонентов очереди
-│   │   │   ├── job_*.py           история, scheduler, execution, downloads, статусы
-│   │   │   ├── settings.py        семейства параметров и старый Options
-│   │   │   ├── input_files.py     постоянные ID и параметры файлов
-│   │   │   ├── execution_plan.py  производные бюджеты выполнения
-│   │   │   ├── temporary_files.py leases и безопасная очистка
+│   │   ├── domain/                канонические модели, настройки, статусы, чистые правила
+│   │   ├── infrastructure/        движки, процессы, workers, редакторы и хранение
+│   │   │   ├── engines/           capabilities, конвертеры, OCR и архивы
+│   │   │   ├── processes/         runner, scheduler, execution, ресурсы и timeout
+│   │   │   ├── storage/           история, профили, downloads и temporary leases
+│   │   │   ├── workers/           канонические изолированные entrypoints
 │   │   │   └── VERSION            единственная версия приложения
-│   │   ├── forma_desktop/         мост, окно, локальные файлы, shell/Finder
+│   │   ├── services/               задания, подготовка, прогресс, профили, редакторы и архивы
+│   │   │   └── ports.py            контракты IO/clock/engine/repository/cancellation
+│   │   ├── bootstrap.py            создание и связывание concrete dependencies
+│   │   ├── api/                    HTTP routes, factory и web launcher
+│   │   ├── desktop/                окно, bridge, loopback, shell/Finder и launcher
+│   │   ├── app/
+│   │   │   ├── api/               совместимые aliases канонического api
+│   │   │   ├── converters/        совместимые aliases infrastructure engines
+│   │   │   ├── jobs.py            alias composition-root конструктора JobStore
+│   │   │   ├── job_*.py           совместимые adapters/aliases services и infrastructure
+│   │   │   ├── settings.py        совместимый экспорт domain.settings
+│   │   │   ├── input_files.py     совместимый экспорт domain.input_files
+│   │   │   ├── execution_plan.py  совместимый экспорт domain.execution_plan
+│   │   │   └── temporary_files.py совместимый alias storage adapter
+│   │   ├── forma_desktop/         совместимые aliases канонического desktop
 │   │   └── resources/             лицензии, OCR-модели, исходники движков
 │   └── frontend/
 │       ├── index.html             общий интерфейс веба и десктопа
-│       ├── js/app.js              явная сборка контроллеров
-│       ├── js/features/           функции приложения
-│       ├── js/shared/             общие сервисы и UI
-│       ├── styles/                tokens.css, app.css, components/
+│       ├── app.js                 явная сборка контроллеров
+│       ├── theme.js, docs.js      ранняя тема и Swagger
+│       ├── features/           функции приложения
+│       ├── shared/             общие сервисы и UI
+│       ├── shared/styles/         tokens.css, app.css, components/
 │       └── assets/                изображения, значки и шрифты
-├── tests/                         pytest и Node unit/integration контракты
-├── tools/                         команды разработки, проверок, сборки и диагностики
+├── tests/                         unit, integration/frozen, browser/support, installer, fixtures
+├── tools/                         build/, packaging/, diagnostics/ и стабильные commands
 ├── config/                        каталог тестов, Playwright lock, версии внешних toolchains
 ├── requirements/                  производные pip-входы и платформенные locks
 ├── deploy/                        Windows/macOS spec, MSI и legacy installer описание
@@ -62,21 +74,30 @@ job-watcher, lifecycle, i18n/server-errors, input-progress, shell-intake и UI-�
 CSS-компоненты: base, controls, converter, files, jobs, compression, archives, images,
 pdf, dialogs, settings, shell. Их переменные определены в tokens.css.
 
+Прикладные сценарии: [SERVICES.md](SERVICES.md). Legacy constructors живут в bootstrap,
+чистые services получают ports без создания конкретных зависимостей.
+
 ## Где вносить изменение
 
 | Изменение | Основные точки |
 | --- | --- |
-| Новый HTTP endpoint | app/api/<функция>.py; router регистрируется в main.py |
-| Новое направление | app/formats.py, converters/<семейство>.py, доступность движка |
-| Новая пользовательская настройка | settings.py, совместимость Options, профиль, feature UI |
-| Индивидуальная настройка файла | input_files.py и shared/file-settings.js; ID сохраняется при reorder/retry |
-| Производный лимит | execution_plan.py и планировщик; не сохранять как пользовательский параметр |
-| Новый desktop вызов | forma_desktop/bridge.py + inputs/results и shared/desktop.js |
+| Новый HTTP endpoint | api/<функция>.py; router регистрируется в api/main.py |
+| Новое направление | domain/formats.py, infrastructure/engines/converters/, capabilities.py |
+| Новая пользовательская настройка | domain/settings.py, совместимость Options, профиль, feature UI |
+| Индивидуальная настройка файла | domain/input_files.py и shared/file-settings.js; ID сохраняется при reorder/retry |
+| Производный лимит | domain/execution_plan.py и планировщик; не сохранять как пользовательский параметр |
+| Новый desktop вызов | desktop/bridge.py + inputs/results и shared/desktop.js |
 | Ошибка/перевод | backend code/parameters + server-errors.js + RU/EN каталоги |
-| Очередь/отмена | job_status/scheduler/execution; проверить восстановление и гонки |
+| Очередь/отмена | services/jobs.py, job_execution.py; domain/job_status.py и infrastructure/processes/job_scheduler.py; проверить восстановление и гонки |
 | Временный файл | TemporaryFiles/workspace lease, проверка освобождения и повторного запуска |
-| Зависимость/версия | pyproject.toml / app/VERSION; см. DEPENDENCIES.md |
+| Зависимость/версия | pyproject.toml / infrastructure/VERSION; см. DEPENDENCIES.md |
 | Проверка/CI | tools/test.py, config/test-suites.json, tests и workflows |
 
 Подробные правила расширения: [DEVELOPMENT.md](DEVELOPMENT.md).
 Каталог команд по назначению: [tools/README.md](../tools/README.md).
+
+HTTP/native: [API-DESKTOP.md](API-DESKTOP.md).
+
+Физическая организация проверок: [TEST-STRUCTURE.md](TEST-STRUCTURE.md).
+
+Канонические инструменты и compatibility delegates: [TOOLS-STRUCTURE.md](TOOLS-STRUCTURE.md).

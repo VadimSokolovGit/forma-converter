@@ -44,7 +44,7 @@ Developer ID, подпись вложенных движков и нотариа
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements/requirements-macos.txt
-bash tools/build-macos.sh
+bash tools/build/build-macos.sh
 ```
 
 Данные, история и журналы: `~/Library/Application Support/Forma`.
@@ -60,8 +60,8 @@ Calibre закреплён по версии и SHA-256 в `config/macos-engines
 
 ## Сборка общего PKG
 
-`tools/build-macos.sh` создаёт нативный компонент PKG на каждой архитектуре.
-`tools/package_macos.py universal` объединяет два компонента в один файл.
+`tools/build/build-macos.sh` создаёт нативный компонент PKG на каждой архитектуре.
+`tools/packaging/package_macos.py universal` объединяет два компонента в один файл.
 Distribution XML выбирает только подходящую архитектуру, проверяет macOS 15+
 и просит закрыть работающую Forma. Установщик не запускает загружаемые скрипты.
 

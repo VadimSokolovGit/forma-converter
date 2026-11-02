@@ -10,7 +10,8 @@ from PyInstaller.utils.hooks import collect_all, collect_submodules
 root = Path(SPECPATH).resolve().parents[1]
 import sys
 sys.path.insert(0, str(root / 'src/backend'))
-sys.path.insert(0, str(root / 'tools'))
+sys.path.insert(0, str(root))
+from tools.packaging.shell_integrations import mac_info
 version = (root / 'src/backend/infrastructure/VERSION').read_text('utf-8').strip()
 datas = [(str(root / 'src/frontend'), 'frontend'),
          (str(root / 'src/backend/resources'), 'resources')]
@@ -56,6 +57,6 @@ app = BUNDLE(collection, name='Forma.app',
     icon=str(root / 'storage/build/macos/Forma.icns'),
     bundle_identifier='local.forma.converter', version=version,
     codesign_identity=identity,
-    info_plist={**__import__('shell_integrations').mac_info(), 'CFBundleDisplayName': 'Forma', 'CFBundleShortVersionString': version,
+    info_plist={**mac_info(), 'CFBundleDisplayName': 'Forma', 'CFBundleShortVersionString': version,
                 'LSMinimumSystemVersion': '15.0', 'NSHighResolutionCapable': True,
                 'NSPrincipalClass': 'NSApplication'})

@@ -41,3 +41,25 @@ def test_old_and_canonical_metadata_and_packaging_help_work_outside_project(tmp_
         )
         assert result.returncode == 0, (file, result.stdout, result.stderr)
         assert expected in result.stdout
+
+
+
+def test_macos_spec_bootstrap_does_not_shadow_third_party_packaging():
+    import ast
+
+    source = (ROOT / "deploy/macos/Forma.spec").read_text("utf-8")
+    tree = ast.parse(source)
+    inserts = [node for node in tree.body if isinstance(node, ast.Expr)
+               and isinstance(node.value, ast.Call)
+               and ast.unparse(node.value.func) == "sys.path.insert"]
+    setup = "\n".join(ast.unparse(node) for node in inserts)
+    script = (
+        "import sys;from pathlib import Path;root=Path(sys.argv[1])\n" + setup
+        + "\nimport packaging.requirements\n"
+        + "assert not Path(packaging.__file__).is_relative_to(root/'tools')\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-I", "-X", "utf8", "-c", script, str(ROOT)],
+        capture_output=True, text=True, encoding="utf-8", timeout=20,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

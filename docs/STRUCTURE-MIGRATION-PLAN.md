@@ -1,12 +1,12 @@
 # Переход к целевой структуре Forma
 
-Это новый план из 9 этапов. Он не меняет результаты прежнего функционального
-рефакторинга из [REFACTOR-PLAN.md](REFACTOR-PLAN.md) и не означает, что новая
-структура уже реализована. Этапы 1–8 завершены и проверены: **8 из 9 (88,9%)**.
-Дата: 2 ноября 2026. Следующий незавершённый этап — 9 (Итоговые проверки и native сборки).
+План структурной миграции из 9 этапов завершён и проверен: **9 из 9 (100%)**.
+Результаты прежнего функционального рефакторинга из [REFACTOR-PLAN.md](REFACTOR-PLAN.md)
+сохранены. Начало: 2 ноября 2026; завершение: 3 ноября 2026.
+Итог: [VERIFICATION-STRUCTURE-1.2.24.md](VERIFICATION-STRUCTURE-1.2.24.md).
 
 Исходный commit: `1adfe3033efd7ffe622cf2021bc898ea50fe8c64`, версия приложения 1.2.24.
-Файлы приложения, тестов, инструментов и сборок на этапе 1 не перемещаются.
+На этапе 1 файлы приложения, тестов, инструментов и сборок не перемещались.
 
 ## Целевая структура
 
@@ -204,7 +204,7 @@ discovery и frozen build. Переходные импорты перечисл�
   discovery и fixtures разделены; прежние test IDs/сценарии учтены без потерь.
 - [x] **8. Tools/docs/CI.** Скрипты в build/packaging/diagnostics, старые пользовательские
   команды работают; ссылки, workflow и spec согласованы с реальным деревом.
-- [ ] **9. Итог.** Проверены разрешённые зависимости и динамические entrypoints,
+- [x] **9. Итог.** Проверены разрешённые зависимости и динамические entrypoints,
   source/browser тесты и новые Windows/macOS сборки, доступный installer lifecycle,
   история/профили/результаты; ограничения перечислены, карта проекта актуальна.
 
@@ -812,7 +812,7 @@ warning сохраняется. Resource/engine downloads, archive creation, р�
 В текущем поручении этап 9 не начинался. Автоматизация не создавалась.
 
 
-## Этап 9 — текущая работа
+## Этап 9 — журнал работы (исторические checkpoints)
 
 Снимок этапа 8: storage/architecture-stage9/before.zip и before-sha256.json;
 canonical tools/build включён. Старые release/desktop и portable ZIP скопированы
@@ -850,3 +850,95 @@ CI commit6119376 затем дополнен legacy package inclusion; акту�
 Пользовательские index и branch не менялись: commits создавались отдельным GIT_INDEX_FILE
 и commit-tree. После Windows rebuild — frozen проверки, StageOnly MSI/TestMode
 lifecycle, финальный all-run и native CI monitoring. Этап остаётся 8/9.
+
+Checkpoint этапа 9: исправленный Windows EXE собран; 212 собственных модулей
+совпали с исходниками по bytecode, 69 frontend файлов — побайтово. Все 8 frozen
+smoke и 4 live API сценария прошли. Реальный WebView2 загрузил UI, canonical
+module graph и pywebview bridge; проверен RU/EN roundtrip. Profiles/results всех
+новых smoke находятся внутри storage. Native CI 41440851004 завершился успешно:
+обе архитектуры, universal PKG и установка на arm64/Intel. PKG 1416899216 bytes,
+SHA256 127166d1825b9b2d889d42e5059b151d95dde23f07026251ab28f250ba401c94,
+только private draft structure-ci-41440851004. Developer ID/notarization не выполнялись.
+
+Windows source CI 41440851001 выявил гонку ожидания в scan browser test: Undo
+disabled во время загрузки ошибочно принимался за завершённый undo. Ожидание
+теперь требует доступного Redo; проверка точных пикселей сохранена. Переключение
+файлов также ждёт завершения загрузки. Targeted test прошёл с настоящим OCR.
+Промежуточные неуспешные sandbox/readiness и hidden-button ожидания сохранены,
+не засчитаны как pass. Runtime/backend/frontend этой поправкой не менялись.
+Commit 4a98af9390a43c1dec14386a42da5f92850fa587 отправлен fast-forward;
+source CI 41444682508 и native CI 41444682590 выполняются.
+Идёт local all-run storage/test-results/runs/20261102-152619-10712.
+Далее: StageOnly MSI, изолированный TestMode lifecycle/upgrade, окончательный
+portable ZIP, итоговые hashes/отчёты. Этап пока не завершён, 8/9.
+
+Checkpoint 3 ноября: source coverage завершено: 564 Python passed, 1 Cocoa skipped,
+77 Node passed, Ruff/dependency check passed, все 16 browser suites прошли.
+Первый local all-run остановился перед Playwright из-за отсутствующего NODE_PATH;
+Python/Node из него сохранены, browser/browser-extended выполнены отдельно с
+правильным NODE_PATH. Папки runs: 20261102-152619-10712 (source),
+20261102-153223-25116 (13 browser), 20261102-153515-4172 (3 extended).
+Все 564 case IDs этапа 8 сохранены, добавлен только macOS spec guard.
+Source CI 41444682508 и все шесть jobs native CI 41444682590 завершились success.
+Обычные Windows release jobs в source CI skipped по настройке; они не объявляются
+успешной MSI-проверкой. Последний universal PKG: 1416887370 bytes, SHA256
+1c12b8f6e4871ae145fd3f42811a852814a209c9f6326c84ea418979cbcfe837;
+private draft structure-ci-41444682590, установка на arm64/Intel прошла.
+
+StageOnly release MSI создан в storage/build/msi/package-release, 800461256 bytes.
+Первая тихая попытка WiX прервана для диагностики; verbose повтор показал CAB
+smartcab и завершился exit 0. Это не дополнительный успешный build/test.
+TestMode MSI отдельным именем Forma-Test-1.2.24-structure-stage9-x64.msi собран.
+Перед запуском проверено отсутствие зарегистрированного TestMode product.
+Текущий isolated lifecycle: exec session78470, msi-lifecycle.log; новая test папка
+storage/msi-test/da3c9839, base install exit 0. Прежние reports не засчитывать:
+актуальность определяется текущими mtimes/target; старые сохранены в before-reports.
+Далее lifecycle, package/payload/shell read-only проверки, ZIP и финальные отчёты.
+Статус этапа 9 пока in progress, общий прогресс остаётся 8/9.
+
+## Этап 9 — завершён 3 ноября 2026
+
+Все предусмотренные проверки выполнены в доступном окружении; ограничения ниже
+не объявляются успешными проверками. Runtime/backend/frontend и зависимости
+сохранены относительно снимка этапа 8; исправлены сборочные spec и ожидания теста.
+Source: 564 Python passed, 1 Cocoa skipped на Windows, 77 Node passed, 16 browser
+suites passed, Ruff и dependency metadata passed. Все 564 прежних Python case IDs
+сохранены; добавлен один guard для packaging namespace в macOS spec.
+
+Исправленный Windows EXE: 212 собственных модулей/69 frontend files совпали с
+исходниками; 8 frozen suites, 4 live API suites и реальный WebView2/bridge прошли.
+StageOnly MSI собран. Все шесть TestMode lifecycle стадий прошли: base, components,
+repair, upgrade, reject-downgrade (ожидаемый 1603), remove. User sentinel сохранился;
+пользовательская установленная копия не изменилась. Payload File/MsiFileHash/Media
+таблицы release/test MSI совпали: 3615 rows/3252 hashes/6 embedded cabinets.
+Offline WebView2 hash и shell/OpenWith интеграция проверены read-only.
+Portable ZIP пересоздан из исправленного bundle: 3614 файла, все CRC проверены,
+EXE/frontend bytes совпали. Первоначальный ZIP с отсутствовавшим legacy module
+не оставлен в качестве финального результата.
+
+Финальные кандидаты (старые опубликованные установщики не заменялись):
+
+- Windows: release/installers/structure-20261103/Forma-Setup-1.2.24-x64.msi,
+  800461256 bytes, SHA256 b8ffa64233ebfcd8f7aba1d30a6eaafe09a3603f97ec7ae584e109ed9431d694.
+- Portable: release/Forma-Windows-x64.zip, 588260964 bytes; SHA256 в машинном отчёте.
+- macOS: private draft structure-ci-41444682590, universal PKG 1416887370 bytes,
+  SHA256 1c12b8f6e4871ae145fd3f42811a852814a209c9f6326c84ea418979cbcfe837.
+  Native CI 41444682590: все 6 jobs success, установка на arm64/Intel прошла,
+  platform Python suite 27 passed на каждой архитектуре. Source CI 41444682508 success.
+  Windows release jobs этого source CI skipped; они не засчитываются как MSI pass.
+
+Ограничения: Windows installer lifecycle выполнялся на текущем host в TestMode,
+без отдельной чистой VM/Sandbox. Upgrade fixture проверяет механизм обновления;
+отдельная миграция со старого релиза этим прогоном не проверялась. Windows
+Authenticode, macOS Developer ID и Apple notarization не выполнялись; macOS
+подпись ad-hoc. Прежнее Starlette/httpx warning и msilib deprecation в packaging
+diagnostics сохраняются. Публичного релиза новых кандидатов не было.
+
+Evidence: storage/architecture-stage9 и docs/reports/1.2.24; окончательные числа,
+hashes и ограничения — [architecture/final-stage9-verification.json](architecture/final-stage9-verification.json).
+Неуспешные начальные попытки и checkpoints выше сохранены как история, не как
+финальные результаты. Сборки/тесты не перекрывались локально; пользовательские
+branch/HEAD/index сохранены. Автоматизация не создавалась, прежняя forma не возобновлялась.
+
+Общий прогресс нового плана: **9/9 — 100% [██████████]**.
+Последний сообщённый порог прогресса: **100%**. Следующего незавершённого этапа нет.

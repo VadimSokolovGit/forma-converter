@@ -1,5 +1,8 @@
 # Организация tools после этапа 8
 
+Последующий этап 9 также завершён: реальные сборки и installer lifecycle описаны
+в [итоговом отчёте](VERIFICATION-STRUCTURE-1.2.24.md). Ниже сохранён объём этапа 8.
+
 Канонические инструменты находятся в tools/build, tools/packaging и
 tools/diagnostics. Перенесены 29 файлов, включая benchmark scripts/README.
 [Каталог команд](../tools/README.md) описывает назначение каждого раздела.

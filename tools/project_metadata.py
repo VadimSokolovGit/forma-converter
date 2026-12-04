@@ -1,17 +1,13 @@
-"""Read release metadata without importing the application or its dependencies."""
+"""Compatibility command; canonical implementation lives in organized tools."""
 
-import re
+import importlib
+import runpy
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def application_version():
-    value = (ROOT / "src/backend/app/VERSION").read_text("utf-8").strip()
-    if not re.fullmatch(r"\d+\.\d+\.\d+", value):
-        raise ValueError(f"Invalid Forma version: {value!r}")
-    return value
-
-
+sys.path.insert(0, str(ROOT))
 if __name__ == "__main__":
-    print(application_version())
+    runpy.run_path(str(ROOT / "tools/build/project_metadata.py"), run_name="__main__")
+else:
+    sys.modules[__name__] = importlib.import_module("tools.build.project_metadata")

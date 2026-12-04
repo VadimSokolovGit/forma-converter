@@ -86,7 +86,7 @@ def main():
 
     for group in groups:
         if group == "lint":
-            run("dependencies", [sys.executable, "tools/sync_dependencies.py", "--check"])
+            run("dependencies", [sys.executable, "tools/build/sync_dependencies.py", "--check"])
             run(
                 "lint",
                 [
@@ -111,20 +111,20 @@ def main():
                 "-q",
                 f"--junitxml={report / group / 'junit.xml'}",
             ]
-            if group != "python":
-                command += ["-m", group]
+            command += (["tests"] if group == "python" else
+                        ["tests/unit"] if group == "unit" else ["tests/integration", "tests/installer"])
             run(group, command)
         elif group == "javascript":
             node = shutil.which("node")
             if not node:
                 raise SystemExit("Node.js is required; JavaScript tests were not run")
-            run(group, [node, "--test", *map(str, sorted((ROOT / "tests").glob("*.test.mjs")))])
+            run(group, [node, "--test", *map(str, sorted((ROOT / "tests/unit").glob("*.test.mjs")))])
         else:
             node = shutil.which("node")
             if not node:
                 raise SystemExit("Node.js is required; browser tests were not run")
             for suite in SUITES[group]:
-                run(Path(suite).stem, [node, str(ROOT / "tools" / suite)], timeout=360)
+                run(Path(suite).stem, [node, str(ROOT / suite)], timeout=360)
     print(f"Passed: {len(results)} groups/suites. Artifacts: {report}")
 
 

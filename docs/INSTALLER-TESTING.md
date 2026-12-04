@@ -1,6 +1,6 @@
 # Проверка установщика в отдельной Windows
 
-`tools/test-installer.ps1` выполняет полный цикл в чистой одноразовой Windows:
+`tests/installer/test-installer.ps1` выполняет полный цикл в чистой одноразовой Windows:
 
 1. Установка базовой версии 1.2.6 или новее, проверка ярлыков и записи удаления.
 2. Запуск установленного EXE и PNG → JPEG.
@@ -22,7 +22,7 @@
 Если Windows Sandbox уже доступна, выполните из папки «Код проекта»:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-installer-sandbox.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/installer/test-installer-sandbox.ps1
 ```
 
 Сценарий создаёт `.wsb` в `storage/installer-tests/`, открывает одноразовую Windows и запускает проверку
@@ -33,7 +33,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-installer-sandbox
 
 Старый установщик 1.2.6 хранится как тестовый эталон в `storage/installer-baseline/`, а не в пользовательской
 папке установщиков. Для другого эталона передайте `-Baseline C:\path\older.exe`.
-Текущий установщик собирается обычным `tools/build-installer.ps1`.
+Текущий установщик собирается обычным `tools/packaging/build-installer.ps1`.
 
 На компьютере разработки Windows Sandbox сейчас недоступна. Локально проверены синтаксис PowerShell,
 ограничители сценария и конвертации в EXE; полный цикл в чистой VM здесь не запускался.

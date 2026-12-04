@@ -1,1 +1,1 @@
-"""HTTP adapters; application assembly remains in app.main."""
+"""Compatibility package; implementations live in api."""

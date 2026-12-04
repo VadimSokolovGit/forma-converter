@@ -1,0 +1,2215 @@
+{
+  "date": "2026-11-02",
+  "stage": 1,
+  "baseline_commit": "1adfe3033efd7ffe622cf2021bc898ea50fe8c64",
+  "application_version": "1.2.24",
+  "environment": {
+    "platform": "win32",
+    "python": "3.12.14",
+    "browser_channel": "msedge",
+    "playwright": "1.62.1"
+  },
+  "scope": "Tracked backend Python/VERSION, owned frontend JS/styles, tests and tools; generated files excluded.",
+  "summary": {
+    "dependency_metadata": "passed",
+    "ruff": "passed",
+    "python_passed": 415,
+    "python_skipped": 1,
+    "javascript_passed": 74,
+    "browser_suites_passed": 16,
+    "inventoried_files_unchanged": 303
+  },
+  "python_cases": [
+    {
+      "id": "tests.test_api.test_static_and_catalog",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_rejects_invalid_uploads",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_options_validation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_cross_origin_and_host",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_request_size_before_multipart_parsing",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_corrupted_image_is_reported_and_cleaned",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_filename_paths_and_deletion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_history_survives_restart",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_expired_jobs_and_interrupted_jobs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_orphan_upload_is_removed_on_startup",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_file_limit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_inspect_image_without_extension",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_extensionless_png_converts_to_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_inspect_unknown_content_gives_actionable_error",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_inspect_png_with_unknown_suffix",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_http_routes_and_creation_status_codes_are_preserved",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_factories_have_independent_job_services_and_shutdown",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_lifespan_releases_queue_on_exception",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_desktop_local_server_serves_assembled_api",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_failed_cleaner_does_not_prevent_queue_shutdown",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_catalog_and_selected_extraction[zip]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_catalog_and_selected_extraction[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_catalog_and_selected_extraction[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_folder_and_independent_archive_choices",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_unsafe_members_rejected_before_extraction",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_plain_gzip_single_member",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_empty_or_unknown_selection_does_not_extract_everything[selection0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_empty_or_unknown_selection_does_not_extract_everything[selection1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_backend_message_contract.test_backend_message_codes_are_declared_by_frontend",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_batch_launches_one_process_and_keeps_order",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_batch_failure_publishes_successful_outputs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_ocr_batch_restores_working_directory",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_zip_is_lazy_cached_and_preserves_duplicate_names",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_concurrent_archive_creation_protects_files_and_reuses_zip",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_failed_zip_can_be_retried_without_leaking_download_lock",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_text_zip_uses_compression",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_interrupted_zip_response_releases_download",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_comparison.test_original_survives_success_and_restart_with_provenance",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_comparison.test_arbitrary_pdf_page_and_zoom",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_comparison.test_retained_originals_share_retry_quota",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_comparison.test_original_indices_do_not_expose_arbitrary_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_archive_roundtrip[zip]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_archive_roundtrip[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_archive_roundtrip[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_archive_roundtrip[xz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_image_compression_keeps_format_and_pixels",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_pdf_compression",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_extract_rejects_traversal",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_rotation_is_not_undone_by_original_size_fallback",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_pdf_compression_preserves_selected_rotation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression_budget.test_weighted_allocation_and_both_limits",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression_budget.test_no_unnecessary_budget_for_small_originals",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression_budget.test_actual_batch_budget_survives_parallel_grouping",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression_budget.test_unreachable_total_is_not_silently_ignored",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[webp]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[gif]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[bmp]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[tiff]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[ico]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[avif]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_resize_limits_longest_side",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_merge_images_and_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[webp]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[tiff]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_without_text_reports_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_multiframe_tiff_becomes_multipage_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_csv_xlsx_json_roundtrip",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_zip_duplicate_names",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_real_docx_to_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[mp3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[wav]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[flac]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[aac]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[ogg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[m4a]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[opus]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[aiff]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[wma]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mp4]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mkv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mov]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[avi]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[webm]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[m4v]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[wmv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mpeg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mpg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[3gp]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[gif]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion_message_metadata.test_missing_worksheet_keeps_user_name_as_parameter",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion_message_metadata.test_damaged_icc_keeps_specific_failure_and_can_be_removed",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion_message_metadata.test_svg_external_resource_rejection_has_same_code_in_preview_and_conversion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_source_paths_keep_web_storage_and_assets",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_frozen_paths_use_bundled_resources_and_user_storage",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_desktop_source_can_override_storage_for_testing",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_frozen_office_worker_is_not_started_as_python_module",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_source_office_worker_keeps_module_execution",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_single_instance_guard_releases_handle",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_desktop_server_uses_free_port_and_stops",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_automatic_save_survives_job_deletion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_existing_names_and_repeated_save_do_not_overwrite",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_preferences_and_saved_files_survive_restart",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_manual_save_and_deleted_result_recovery",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_save_failure_does_not_fail_conversion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_native_bridge_only_opens_known_results",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_cannot_choose_temporary_job_folder",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_auto_save_finishes_before_job_is_done",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_save_copies_bytes_instead_of_moving",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[app.converters.media-ffmpeg-media]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[app.converters.ebooks-calibre-ebooks]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[app.converters.markup-pandoc-markup]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[private diagnostic-engine_process_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[Invalid data found-media_read_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[Stream map '0:a' matches no streams-media_audio_missing]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_process_start_and_timeout_preserve_specific_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_office_and_book_rejections_preserve_messages",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_error_keeps_legacy_args_and_copies_parameters",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_http_and_native_preserve_identical_preparation_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_native_legacy_error_shape_is_unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_failure_identity_does_not_replace_legacy_category",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_legacy_history_does_not_guess_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rendering[png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rendering[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rendering[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rejects_resources_and_bombs[<svg xmlns=\"http://www.w3.org/2000/svg\"><image href=\"file:///C:/secret.png\"/></svg>]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rejects_resources_and_bombs[<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"90000\" height=\"90000\"/>]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rejects_resources_and_bombs[<!DOCTYPE svg [<!ENTITY x SYSTEM \"file:///etc/passwd\">]><svg>&x;</svg>]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[tar]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[gz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[bz2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[xz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[../outside]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[C:/secret]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[folder/../../secret]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[file.txt:stream]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[CON.txt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_symlink_and_expansion_budget",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[html]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[epub]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[fb2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_html_sanitizes_active_content_and_remote_resources",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_extended_catalog_and_raw_failure",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_kindle_roundtrip[mobi]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_kindle_roundtrip[azw3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_epub_roundtrip_preserves_embedded_image",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[password OCR \\u0441\\u043b\\u0438\\u0448\\u043a\\u043e\\u043c \\u0431\\u043e\\u043b\\u044c\\u0448\\u043e\\u0439]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[\\u0443\\u0441\\u0442\\u0430\\u043d\\u043e\\u0432\\u0438\\u0442\\u0435 \\u0434\\u0432\\u0438\\u0436\\u043e\\u043a]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[\\u043d\\u0435\\u0442 \\u043b\\u0438\\u0441\\u0442\\u0430]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[pdf_password-password_protected]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[data_sheet_missing-sheet_missing]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[media_audio_missing-no_audio]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[data_encoding_write-encoding_error]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[worker_input_timeout-timeout]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[native_source_changed-source_changed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[media_copy_incompatible-container_incompatible]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[image_frames_limit-limit_exceeded]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[ocr_text_missing-ocr_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_exception_types_override_untrusted_diagnostic_words",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_component_action_is_the_platform_hint[win32]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_component_action_is_the_platform_hint[darwin]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_category_registry_is_disjoint",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_file_identity.test_reordered_and_removed_files_keep_settings_in_parallel",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_file_identity.test_old_history_migrates_to_stable_ids_and_keeps_file_options",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_file_identity.test_duplicate_or_incomplete_file_identity_rejected_before_reservation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_hint_metadata.test_component_hint_keeps_platform_and_installer_option[win32-hint_component_windows]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_hint_metadata.test_component_hint_keeps_platform_and_installer_option[darwin-hint_component_mac]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_hint_metadata.test_missing_ocr_admission_carries_nested_hint_and_preserves_detail",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_image_editor.test_original_resolution_and_transparency",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_image_editor.test_rejects_documents_and_corrupt_images",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_image_editor.test_native_edited_copy_is_granted_and_original_is_untouched",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_stable_eta_requires_time_and_samples_and_expires_on_stall",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_eta_hidden_for_unknown_duration_variable_speed_and_finalization",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_progress_snapshot_contains_fast_completed_and_failed_inputs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_raw_progress_clears_previous_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_real_fast_batch_preserves_every_state_size_and_timestamp",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_live_progress_identifies_running_and_waiting_and_cancel_rolls_back",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_real_parallel_callbacks_include_every_input_terminal_state",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_final_snapshot_recovers_states_when_progress_file_is_unavailable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_failed_publication_does_not_leave_ready_input",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_individual_turns_follow_batch_indices_across_parallel_lanes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_pdf_turn_preserves_vector_pages_and_original",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_pdf_render_applies_turn",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_invalid_input_turns_rejected[angles0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_invalid_input_turns_rejected[angles1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_installer_layout.test_distribution_partition_is_complete_and_disjoint",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_installer_layout.test_component_advice_points_to_single_installer",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_installer_layout.test_ocr_models_without_native_engine_are_unavailable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_repository_validates_transition_before_mutating_snapshot",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[done]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[partial]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[failed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[cancelled]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_cancellation_wins_race_with_final_publication",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_closed_scheduler_rejects_reservation_without_creating_directory",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_web_and_native_reject_same_request[../pdf-options0-400]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_web_and_native_reject_same_request[mp3-options1-400]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_web_and_native_reject_same_request[xlsx-options2-400]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_web_and_native_reject_same_request[zip-options3-429]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_missing_engine_has_same_message_and_no_job",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_filename_rules_are_transport_independent",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_file_no_copy_and_never_deleted",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_large_audio_over_http_limit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_sheet_list_and_export",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_uppercase_markup",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_modified_during_conversion_does_not_publish_results",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_extensionless_image_keeps_original_name",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_bridge_uses_dialog_grants",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_cancel_and_retry_preserve_original",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_modified_deleted_and_unknown_grants_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_disk_space_and_memory_admission",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_macos.test_mac_data_is_outside_readonly_application",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_macos.test_finder_receives_separate_path_argument",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_macos.test_mac_uses_cocoa_without_edge_runtime",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_macos.test_native_finder_service_provider",
+      "status": "skipped",
+      "reason": "Native Cocoa test requires macOS"
+    },
+    {
+      "id": "tests.test_media_modes.test_remux_preserves_encoded_video_and_all_audio_packets[mkv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_remux_preserves_encoded_video_and_all_audio_packets[mov]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_copy_rejects_incompatible_codecs_with_action",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_software_encoding_profiles[fast]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_software_encoding_profiles[balanced]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_software_encoding_profiles[quality]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_encoder_listing_is_not_enough_for_hardware_support",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_real_encode_falls_back_to_cpu_after_hardware_failure",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_failed_remux_falls_back_and_keeps_warning",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_invalid_processing_options_rejected[video_mode]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_invalid_processing_options_rejected[video_encoder]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_invalid_processing_options_rejected[ocr_profile]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_native_message_metadata.test_result_error_retains_valueerror_and_legacy_args",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_native_message_metadata.test_registration_keeps_legacy_rows_names_and_separate_causes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_native_message_metadata.test_saved_error_metadata_survives_restart_and_clears_after_success",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_native_message_metadata.test_result_wrapper_preserves_underlying_pin_failure",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_real_bilingual_ocr[txt-png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_real_bilingual_ocr[txt-pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_real_bilingual_ocr[docx-png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_real_bilingual_ocr[docx-pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_mixed_pdf_preserves_digital_layout_and_scan",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_force_ocr_existing_text_layer",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_multipage_tiff_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_disabled_ocr_reports_how_to_enable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_invalid_ocr_options_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_ocr_assets_and_frozen_command",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_optional_components.test_missing_component_has_installation_advice",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_optional_components.test_external_ocr_models_discovered_in_frozen_base",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_optional_components.test_books_component_discovery",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_twenty_files_use_two_real_processes_and_keep_order",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_shared_budget_limits_heavy_work_and_memory[True-100]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_shared_budget_limits_heavy_work_and_memory[False-600]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_waiting_for_memory_is_cancellable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_raw_remains_heavy_even_when_pillow_recognizes_its_container",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_one_failed_lane_cancels_siblings_and_releases_resources",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_mixed_document_reuses_single_text_analysis",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_text_only_pdf_does_not_import_ocr_or_word_dependencies",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_fast_ocr_is_explicit_and_recognizes_bilingual_text[png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_fast_ocr_is_explicit_and_recognizes_bilingual_text[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_empty_pdf_page_does_not_need_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_edit_reorder_rotate_delete",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_edit_split",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_edit_invalid_pages",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_searchable_preserves_artwork[0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_searchable_preserves_artwork[90]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_real_encrypted_pdf_preserves_failure_category_and_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_ocr_status_identity_survives_inline_and_process_adapter[False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_ocr_status_identity_survives_inline_and_process_adapter[True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_unexpected_ocr_failure_keeps_safe_status_text",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_worker_error_retains_specific_info_and_legacy_category",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_layout_pdf_becomes_editable_word",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_word_workers_are_isolated",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_scan_still_requires_ocr[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_scan_still_requires_ocr[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_password_protected_word_export",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_pdf_with_empty_user_password",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_frozen_pdf_word_worker_command",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_source_pdf_word_worker_command",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[png-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[png-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[png-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[jpg-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[jpg-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[jpg-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[webp-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[webp-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[webp-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[tiff-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[tiff-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[tiff-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[avif-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[avif-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[avif-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_remove_profile_and_resize_exif",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_background_is_user_color",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_lab_to_srgb_changes_pixels_not_only_tag",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_invalid_background_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[L]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[LA]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[P]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_corrupt_icc_can_be_explicitly_removed",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_prepare_calibre.test_portable_wrapper_is_normalized_without_changing_engine_contents[]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_prepare_calibre.test_portable_wrapper_is_normalized_without_changing_engine_contents[Calibre Portable/]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_prepare_calibre.test_engine_extraction_rejects_escape_from_its_own_directory",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_save_reload_apply_delete",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_invalid_profiles_rejected[data0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_invalid_profiles_rejected[data1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_invalid_profiles_rejected[data2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_invalid_profiles_rejected[data3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_duplicate_concurrent_save_and_capacity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_corrupt_store_not_overwritten",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_photo_print_dpi_affects_page_size_without_resizing",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_progress_messages.test_pdf_page_progress_serializes_real_page_numbers",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_release_version_is_shared_by_api_and_distribution",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_dependency_inputs_are_generated[requirements.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\nfastapi==0.143.3\\nuvicorn==0.54.0\\npython-multipart==0.0.32\\nPillow==13.0.0\\npillow-heif==1.8.1\\npypdf==6.21.1\\npypdfium2==5.14.0\\nimageio-ffmpeg==0.6.0\\nopenpyxl==3.1.5\\npython-docx==1.2.0\\npdf2docx==0.5.13\\nPyMuPDF==1.26.7\\nnumpy==2.2.6\\nopencv-python-headless==4.12.0.88\\ntesserocr==2.12.0\\ndocxcompose==2.2.0\\nfiletype==1.2.0\\npywin32==312; sys_platform == 'win32'\\nresvg-py==0.5.0\\nrawpy==0.27.1; sys_platform != 'darwin' or platform_machine != 'x86_64'\\nrawpy==0.25.1; sys_platform == 'darwin' and platform_machine == 'x86_64'\\npy7zr==1.1.4\\npypandoc_binary==1.17\\ndefusedxml==0.7.1\\npsutil==7.2.2\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_dependency_inputs_are_generated[requirements-dev.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements.txt\\npytest==9.1.1\\nhttpx==0.28.1\\nruff==0.17.1\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_dependency_inputs_are_generated[requirements-desktop.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements.txt\\npywebview==6.2.1\\npyinstaller==6.22.3\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_dependency_inputs_are_generated[requirements-macos.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements-desktop.txt\\npytest==9.1.1\\nhttpx==0.28.1\\nruff==0.17.1\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows-runtime]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows-dev]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[macos-arm64]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[macos-x86_64]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_frozen_build_includes_canonical_version[desktop]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_frozen_build_includes_canonical_version[macos]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_raw_preview.test_embedded_raw_preview_preserves_original_dimensions_and_orientation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_raw_preview.test_missing_raw_thumbnail_does_not_trigger_full_development",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_partial_batch_preserves_outputs_and_retries_only_errors",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_merge_failure_does_not_publish_incomplete_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_expiry_starts_after_completion_and_pins_prevent_cleanup",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_manual_save_does_not_block_other_job_operations",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_preview_pin_released_on_success_and_failure",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_download_response_releases_pin_even_if_transfer_fails",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_pdf_page_cache_avoids_full_file_reads_and_invalidates_changes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_third_preview_waits_for_capacity_instead_of_error",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_long_media_progress_is_allowed_but_stall_is_stopped",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_partial_success_autosaves_only_valid_outputs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_media_height_fps_and_audio_bitrate_affect_actual_output",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_legacy_options_and_lossless_audio_keep_compatible_defaults",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_partial_retry_rotates_second_and_third_files[web]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_partial_retry_rotates_second_and_third_files[desktop]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_subset_keeps_archive_choices_and_recalculates_compression_plan",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_subset_uses_global_fallbacks_for_older_saved_options",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_partial_retry_extracts_selected_members_of_correct_archives",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_blank_scan_preserves_legacy_notes_and_coded_notes_through_worker",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_auto_deskew_corrects_known_inclination",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_shadows_are_evened_without_destroying_ink",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_crop_and_black_white_are_explicit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_blank_page_does_not_get_guessed_rotation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_api_and_invalid_parameters",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_service_message_metadata.test_unsafe_archive_keeps_identity_in_listing_and_failed_job",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_service_message_metadata.test_preview_and_profile_conflicts_keep_status_and_safe_codes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_service_message_metadata.test_closed_queue_transition_and_watchdog_are_explicit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_all_flat_user_fields_roundtrip_through_groups",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_old_history_and_presets_keep_user_values_but_discard_derived_plan",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_incompatible_active_operation_rejected[options0-jpg-1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_incompatible_active_operation_rejected[options1-pdf-2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_incompatible_active_operation_rejected[options2-pdf-1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_incompatible_active_operation_rejected[options3-zip-2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_inactive_profile_settings_retained_and_plan_separate",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_sheet_listing_and_named_export",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[csv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[tsv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[json]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-8-sig]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-8]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_encoding_delimiter_and_quoting[cp1251]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-16]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_missing_sheet_is_actionable_and_publishes_nothing",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_invalid_options_are_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_and_sparse_json_limits_before_building_rows",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_multiple_invocations_coalesce_and_grant_ids",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_cold_start_and_actions_are_separate",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_compression_accepts_multiple_arbitrary_files_for_archiving",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_compression_context_command_is_separate_and_quotes_file_paths",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_bad_requests_do_not_grant_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_os_manifests_quote_paths_and_preserve_default_apps",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_native_cocoa_policy_is_scoped_to_desktop",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_openwith_adds_candidates_without_changing_defaults",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_images_reach_actual_size_and_keep_format[png-18000]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_images_reach_actual_size_and_keep_format[jpg-60000]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_images_reach_actual_size_and_keep_format[webp-30000]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_already_small_keeps_original",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_unreachable_pdf_is_honest_and_preserves_pages",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_real_video_target",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_preview_pdf_and_image_without_retaining_upload",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_preview_protected_and_invalid_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_output_preview_and_before_after_sizes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_queued_and_running_cancel_then_retry",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_failed_job_retry_keeps_options_and_uses_new_id",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_retry_survives_restart",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_retry_cache_quota",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_cancel_stops_real_process_and_its_child",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_release_deletes_only_owned_copy_after_last_grant",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_active_reader_protects_copy_after_grant_release",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_job_and_recovery_protect_copy_until_history_deleted",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_restart_cleans_orphan_from_old_editor_without_touching_other_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_failed_registration_does_not_leak_new_editor_copy",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_workspace_cleanup_preserves_live_owner_and_unknown_directories",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_managed_workspace_removed_on_exception",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_transport_messages.test_invalid_scan_survives_worker_http_and_native",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_transport_messages.test_editor_validation_and_request_rejections_have_safe_codes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_transport_messages.test_native_validation_and_oserror_keep_safe_generic_text",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_warning_metadata.test_legacy_warning_consumer_still_receives_strings_and_drains_records",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_warning_metadata.test_deduplication_keeps_order_and_every_input_index",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_warning_metadata.test_real_worker_warnings_keep_both_sources_and_reload_history",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_json_output_cannot_collide_with_protocol[request]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_json_output_cannot_collide_with_protocol[progress]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_json_output_cannot_collide_with_protocol[result]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_protocol_cleaned_after_failure_or_cancel[Cancelled]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_protocol_cleaned_after_failure_or_cancel[RuntimeError]",
+      "status": "passed"
+    }
+  ],
+  "javascript_case_names": [
+    "HTTP and native coded errors keep identity across locale switches",
+    "unknown, inherited and malformed server codes preserve raw detail without interpreting text",
+    "nested file progress keeps translated detail and raw fallback as separate data",
+    "converter progress formats page, attempt, encoder and media parameters in both languages",
+    "warning rows localize coded records and retain unknown, mismatched and old text",
+    "nested engine hint follows the current locale while preserving the installer option label",
+    "joined scan notes keep nested error identity during locale changes without rewriting the image",
+    "transport messages localize safe scan errors and interpolate a filename as data",
+    "native error lists retain names and legacy rows while coded causes follow locale",
+    "service messages format explicit preview, queue, archive and transition codes",
+    "data and image failures translate codes while preserving worksheet names and limits",
+    "process and media failures localize safe codes and timeout parameters",
+    "PDF/OCR and protocol errors have explicit messages with legacy fallback",
+    "non-JSON HTTP failures retain status parameters for later locale changes",
+    "legacy detail remains available verbatim until the server supplies a stable error code",
+    "overlay requires static images with matching proportions, including resized output",
+    "scroll synchronization uses normalized offsets and handles non-scrollable panes",
+    "cached submission context determines savings after the selected form action changes",
+    "total limits distinguish partial output from a fully met goal in both languages",
+    "English warnings keep critical losses and interpolate effective settings",
+    "media warnings distinguish stream copy, encoding, GIF and audio extraction",
+    "collapsed summary preserves independent critical losses",
+    "animation, alpha, spreadsheet and OCR losses are shown before execution",
+    "a name without a dot is not an extension",
+    "recognized files do not need a second upload for inspection",
+    "detected extension preserves bytes and does not rename the original file",
+    "inspection errors stay visible to the caller instead of silently skipping a file",
+    "file identity and settings survive reorder, removal and image replacement",
+    "before upload the list includes image, document, audio and video outputs",
+    "category changes available outputs without requiring an uploaded file",
+    "uploaded files restrict the list to their common output formats",
+    "actual file types override the category selected for adding more files",
+    "availability means any possible input before upload, every actual input afterwards",
+    "picker groups and searches by purpose, extension and category",
+    "popular formats lead the list, preserve engine availability and are not duplicated",
+    "feature and shared modules import without DOM access or application startup",
+    "disposing a scope removes listeners and cancels timers exactly once",
+    "watcher shares progress and retries transient transport failures",
+    "late response after disposal cannot publish into a new interface",
+    "RU/EN catalogs have identical explicit keys and interpolation parameters",
+    "plural rules handle Russian and English without matching source text",
+    "locale subscriptions are synchronous, idempotent, and released with their controller",
+    "markup bindings write text and declared attributes without rewriting arbitrary text",
+    "dynamic message bindings retain parameters, combine raw details and release stale messages",
+    "mixed labels translate only declared text nodes and preserve controls and whitespace",
+    "expected client errors keep their identity across language changes; raw errors release bindings",
+    "text and translated attributes keep independent parameters; PDF nouns retain filenames",
+    "nested expected errors translate with an explicit locale rather than freezing their first text",
+    "per-file states distinguish prepared output from published result",
+    "media processed time is shown while unknown ETA is omitted",
+    "old jobs use explicit failures without guessing which file is running",
+    "English time and per-file state use keys while unknown states remain safe",
+    "partial job exposes usable outputs, escaped per-file advice and retry errors",
+    "coded partial-job errors and advice translate without rewriting legacy user data",
+    "desktop completion promotes open/reveal and groups ZIP/delete under More",
+    "desktop autosave failure localizes its persisted code and preserves legacy fallback",
+    "English result and file cards keep user names verbatim and escape interpolated attributes",
+    "built-in names follow locale without changing profile IDs, snapshots or custom names",
+    "built-in tasks carry complete settings and explicit encoding/OCR modes",
+    "profiles require all selected inputs and the actual engine",
+    "manual changes are recognized, while profile options remain unchanged",
+    "enqueue returns immediately and only two previews start at once",
+    "late results cannot restore deleted files or attach to a reordered row",
+    "clear aborts requests and discards queued files",
+    "one failed preview does not block the remaining files",
+    "preview failure keeps its typed reason while preserving the legacy string callback",
+    "English summary localizes labels while preserving a user worksheet name",
+    "photo summary names effective quality and dimensions without unrelated options",
+    "document summary reflects OCR, language, merge and sheet settings",
+    "audio summary does not inherit hidden video dimensions",
+    "test catalog registers every browser entrypoint and valid unit paths",
+    "UI readiness reports an early process exit instead of hanging",
+    "UI readiness reports a missing interpreter; cleanup needs no child PID",
+    "UI readiness releases listeners after the first complete ready record"
+  ],
+  "runs": [
+    {
+      "path": "storage/test-results/runs/20261102-011003-19192",
+      "command": ".venv/Scripts/python.exe tools/test.py all --browser msedge",
+      "result": "failed_at_browser_setup",
+      "groups": [
+        {
+          "name": "dependencies",
+          "code": 0,
+          "seconds": 0.42
+        },
+        {
+          "name": "lint",
+          "code": 0,
+          "seconds": 0.34
+        },
+        {
+          "name": "python",
+          "code": 0,
+          "seconds": 312.75
+        },
+        {
+          "name": "javascript",
+          "code": 0,
+          "seconds": 1.25
+        },
+        {
+          "name": "test-preferences-ui",
+          "code": 1,
+          "seconds": 2.27
+        }
+      ]
+    },
+    {
+      "path": "storage/test-results/runs/20261102-011535-25484",
+      "command": "NODE_PATH configured; tools/test.py browser --browser msedge",
+      "result": "failed_at_browser_setup; Playwright package absent"
+    },
+    {
+      "path": "storage/test-results/runs/20261102-011619-17172",
+      "command": "npm ci --prefix config/ui-tests --ignore-scripts; NODE_PATH=config/ui-tests/node_modules; tools/test.py browser --browser msedge",
+      "result": "passed",
+      "groups": [
+        {
+          "name": "test-preferences-ui",
+          "code": 0,
+          "seconds": 8.92
+        },
+        {
+          "name": "test-frontend-lifecycle-ui",
+          "code": 0,
+          "seconds": 6.42
+        },
+        {
+          "name": "test-localized-state-ui",
+          "code": 0,
+          "seconds": 8.86
+        },
+        {
+          "name": "test-presets-ui",
+          "code": 0,
+          "seconds": 6.66
+        },
+        {
+          "name": "test-archive-ui",
+          "code": 0,
+          "seconds": 7.17
+        },
+        {
+          "name": "test-compression-ui",
+          "code": 0,
+          "seconds": 9.47
+        },
+        {
+          "name": "test-target-size-ui",
+          "code": 0,
+          "seconds": 8.89
+        },
+        {
+          "name": "test-pdf-editor-ui",
+          "code": 0,
+          "seconds": 8.02
+        },
+        {
+          "name": "test-image-editor-ui",
+          "code": 0,
+          "seconds": 7.36
+        },
+        {
+          "name": "test-editor-text-ui",
+          "code": 0,
+          "seconds": 6.17
+        },
+        {
+          "name": "test-scan-editor-ui",
+          "code": 0,
+          "seconds": 12.45
+        },
+        {
+          "name": "test-shell-ui",
+          "code": 0,
+          "seconds": 7.38
+        },
+        {
+          "name": "test-ui",
+          "code": 0,
+          "seconds": 32.05
+        }
+      ]
+    },
+    {
+      "path": "storage/test-results/runs/20261102-011829-864",
+      "command": "same NODE_PATH; tools/test.py browser-extended --browser msedge",
+      "result": "passed",
+      "groups": [
+        {
+          "name": "test-settings-ui",
+          "code": 0,
+          "seconds": 6.56
+        },
+        {
+          "name": "test-photo-ui",
+          "code": 0,
+          "seconds": 6.03
+        },
+        {
+          "name": "test-file-grid-ui",
+          "code": 0,
+          "seconds": 7.5
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Native Cocoa test skipped: requires macOS.",
+    "Fresh native builds and installer lifecycle not run: stage 1 changes documentation only.",
+    "Initial browser attempts failed before assertions because Playwright was absent; resolved by installing existing locked dependencies.",
+    "Existing Starlette/httpx deprecation warning."
+  ],
+  "source_sha256": {
+    "src/backend/app/VERSION": "3e5c1851b0dbbe43aa03d460b95975a70946a5da993dc6b345ec9e8c39755246",
+    "src/backend/app/__init__.py": "8226e549b8989a4032a1225d53977ff393ab7e2571ea77b996d55b268240c66f",
+    "src/backend/app/api/__init__.py": "6c737a5f4e18a6d534b4b981323cb728a3facd89e78dc15fa118924d26ec50a0",
+    "src/backend/app/api/archives.py": "6f140de1dcb2fb538323244def8c4e70c6849de1031df56478724a8bf8fbec93",
+    "src/backend/app/api/capabilities.py": "d7f0db9d82beb1ab06455e066d781abb52c8c011911a9e537a6915b4659ba583",
+    "src/backend/app/api/dependencies.py": "d0385d8e721270a9aae40ea5153d8d339ad34ad4849aae01ecf78fc053ef6554",
+    "src/backend/app/api/editors.py": "330111458e20f0edc1fe35eb3dcf10b86524ed4854c4c572d159ea3b4570c73e",
+    "src/backend/app/api/errors.py": "84f9fe8d000aeef7bbc477ef4e3913f8cc6e70eb036682638cd5816d444281da",
+    "src/backend/app/api/files.py": "b6293b6e629180a5ba60d00496b6661e5c80b7c399610947b947b133ab27a15b",
+    "src/backend/app/api/jobs.py": "a2c09db1cd361be14b3cf64839442bf33c318d2bce44af5fe2c4bb409a6c30f8",
+    "src/backend/app/api/middleware.py": "5f8352885e4c05e741e72d5dfbd9ffa4606fc72d092401174f0fd1604d2f47db",
+    "src/backend/app/api/presets.py": "5dcbcce87c7101f2e260f6ec97fe9dfe89360b65171b186688a773ad93883f3b",
+    "src/backend/app/api/responses.py": "25d579d338a596a2f47ce8ddbeddcd753342daf6f82983fe97234015b7a262fa",
+    "src/backend/app/api/uploads.py": "63f30021c2eeda5760b52e6f1ed76b1dc77ee1bcd778d1fd1d89fde0d84b2cc2",
+    "src/backend/app/archive_contents.py": "05fc87af0fc97993aaf6fc0e0917868f49c286d4961c5fa182e37a9816a0c3cf",
+    "src/backend/app/compression_budget.py": "3e51d2b77b3e6b60f5e31ec276bf235b5987a909b81ed2dc69d3731a96cf63fb",
+    "src/backend/app/config.py": "dc604f3b69cf6e34dcaa2270fb2d6bec5f5481114516468f70c854014f0be69f",
+    "src/backend/app/conversion_worker.py": "dad3a30fd564e379353b0fa93e7ca88d4c9fd170ce86ff3364cb1207d9af1ba3",
+    "src/backend/app/converters/__init__.py": "52739415aa1f7b9f5809719af7f94a2e8f355d304879ff3db2e001856d2d089a",
+    "src/backend/app/converters/archives.py": "07dc3f1215adc04b0b7d1d3617792bb7f8c94882c982f2f4e92bcda7bb5b66ba",
+    "src/backend/app/converters/compression.py": "85c1f99ee51051a39cf3aff98fd3592742d9b2213e1d420e3305274e335303e9",
+    "src/backend/app/converters/data.py": "e2b15667067eccac8384e040177be18a450f736daef2ed7cb452ce2738758342",
+    "src/backend/app/converters/ebooks.py": "0cf1e2a97b73f8f08fecea2ed62f65ba4252aba35399cc8b4bba76fd08c342b3",
+    "src/backend/app/converters/images.py": "211e9704319ca2d0ec3084348c4903bfc9a12f731b308eb7c737986c348f22e0",
+    "src/backend/app/converters/input_rotation.py": "7fc6cdddab62b82b9d2b3a73b9a6f4e3370daf367af8cec875da827fd21caaf0",
+    "src/backend/app/converters/markup.py": "504daed9aa05ac9c5ae034bc7ae3f75669ffde7e144ff4370b4a3ff1ead7733c",
+    "src/backend/app/converters/media.py": "b1385dcf06abd40b03fbab1e78af7d9c644b00d01dab0f2af297c3bce63c5655",
+    "src/backend/app/converters/media_probe.py": "bf0be6a09293a6d306231e8a10d6e6ae2033d0c274a6ea31fa60e1760b8e90b6",
+    "src/backend/app/converters/ocr.py": "017e99eefab1d82de1ea0111db22308576fa7212a5cfafea3e0a007bb1939f63",
+    "src/backend/app/converters/office.py": "99e79b802d90a75a3a60940c98b090b486406c65bdcf39ba28bcdd7dd13ec91a",
+    "src/backend/app/converters/pdf.py": "d88c23c7a4ed8434ad15ea67e78bffc2edb1cdcf21e99fb72b3cdd75e10fa6d0",
+    "src/backend/app/converters/pdf_editor.py": "9956062bba2b302b9c9bf6930bc8dd1e779ff6be0bcbacc61ed175b9c81f1018",
+    "src/backend/app/converters/pdf_word.py": "b6abd9822ba1bf807cbbeea39d1412c3f005dd8f2cdfee92f92873a1bebdb219",
+    "src/backend/app/converters/photo_settings.py": "e89f2552e90dc9d72166c51f45be3285d00ddb60fdad65be0ab2f9f017ec6dae",
+    "src/backend/app/converters/process.py": "ff7f0fc2560a1e9811d71c7a6d8c7686520c1271c5be93aff875d35d93bee76d",
+    "src/backend/app/converters/special_images.py": "09d1c827abe5aed9d75b01f6bb545d69d61f0d6503c8617b5e0f433377ea3761",
+    "src/backend/app/converters/target_size.py": "927da98fd49512487bfac82f7b35378f34b72d8c087c6b58d88371d15264ce32",
+    "src/backend/app/converters/worker.py": "900feafbd6769abeb6e6816293dfe2da340725182a3018d7d46de2130d625f36",
+    "src/backend/app/dependencies.py": "9e390da02b224b7a9816de499b2ee4b5891ba39ef5875ee496c5151bcac6e871",
+    "src/backend/app/errors.py": "718876574b1647e6065fe929f65f34b6a4c0999a1ca292f4ad9a35c7d32f3d72",
+    "src/backend/app/execution.py": "9edbb8aa269c26f8ca59903380198d3ae48c6a7154b354c95accbcd89c78540a",
+    "src/backend/app/execution_plan.py": "a9caedaed5f4b132a53dfde2064ec24390f4c817c719c3b7535b390dac76f127",
+    "src/backend/app/failure.py": "a1852dcf73393af8ec5880d128409a170ea5fa36d8223ed06ca6c36d214edade",
+    "src/backend/app/failure_categories.py": "41a050b0ffd7160df567542fcf776bf9be496c5a6923663fb6e59eb2f33d435a",
+    "src/backend/app/filenames.py": "0ce838a5742a001802059028dd5413ce4c155b6074f6a55c9ae441519f8f36f3",
+    "src/backend/app/formats.py": "20d7c4950dfd0543b9738d55180d3fa32932906a86fd8aadff504d9fbb3a7dba",
+    "src/backend/app/image_editor.py": "3a5219d98b2faf7e3a4b386ef6fdd58bed4b02c70c7a455602cca6ef428f4e4b",
+    "src/backend/app/input_files.py": "b503cfe7a18a8e8f0cd5ed69e8679c04760fab2441eb01a7b8047680f7c7760e",
+    "src/backend/app/input_progress.py": "88dfe36ec2a6ebf0af7d4933a977bf4dddab3cb48bddaf78cf3d2b619d0117d3",
+    "src/backend/app/inspection.py": "bb19d1ffbbb7353e213a748c6c0a90cda49ee81cc1eccff9d171a54f016d5244",
+    "src/backend/app/installation.py": "adaf84c561fe6c856d076e367c38169c01e8dacc86d92d97ee0cbcabf292ccc8",
+    "src/backend/app/job_downloads.py": "259793cf3db0bc9ec1e14a9d6df8e268b7bc8852c63e11be2f000a2e6fcde1d1",
+    "src/backend/app/job_execution.py": "cf3b33df6faae1c8de3363e2c93fbc29619aaf7de78fb2e248acc1335bb81c41",
+    "src/backend/app/job_history.py": "2892b98633ce6565eb035e0390ab8586c49f8399b4c50d8569e234c63f5b0b9f",
+    "src/backend/app/job_preparation.py": "bdff1c1ede53a076994865706e7109922d7a0c6850fdfd860cbca74e38a21e5a",
+    "src/backend/app/job_scheduler.py": "2cee4db5a2b0cbbe470d0c03ce7b9ccbc8bbc0e7cf9bb8f3b71798ffbf3a3161",
+    "src/backend/app/job_status.py": "f31287aecb0374cb0c5f179ba4074a7c8f95c0dfea697b920d71e0a8cec31b0e",
+    "src/backend/app/jobs.py": "2eaa6bd3ae464d07b0cca17edb4976d3d94a419e29c7e2d05e5ccb06f513926a",
+    "src/backend/app/local_files.py": "f200ae98d6b154e5ff55e0361dde16788590e15029a0f6a333fa93de4eb6767f",
+    "src/backend/app/main.py": "519fa179112855c8a7d496f42e8c99f6434d40163f61cf101b077ad3ae84f0a5",
+    "src/backend/app/media_progress.py": "380fe1494de18c6a82205771a8a659a543c1d02d5dcb0d86e8789f4052da6e83",
+    "src/backend/app/models.py": "5a974b1eb683684a5df96827bb9b92e9f9b0a4d3aff4178420249147c439a8de",
+    "src/backend/app/notices.py": "078282b67f2cf1188f4ff325b24fac0e8fb209cd54eac62b6b99bf3e24b642bd",
+    "src/backend/app/ocr_resources.py": "0428820554060bce2283a94fb1eb250e4c72ebe1e12947e72ecdaa756938eb3c",
+    "src/backend/app/ocr_worker.py": "dc9e072d22afdb762b92a5039e3e92ca0a6f6399bc779317f3ecdee409013c5b",
+    "src/backend/app/office_worker.py": "fef19297c116874f3eb81f7bc904cc7a670accd063d0759747a4bc07b4e22219",
+    "src/backend/app/option_selection.py": "9342c5e8b6d36496560901e85f6e9df2a67632be73a4874f7312b03584c3a325",
+    "src/backend/app/paths.py": "caa0cef4a7e09bfe196bba170f702f3a6fb63c5c9f3e97ff24236c855b021e44",
+    "src/backend/app/pdf_progress.py": "3ad58b2b8d42ba1733d5b0ccbf6509fbd5ede68a5725c18e0ff73c50923343b6",
+    "src/backend/app/pdf_text.py": "8c91b5c902d4a799f32cf6b705e701d4882d4e470a14bf8bf9c052a097b04ab3",
+    "src/backend/app/pdf_word_worker.py": "3f622dafb8a51d5d1e50e93176c01922811e430b63f73f78110e3a809cff85a9",
+    "src/backend/app/presets.py": "f1df9efe03a23adb0646fab65bfe3df42ffc1361f9f4d63ddce5e812f8b34f65",
+    "src/backend/app/preview.py": "5b9a0a343a390fc1027a111f9ad10a4fd843418dc2154d8eab12218a6b8194fb",
+    "src/backend/app/process_tree.py": "974cab5a344011389d921683b5eda202742719f3fa1135629c7900203e1b4c37",
+    "src/backend/app/resources.py": "c3ccc7f4a2d60e356ef9f15198f038bc0113295c4c59170bf0fc9508c78beb44",
+    "src/backend/app/scan_editor.py": "91ea19dee3eb5a297ffdfbfeef0571c29c42868e4f986c91041631e27d632ac7",
+    "src/backend/app/scan_processing.py": "4e6ccc45cb76dbb69981529d5ac3af24f44ba7736ced228a60e212c4232011f3",
+    "src/backend/app/scan_worker.py": "7d23f7b5c606565de556de2ad5bf44bb6a9cb6274e8cfacd0a46afb2e5b566db",
+    "src/backend/app/settings.py": "5490c98ce2dd6ca5032b1fc1e6806432df85a2548e6802dea9b7c1b33c3f0447",
+    "src/backend/app/temporary_files.py": "ba0ed3a8b3d0594abbabc0807c535019531deb987b852e65ec6ff8d4ad1a50db",
+    "src/backend/app/timeouts.py": "fe3b5728ec32012c4287488410ca8b5aedb9c235d91772813b9600bfcc1e9e24",
+    "src/backend/app/version.py": "9bfdb102f3a472a33487dfc6ee4f88484110cc1048934ef61c427717cd173e56",
+    "src/backend/desktop.py": "c495fb8a8f1509c1f69035cd218182c38d6a6d905259c5cd025dfe41b3c0b151",
+    "src/backend/forma_desktop/__init__.py": "d02c83add7f09cf2541af956c64aaa1fd6bcd373b91fa6936c58613c08ff92b4",
+    "src/backend/forma_desktop/bridge.py": "085f06fffc49a0869b9de83a02894b67035f8c9d0b41fa8a69de181b8a8ad107",
+    "src/backend/forma_desktop/inputs.py": "81a9f8e4b547a31ca1fc2bdeb961486babd4ea26260e6781d1311050e2771789",
+    "src/backend/forma_desktop/instance.py": "4164b8c6a06ad1eba9b1aea1eda76c4ae29f5320b5ab2a0ee6a48f2ab1546794",
+    "src/backend/forma_desktop/macos_services.py": "d056721def20b6ba501f6241ec54686004cbb55515e63d9e7395c974a3be9e2d",
+    "src/backend/forma_desktop/results.py": "49489cdff7c65d03b8c2829586fa4803ed01f2e6ac856271d836aa6bb6af0159",
+    "src/backend/forma_desktop/server.py": "ff4e36ec9590a107948c24f2ae875cd8e062b86b1ecdb73ab968e74eec7c65b4",
+    "src/backend/forma_desktop/shell_intake.py": "2dbf0fec7393d99052794b816caaed4ddfe23e64127d5221cc2845df9b6914e1",
+    "src/backend/forma_desktop/window.py": "187edb477c5d784a7d6c4b8ab280ab6a14a8e3800dd4a35dfa0d7b177a591792",
+    "src/backend/pyproject.toml": "856f51e30896b2fd9e325ffa383b05d9ab6426d8206c627573671fa74d3d3e2a",
+    "src/backend/run.py": "dbd8024a32d11a6514a6503c741600e9d9f7d35cccbe65fd71171b9cea82170d",
+    "src/frontend/js/app.js": "f80a6987247bf71ec0e3545e44adac35f67e004fda3ca8a568fedd81003aecab",
+    "src/frontend/js/docs.js": "8ab2558f356c2d0bf518806e3fe1ba3a5d490214122c218bacc4afd14532a93c",
+    "src/frontend/js/features/archives/preview.js": "cb5a25335930d1008fce9b1c4f15a5b560dafc7eb293c852705e5ed158ee463d",
+    "src/frontend/js/features/compression/controller.js": "4e58f9e191096018a4197905fa2e1581d6ec77b4baefa8971a1b07132cc02e04",
+    "src/frontend/js/features/compression/files.js": "6bb33a30f06ff87a4a83db80c46be0aef845a1be84544aa9e5530c92e636e58d",
+    "src/frontend/js/features/compression/presentation.js": "8d42738608180847e1b29103638acd548b73f93be4f8189f3c5aeafc62fad7e5",
+    "src/frontend/js/features/conversion/controller.js": "d2e879fe6de6aae872865e77502d7f30ec5d05c13ca671aa0bf46931dee91036",
+    "src/frontend/js/features/conversion/files.js": "8bfcb0213144315489d3dfabca23e6960a821fade0eee0177d127d95c192c6af",
+    "src/frontend/js/features/conversion/format-options.js": "7be7fa56e787c2c26bd94878fd3319648ca0c1aa705f6a380fdadc232209bfd9",
+    "src/frontend/js/features/conversion/format-picker.js": "820f21de06fb94dec39ffdb1faa34a3f1e7bb51427e62cc9fe0de085c4651951",
+    "src/frontend/js/features/conversion/settings-summary.js": "071722b6f2c0dcda8382136c5c72d376396b4f8d96c3bece1de432baec263bd3",
+    "src/frontend/js/features/conversion/warnings.js": "b48334afbbc63ec8730f6fe283b35722fca0c7265f8bb33b9d8eb3644e5182b8",
+    "src/frontend/js/features/history/controller.js": "46df6af4b99aca4c0bfb2c9854734b7a2096253e0c5bd58b8311f2b5b041576d",
+    "src/frontend/js/features/images/editor.js": "e3a30349713e4c0faa03e69352135b3f51efefd2814f714afeecf4b6e7fc3c41",
+    "src/frontend/js/features/images/scan.js": "5e72498cc816083559bea58a57f9224ef9473b522d200efa67f1216a6b94e09d",
+    "src/frontend/js/features/images/source.js": "661fe8cb12e8ffcddadbdaf944a39f2c751016968f43a1ea64e9e830f70db2a2",
+    "src/frontend/js/features/pdf/editor.js": "1610749ee6822f1af69ac633e4acc985ef898032456b87e814af5d5282f1c90a",
+    "src/frontend/js/features/preferences/en-messages.js": "74177d724ef94c4504724c0e9cb8b128beca9ad24baa206b0dc36699ee74a6e0",
+    "src/frontend/js/features/preferences/language.js": "59794248241e270ab94115797f2913298c14a9955a2b5b1316ea481124dcf15f",
+    "src/frontend/js/features/preferences/ru-messages.js": "d1c816d880e4bdca005d9624d4d173add90fd08117d3d86bd6aa3c536b9ece03",
+    "src/frontend/js/features/preferences/theme-labels.js": "2aed7928def14fc65800737e373bb224bf9dfae774c3aeb0a520035990778017",
+    "src/frontend/js/features/profiles/controls.js": "83eea2b34d8d37558cdf7373db2737ced9062ddbbd7ba194906cdf48eae33236",
+    "src/frontend/js/features/profiles/data.js": "9c5e07caddba5dc4db47dd6e4755c5e570a19068e28c3badda10d2ce28dce1bf",
+    "src/frontend/js/features/settings/catalog.js": "133df003db7594e787fe3a9cc422df2bd6fce75bdb5ae26f40dc0ff4fe6a6912",
+    "src/frontend/js/features/settings/desktop.js": "6eada3a32e9d05674c981d43dedef5333868ebd67c2fdbe68eca65cada8f80b0",
+    "src/frontend/js/features/settings/tabs.js": "d1e29ecdbd9ad659e9027a471139be22689dd38f73a603b76eb174cf35dde79a",
+    "src/frontend/js/shared/api.js": "d4a5afc900de9e6e5f03d23d0eafb7007e0747dd6f682b4011fda656e1a47785",
+    "src/frontend/js/shared/comparison-utils.js": "680bb6a002f65e0a6d00a913fdecefb8f9fcec5456e53578f37052c086163d53",
+    "src/frontend/js/shared/desktop.js": "4a2af304bbbbbe59bfb913a7b78b70c59e1f0841ce5cc1a03f442537e9171e9d",
+    "src/frontend/js/shared/file-card.js": "6cabbe0b6b5bc4624b4432562537a4aa6ffb0d04d740d6f8010755d7b5e83fd3",
+    "src/frontend/js/shared/file-inspection.js": "ce95ff0dc4590da9ec8b04c54ab31f11364304365c27dc4ac6f22fdf2460bc13",
+    "src/frontend/js/shared/file-rotation.js": "22cdaac9df977aa7e3c6ce5969a8c21fc8af57fd28c85a82c5291a13668329d0",
+    "src/frontend/js/shared/file-settings.js": "aa1e4ae08094e618d531ce123f10698e3160b4a21a2bc69ebdcf2ea1ef58673f",
+    "src/frontend/js/shared/i18n.js": "b5f925e647e141e3702524ae69e70db3e94f351535739b142183a15d6803038f",
+    "src/frontend/js/shared/input-progress.js": "282e4f5b0cfd1f30a8177ae2416549b00802c827cf636a3731109c1abc0bed01",
+    "src/frontend/js/shared/job-watcher.js": "71acf5b579179eb81054a78233d27fdb711376a86a4290d85323f317de6a179f",
+    "src/frontend/js/shared/lifecycle.js": "a55d37e94f50b47b0ad1c094cc7c2be9b157eed9e39979d3feb5d3281ad18a24",
+    "src/frontend/js/shared/preview-queue.js": "87c4825c776bfff0d0457665d062de51e6365c0fd030a20dc1bae0df9585afe6",
+    "src/frontend/js/shared/previews.js": "9bab83cc22f134faa635df4307d05bca42f58bfca9896c60a6417e03791c2de0",
+    "src/frontend/js/shared/server-errors.js": "418e13dbfc917741d9b2355b2d4663308bf090d138ef479571b4254b44d8624a",
+    "src/frontend/js/shared/shell-intake.js": "904969f2b90e0423568be398436884f757390b965ca6f65de5c180a17b2cd19d",
+    "src/frontend/js/shared/ui.js": "eed0665ed240617a9984c78aa9b7ac7c4a38d601475c749a505fe56179b9202d",
+    "src/frontend/js/theme.js": "085423cbd31fac9667f0cb50c0f394fb158523a6a40710d0f8a55d83b4559219",
+    "src/frontend/styles/api.css": "b23b7661013a9618a0d39d90e02ce29fb8d63a48aad62f2a8a233ccdcdb4b2e4",
+    "src/frontend/styles/app.css": "9014b3ecff78d075213fed23e7a369e16b46b98d537eec94febb1c83f6eb41d8",
+    "src/frontend/styles/components/archives.css": "25fcb1dad3e3e2f48c5edd3d939de6da0571ff4bdcb817e91b2fd7bcf26b8522",
+    "src/frontend/styles/components/base.css": "cbbfb5cdbaacf4ab4fbe2a994751b98c33faf4ac9548213767568cabcd220ce5",
+    "src/frontend/styles/components/compression.css": "4c00cb5051cfcbe0d1f60d76d0d7d446b8e8cb543ae5c0d2eaad3f5632442602",
+    "src/frontend/styles/components/controls.css": "89f03e706476a1176bb1a7edc0a8c3d79db0b9d64d994ba9470e81adbf4b93eb",
+    "src/frontend/styles/components/converter.css": "aea73acca0d2fe96b6a9a3f42671478cce85476f65d15951686e422f7f392912",
+    "src/frontend/styles/components/dialogs.css": "d2f93b8e18f84de858b7fb27d19beb2bdfd3095143f86792424a555177d5f238",
+    "src/frontend/styles/components/files.css": "5f2de6a85e57b25872db41318dde6a6e95eeb5edda1bd88b4afd1ea06f090ebe",
+    "src/frontend/styles/components/images.css": "f57bde664ce75546917b3059985dc913cee55d7067792172b81db84f965e65d5",
+    "src/frontend/styles/components/jobs.css": "b315c4e3426dd728ca4824623798a7cd0da6baef4b45f6e4c83339e8ddb0b7cb",
+    "src/frontend/styles/components/pdf.css": "93b4e5e9ce9a4598a8031fd2743366f14f892b9aa76057e323764104defff65c",
+    "src/frontend/styles/components/settings.css": "28b3705a762c8d987609cfd7a2a24fd958fa409950a6ed1794a80b8b9f34f18a",
+    "src/frontend/styles/components/shell.css": "8fb78e4e516b38a10083c9012cafc9e5cf76ab5c6047c152772e4fa3287abdae",
+    "src/frontend/styles/tokens.css": "983287c6320037c855015c02691919049cb97905454019b0b3f2ec5f578f578b",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/api-errors.test.mjs": "360d56de7860ea1fe009a2a594748a8f6b5c6cfeae7ecd5089a7110e544c2573",
+    "tests/comparison-utils.test.mjs": "66392dd8d44b2762438a4c2bfe0048cb07292a074d63eeb2d853721f4ca3488c",
+    "tests/compression-presentation.test.mjs": "b2a83feb781dcb333bc956ba2efb305a73f7292908bda73f8914953e2f9cb937",
+    "tests/conftest.py": "715ee4190690db97ab22021f75f5ecd6b0554d7132a38ae126c4e8ffe293a2b9",
+    "tests/conversion-warnings.test.mjs": "568da7cf9127ecc54ca596d13a3c3961a1c7973a7faf1acddba13e2b9e63ab4d",
+    "tests/file-inspection.test.mjs": "3e24514bc88a389cfb5d7989d22ec7114991e155cc2d9321589d2ff7badad717",
+    "tests/file-settings.test.mjs": "c35d76191334b34b15d0f85ce7e8c06b68538d1a054a9bb38f83d592ced46f5d",
+    "tests/format-options.test.mjs": "2fb8aa5b1861c3bfffbfb558d85651613bad92ea88be67f2739c4a5965fe3dbc",
+    "tests/format-picker.test.mjs": "27b7a727f6e1f5b52b77a669e8f400ba23bd4952fb6e4dc06c3f4e794a46ba6a",
+    "tests/frontend-lifecycle.test.mjs": "83db6a6c2e7bfb202f7405beaf7d6b567e73091f4e0d16dfbd62e0469d452bab",
+    "tests/i18n.test.mjs": "800018b57402fdb52a0c503e461b769b9bfc83362a044a7fdcdeab1bd2997aa5",
+    "tests/input-progress.test.mjs": "110ca6f344a57949879e88867c3ef0063ed87bb13d0e51b433b0fcfe74f54f55",
+    "tests/job-ui.test.mjs": "6019b476d723042a8107e8bc57736e22db624a93d2489d9a653a0738c77c3dcc",
+    "tests/ocr_fixture.py": "42d9da0e7e31e471e79129699717bbae32cd9ec789e68736bd079e91338da913",
+    "tests/pdf_layout_fixture.py": "60b4d3b38068ee4f4fe6101573d9758cc9a3ee56d8855ae010f05c12f38abace",
+    "tests/presets.test.mjs": "615dddfd4b48a57e8252ee85a68d00db2e645d37fba66554a3c36d376d1e1d78",
+    "tests/preview-queue.test.mjs": "1236a68c4969bec2e7f5f3b8b26bcc42c50211f3fc682a8a4be784d54271ba10",
+    "tests/settings-summary.test.mjs": "164e26dbf8b9088c615df79d151068be43334e07b115e051301645bcb6d56aed",
+    "tests/test_api.py": "1ccee89e2c8d28ae49c5d2781178ac7bf4196f68e23e459bfe1f0cd33423e51e",
+    "tests/test_api_assembly.py": "13d229b53e2ae387737feb462b115cbf79405320ca841dbaaa4878eb08dd1e13",
+    "tests/test_archive_preview.py": "6a3b450afdab83f1e61c1754f54116eb584472b43f6097d5b682ec36cdb1a0ea",
+    "tests/test_backend_message_contract.py": "db6b9618fca2f4525e81a873c7e94adb6bf95452066f76d513fa2d7aba6426be",
+    "tests/test_batch_and_archives.py": "7271d69c08b403d57ccf5bbdc57dd53fa6a1c0ae51590d080bf37d4f55a31f50",
+    "tests/test_comparison.py": "9f617b648f09db3ad07e148175d8e3ec49f8b2c319a16c3a0bcb38cbdbe9b67a",
+    "tests/test_compression.py": "30c0ea3bfaffc7a46d0649044bf48c47b98b0808c8242aa044f4e3149bdd493b",
+    "tests/test_compression_budget.py": "61753bed37aec77515e56b53f83c5464c9739e83aa4873a9fef3fa84c8875ab5",
+    "tests/test_conversion.py": "9726d3fc4d173f4a2b8d4a44a10a6758714bc85c80e9e86df6bd5df8854461ac",
+    "tests/test_conversion_message_metadata.py": "bec82b9dfbd755147e83c64d3373387a4bfff429da59d3a885cdc44586c641c5",
+    "tests/test_desktop.py": "ab9b1338884991cccb9de585a969b16c60e247610d29a5ffa270a51201922dd9",
+    "tests/test_desktop_results.py": "42901ec48e8bf15ba263e121465d7c79e63da85cc0cef3af986e0b09c80d6c1a",
+    "tests/test_engine_message_metadata.py": "eccd1f549b4de2b11a06b6938921fc9e67f03babf54e8919149679c051d3e89b",
+    "tests/test_error_metadata.py": "1317f4d13e43c32885d6e4de148cbdca674583301c250638fc738f055f1d9fae",
+    "tests/test_extended_formats.py": "1186246baa9039eeeff9404e819a415b675f2c3568000585ad30afb8b4b021d4",
+    "tests/test_failure_categories.py": "20eca9ebb43c815be5194f082b3514dac71fb5946146274f3db222823901734d",
+    "tests/test_file_identity.py": "5fbd3da83f137ff99da3e3e91978f738b3321be033969d44b4c464ee08f6313b",
+    "tests/test_hint_metadata.py": "279156a9f729f2bcd88ce41ce4ed5fdffec224230374587baa6402413132c51d",
+    "tests/test_image_editor.py": "fa65a89d0d18b1390921538fe16c8ad8750a53676f572805e2a851e7bb89034e",
+    "tests/test_input_progress.py": "80b5639f33877eb47e33e14b38b06b8fb47a43639f01af4a2e130d3aeea3b134",
+    "tests/test_input_rotation.py": "2204322e3b711b869520fe4a7406fa222c5aa1b6390956ccd99131dbe545f4fa",
+    "tests/test_installer_layout.py": "6f13e8b7ce9d1b32352d6ba0e940b88489d1c71e407b4fab96d975cd9c505f15",
+    "tests/test_job_lifecycle.py": "fde820c2f96381f122d9acbef214adb249b1098ea525a2a4e6014c8c26ad84ed",
+    "tests/test_job_preparation.py": "9e8417c122a76aa5ce64afa8ff883b509c9d61845dc03c220cdf40cee306c712",
+    "tests/test_local_inputs.py": "6941ca8fa540d67035f6cb8debb272cf364b94d8514b978baec87bb7298018f9",
+    "tests/test_macos.py": "fe2d612be1857201f90cc3024020e010d22ad1b7d9c63d47ff30f5c80f1c9eab",
+    "tests/test_media_modes.py": "a113e341d97e6aeddcd57cc0b6682e4df32a9b193d83fe1544137d75c46973ef",
+    "tests/test_native_message_metadata.py": "abb159326313028c701d869436b82b180c169bc9a0d8701c3b643275126bb1da",
+    "tests/test_ocr.py": "ce3bc6b7167a8d02d9714c98ec7e2317cc94f5fcb2ef945d6a15234fa9dd3042",
+    "tests/test_optional_components.py": "c986aaffaf77bdeafab3dc4099670c1be04ae53f9a7caa88a1717248ddce3962",
+    "tests/test_parallel_conversion.py": "600d483bcfa67f2bc73e7bc67cb9f8fd1329903a205042dd0423bb37d6759566",
+    "tests/test_pdf_analysis.py": "c0591637085f04f4e45aa88571119093e130459e02e42d0a40f30a235ae3a4f8",
+    "tests/test_pdf_editor.py": "743aa557925ee6ee60032fff28e447d9361e9bfc4c45cfc8c7e990ca55684973",
+    "tests/test_pdf_ocr_message_metadata.py": "f50954b8a0b104a134debe122c66e3d37ea7d963c550c567d5c70df36b285f8c",
+    "tests/test_pdf_word.py": "77423a17bd36a4787f270ab93eb4861b5118c3e9f267a0badaa0956cec07253b",
+    "tests/test_photo_settings.py": "bc51a73458c67ae30faea5e88f724e1bb8b70bb970fbdbb9b06fa8a496b69514",
+    "tests/test_prepare_calibre.py": "2c6f68ff0174233450ea344899c570ac343c6beb8842040aba0fdf2faec7aa11",
+    "tests/test_presets.py": "9717f33331606472f8cf6c5728261b02cdfbc315b596171b4e78feb2c7cd5963",
+    "tests/test_progress_messages.py": "671db726c27125e6e6d6bb80bacaa4731b819fbf6b4ec1776d46284320019adf",
+    "tests/test_project_metadata.py": "ce2d8aaf874850fd3c5b8794d8e30933ad6b2a839cf350155023c54cc9262c76",
+    "tests/test_raw_preview.py": "cf6a1b1cd15fe544e211682e3c8519d29b601fac8fa913c57b1ef69d1a0f638c",
+    "tests/test_reliability.py": "782e6d07affbbab827dbfa7de4c86df442d49ba6d7063f5c80f2bc56d82da2d4",
+    "tests/test_retry_options.py": "d13de4582af966130b1d7a9751ecbbfbf07566ded6a343633eb49df3b9c0a4c9",
+    "tests/test_scan_editor.py": "692082563d458fe4cabaca09d6b56b0919bf35a3a6093f1af5fe96e7ed8464d1",
+    "tests/test_service_message_metadata.py": "e0fd465015e702e575130b0e3b3b2901de51eb57574a5bdb32fd59ecf3650379",
+    "tests/test_settings_models.py": "b8977cf74e1876bdedd601b9545177367e648d6c40d2e07cb7fcab325fd1337e",
+    "tests/test_sheet_export.py": "69e78625e10de6f98e75927e7450df550a6d966e9a92cf1d4518b622b9351180",
+    "tests/test_shell_integration.py": "896cf80f61d2b35d0d70634796e0df430d146b854e5c47bcf5c7a764006f584f",
+    "tests/test_target_size.py": "a016b65dd96910c11abd221565133a309e84352011422f6c946e758201da6f9d",
+    "tests/test_tasks_and_previews.py": "d49743d293a28ad002d68c9b895870bdc4a68bf6c5ddde359b4d7d8b945bba7f",
+    "tests/test_temporary_files.py": "d92341a502e1a613132dd4b4d7e58521573205afc1b5948251089e148e063014",
+    "tests/test_transport_messages.py": "425f2e24e04a637b4e46d0ded0ecc494fb98b77fe44279e389418e599d5d5577",
+    "tests/test_warning_metadata.py": "e84f4112b65ede162db816db7eb88883cc8a521462ef9ec99605572eff041638",
+    "tests/test_worker_protocol.py": "b53ff0f082353db7fad94b1eb7c0ea8f393f0db53f2767ac60fb6998257c8c5c",
+    "tests/ui-test-runtime.test.mjs": "5a6cf37bf67b7f38c8225651a19598e45f4636c653c2965b952e36319266e449",
+    "tools/README.md": "15f29325196b585d29485f5b09bffccd0eede0ba605fe1c2d76b88ab5b1762ab",
+    "tools/benchmark-installer-extract.ps1": "09e92ae92b7b5fd8188063b7f48d03b9ef657baa6636f15ab8f4714b7a4752c2",
+    "tools/benchmark-installer-start.ps1": "2eaaf1c6211840ae757ef0a40ffc8e23bd2e0273436ce2d78de189b48bd4020a",
+    "tools/benchmarks/README.md": "f0e650258e6df0d7060190c493d9c4bdc521ca4017e15be9ecedbc5fd89dc273",
+    "tools/benchmarks/benchmark-batch.py": "40995a99485b1f37a0f144e1895b0f93fef918351099c8f0c495a6dc76f50202",
+    "tools/benchmarks/benchmark-conversion.py": "4f526de6e6e6dc815a4e8d6108524cc05627c1d52cf637867c3057382091b8f1",
+    "tools/build-desktop.ps1": "f360498a3d4623cd44d68dacfa3c95ca4fcab6e8db16169dbe17e588fda5c369",
+    "tools/build-installer.ps1": "593a52af314b4be1646759d0379b6a56d132db043c9fbb4b16f457ec2c79be21",
+    "tools/build-macos.sh": "6d623c6b0bc87312411d70775d48a64275718a39cc5da7a947bb9547332e0062",
+    "tools/build-msi.ps1": "b84128a583191de8665f5ee69c1a99fb6d8f9a9910f7cfb33fb7f4dd69037152",
+    "tools/capture-css-baseline.cjs": "99dc099a0a240161bb9f95b6e51fddcf42a063f8710da12b21ecc2dbe80d063a",
+    "tools/check.ps1": "a4942c148f2cdb2e9eae2129bc5655715783ed06ecea30473cb09ff1aaacf5eb",
+    "tools/compare-css-captures.py": "9a26fbc8f4dc82f0530bfb2b30ae1b9afb3a1a789958015905241ced653c4114",
+    "tools/fetch_ocr_models.py": "4d55b6f68d8686c1cf86f75275a6f5e7f02275454bb900ffd493b1437f0dcee1",
+    "tools/finalize-installer.ps1": "9563b45679b68bbd937a0f1ed0424e481737c0dc8ea454387e10f3a61e56f94d",
+    "tools/installer_layout.py": "b7eff8661baf75909ddd351fb09ffa640927089b2ab93095c8ebdd22c6be672a",
+    "tools/make_desktop_icon.py": "97bf672156b127b6c22089fd8ad0d2e1663cf5ff799efa80c0da98a7a0b5c406",
+    "tools/msi_info.py": "7f007b56b7a9aceb65e56a1c08773baabaaea6a078f10b175f12478f1acc1131",
+    "tools/msi_layout.py": "df78ae6cdd919c8ca4d20bdc8b42257e55c3e981979aeb8e5c5fb78538077bd1",
+    "tools/package_desktop.py": "652458553f49e697212705d0ba6f77d06712a0cce3b94c148c80ddff22c9f8e0",
+    "tools/package_macos.py": "9f3100e5123ac5c15f49dede38c791709fde06b0c28cabe77af46f3af2e836b6",
+    "tools/prepare-webview2.ps1": "8ac3507037772b00ad954052716d6dffd480feb4a87f6ddf0e73622c051ae479",
+    "tools/prepare_calibre.py": "4881a5909438a177a5ccddf6bbf7d331cc5d57e19176be7c53fa82111ce436d9",
+    "tools/prepare_macos.py": "b63ab5779e7551b24521bfe0d79ca245c6c2582cb4c16c357118dce6146a9957",
+    "tools/prepare_msi_toolchain.py": "756f08e65cc71b98a7c187ff22b048cafafbabdfad757c59fef782a8721c3e6f",
+    "tools/project_metadata.py": "ab0b62bc3d86914a122b705c58285b994944576214f423b72f807708976ef6e5",
+    "tools/setup.cmd": "14ea339e85b0268eaf5dbf7fd7dbc361a3a3f0a16a8b97a96ce080c913f3ddb2",
+    "tools/setup.ps1": "82038c8122dd6b080d4896af6aa88eeb69215d378f2c502edeeb3038e3338c16",
+    "tools/shell_integrations.py": "0e36d1d3ee55891795a742b327fc9565a05ba5aa0d6bd939d8eddb9261bea2ad",
+    "tools/smoke_comparison.py": "c4ba220972648134e24035f6d34434d56962321aacf706e19b5959f37b8139c8",
+    "tools/smoke_compression.py": "69ed142899c95297ea6688b38f13860f9603d0ad7a04f3a0b90218e217834f9b",
+    "tools/smoke_desktop.py": "e6e3509ef8d8a334a5eea75f29b7fc50fc0a6f67bbefe60b102a7598e09d605f",
+    "tools/smoke_desktop_saving.py": "78c5918a95dcfb4d3821818e798a00f4c434f0428bcfc59e1bb84bfeb4cbe820",
+    "tools/smoke_extended.py": "08e2068f4a290a0710d22e0a7fdf31c7a19483d2c0b5b56cfbeec367aeaf6906",
+    "tools/smoke_input_rotation.py": "5fa5b3be693be9aaf18f67793047702b56b17898241387cf9b4c6f57694180a1",
+    "tools/smoke_installed_components.py": "74ad21e81bae8e6c938524d46ab2dd2c0bae3aa3b6a402782e068d77264b3f06",
+    "tools/smoke_local_files.py": "e3243511b0288b05c71d0fa5b9e4f21342ff22e5fbbd3d937d3b0ae61816b8e8",
+    "tools/smoke_pdf_editor.py": "830dc361e8f22c3227d2dc0ba61ba8590a9d16f85e95744fe579fa675fe0b5eb",
+    "tools/smoke_photo_settings.py": "7a20545ec1025ca4d0bbbec2d011c600dc6a4be6b6687ade4b1b54afd707db0e",
+    "tools/smoke_presets.py": "4163f86e9e2780bd3e71e94d6037f6b0d6917c59a54fc84c36c8d34d1f859910",
+    "tools/smoke_reliability.py": "e217188c415b4effdd874c634fb561c09b2a3c619289157fe1c9167be4b8ac95",
+    "tools/smoke_tasks.py": "0f66aee77182637e398b77b8da38dd2400f593820abb55cffadd2c1786880941",
+    "tools/start-desktop.ps1": "699d3603d76a41b870d2e0f3ad7b8cfc82aee300f80a6c867a58e7d4b8a558f5",
+    "tools/start.cmd": "8074b7264b96d83e16de3cdda64f59c7f1f5bb80946651355a3dfdc5a270f765",
+    "tools/sync_dependencies.py": "6945accd1a2a353cd0fb8d667e53a2a0f09664f4ffa11a61824f25ec8248e237",
+    "tools/test-archive-ui.cjs": "408bebfda9b99a26df1d1f4e3e8fb5c59ada1f6f74e976175aa5ccc4fc0ad988",
+    "tools/test-compression-ui.cjs": "d7e7a60f73237fecc8f7f85ac795f42b9bd717b0211fd8460c6e910e83998f0a",
+    "tools/test-editor-text-ui.cjs": "2a85afb86079d4f4b4f7f2c16c7c395cdbb7b8c20e169cf070b84d34ea741dd5",
+    "tools/test-file-grid-ui.cjs": "17705a0a64597d2f6b70d9122bd32b6d00a8574a8549882109b9ad4716835095",
+    "tools/test-format-preview.cjs": "ce46c9eddecef76060fc0fed860de13554ffdf71c33a42b197b1552858cdf35a",
+    "tools/test-frontend-lifecycle-ui.cjs": "6b42da088f8dabdf74439b50776390172e70750f935e09d1e97dd55c22b1e7b2",
+    "tools/test-image-editor-ui.cjs": "a052b53b4dbf2238ef717a205b33cbc55819a8ffcb441b2f1dc43f9a48215115",
+    "tools/test-installer-sandbox.ps1": "f7431f058557a660ee4ed126134d940744632ff4ef0b5a23c53d4646ff4b76c0",
+    "tools/test-installer.ps1": "31b02b65a642a8f7f2e8efb0785366ad3adbfed16b7ecb50debe43c962cafca5",
+    "tools/test-isolated-installer.ps1": "d8c9cf6be25d10c031f788d5795b4995489d772a20cbc0cd09be304f4e3c90ad",
+    "tools/test-localized-state-ui.cjs": "c51d7ac6bbe853df39ea9f70d6337e16734756e242fdc0ec836a62cda71cbffa",
+    "tools/test-msi-dialogs.ps1": "4308e99ff5834cf3a2526213799b171fdf1b8c7fd3165bf3e0dc1a15c6189d93",
+    "tools/test-msi-upgrade.ps1": "4e4563c936826b1fc9f6fdc670fa8852d21e6322ad612abc60664afcb20ac9e7",
+    "tools/test-msi.ps1": "bb9ec6b7d0deb2c96a1a0ae9d9ca6dcef25df00ebf9d9027515e27ff2fdff5c3",
+    "tools/test-pdf-editor-ui.cjs": "67a5af998c45a8e048f7fbf87be92c3b2bc08f4f652d038830175ba3bc84ca9e",
+    "tools/test-photo-ui.cjs": "9f601253797b550063e3e0433496d81899f89410603aee640178ba5348c91136",
+    "tools/test-preferences-ui.cjs": "9038109130ad9a849238672fefcdc9bce1b128c89ba25d4877fb4ab33ce5106d",
+    "tools/test-presets-ui.cjs": "f13eb5b6691606fb4aff2ab3805bcf2e853d3400db72f3d5a7b15f98c20ff472",
+    "tools/test-scan-editor-ui.cjs": "3f9e4e98d4322feeb727dcaca2b724b0abc19347ffbe034fb9ba3a9e9317c011",
+    "tools/test-settings-ui.cjs": "96af66c080cc3501506d484b8da4676a8264ce01f20aa1cf68dd0565657ea45f",
+    "tools/test-shell-ui.cjs": "0932e619dbfffbe62fedfe2f054048feae5bce1e51ffa4b31e10c4269cf2555a",
+    "tools/test-target-size-ui.cjs": "908fe3d9085f217646a25e674ce4c9e7c344a2f8059a8215e7a517c9c1638c28",
+    "tools/test-ui.cjs": "e8a0a79b0081a01a81adebb059ebba68c0c28324290e9b22c21731381e10af9b",
+    "tools/test-wide-layout.cjs": "b6c5a03eaadf02443c6fb963b72192d3de0f7aefe0b51527294f922c775bff38",
+    "tools/test.py": "542c430c2a0ce5e2d09014a69efd1b8d4d7e061fd57ea8ee3aee09e0671cd7db",
+    "tools/test_macos.py": "074b9ba14ab411245f4a25914927843705ec7ed475ce41854550d5f805bb56b2",
+    "tools/test_macos_installer.py": "e5d4108ed58b80f124433a8b38e292c7a4c2d1f16de43c53700a6d435b62270b",
+    "tools/ui-test-runtime.cjs": "edbb815663da3794d4384c3828c7d7f601ed5e6990420a2a8803ef5d10b339f7",
+    "tools/ui_test_server.py": "c96ea0aa8e34cd0523a7e2e906d78497128f0bb858c9827dde9c34289f4741b2",
+    "tools/vendor_swagger.py": "4e21e40ff689f714ce30925967c2bad418271fb4376c315ca798040014a95eb5",
+    "tools/verify_msi_payload.py": "572e1d601489dfc7e0c58b7f94c5aaca3be9881105305b934a5a5b6d547ef83c",
+    "tools/verify_shell_package.py": "2ba56ca0c2efd1393334b5d723fd7b4137e0f59a49b4437112aaee81d35bafbb"
+  },
+  "inventory_sha256": "e6c2cc2023b6fff6cc28232f9338cbe1fb233f36d74a0c8e77a4a945dc464806",
+  "audit": {
+    "backend_python_files": 92,
+    "internal_import_occurrences": 340,
+    "method": "AST imports include imports inside functions; dynamic strings and runtime side effects require separate review."
+  }
+}

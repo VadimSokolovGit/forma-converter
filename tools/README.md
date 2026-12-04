@@ -1,29 +1,63 @@
-# Каталог инструментов Forma
+# Инструменты Forma
 
-Команды сохраняют прежние пути: на них ссылаются CI, spec, документация и внешние
-пользовательские сценарии. Организация по назначению приведена ниже; общий вход
-в проверки — test.py. Перемещение скриптов без проверки ссылок не требуется.
-Все команды запускаются из корня проекта, а не из этой папки.
+Команды выполняются из корня проекта. Реализации разделены по назначению;
+прежние tools/*.py/ps1/sh/cjs и tools/benchmarks команды сохранены как короткие
+совместимые delegates. Setup/start/test/check остаются стабильными точками входа.
 
-| Область | Инструменты |
+```text
+tools/
+  build/
+    build-desktop.ps1, build-macos.sh
+    project_metadata.py, sync_dependencies.py
+    prepare_calibre.py, prepare_macos.py, fetch_ocr_models.py
+    prepare-webview2.ps1, make_desktop_icon.py, vendor_swagger.py
+  packaging/
+    build-installer.ps1, build-msi.ps1, finalize-installer.ps1
+    package_desktop.py, package_macos.py
+    installer_layout.py, msi_layout.py, shell_integrations.py
+    prepare_msi_toolchain.py
+  diagnostics/
+    msi_info.py, verify_msi_payload.py, verify_shell_package.py
+    capture-css-baseline.cjs, compare-css-captures.py
+    benchmark-installer-start.ps1, benchmark-installer-extract.ps1
+    benchmarks/                  conversion/batch measurements and instructions
+  test.py, check.ps1              stable test runners
+  setup.*, start.*               stable user commands
+  ...                            compatibility delegates only
+```
+
+| Задача | Каноническая команда/модуль |
 | --- | --- |
-| Установка и запуск | setup.cmd/setup.ps1, start.cmd, start-desktop.ps1 |
-| Зависимости и версия | sync_dependencies.py, project_metadata.py |
-| Подготовка ресурсов | prepare_calibre.py, prepare_macos.py, fetch_ocr_models.py, prepare-webview2.ps1, prepare_msi_toolchain.py, make_desktop_icon.py |
-| Desktop build | build-desktop.ps1, build-macos.sh; spec находятся в deploy/ |
-| Упаковка | package_desktop.py, package_macos.py, build-installer.ps1 → build-msi.ps1 → finalize-installer.ps1 |
-| Installer layout | installer_layout.py, msi_layout.py, msi_info.py, shell_integrations.py, verify_shell_package.py |
-| Исходные тесты | test.py, check.ps1; каталог config/test-suites.json |
-| Browser | ui-test-runtime.cjs, ui_test_server.py, test-ui.cjs, test-*-ui.cjs; модули test-format-preview.cjs и test-wide-layout.cjs вызываются основным сценарием |
-| Frozen smoke | smoke_reliability.py, smoke_compression.py, smoke_pdf_editor.py, smoke_photo_settings.py и остальные smoke_*.py |
-| Установка/обновление | test-installer.ps1, test-installer-sandbox.ps1, test-msi.ps1, test-msi-upgrade.ps1, test-msi-dialogs.ps1, test-isolated-installer.ps1 |
-| Диагностика UI | capture-css-baseline.cjs, compare-css-captures.py, benchmark-installer-*.ps1 |
+| Версия и dependency metadata | build/project_metadata.py, build/sync_dependencies.py |
+| Подготовка движков и ресурсов | build/prepare_*.py, fetch_ocr_models.py, prepare-webview2.ps1 |
+| Desktop source build | build/build-desktop.ps1 или build/build-macos.sh |
+| MSI | packaging/build-installer.ps1 → build-msi.ps1 → finalize-installer.ps1 |
+| Portable/macOS package | packaging/package_desktop.py, package_macos.py |
+| Layout и shell integration | packaging/installer_layout.py, msi_layout.py, shell_integrations.py |
+| Read-only MSI inspection | diagnostics/msi_info.py, verify_msi_payload.py, verify_shell_package.py |
+| CSS/benchmark diagnostics | diagnostics/capture-css-baseline.cjs, compare-css-captures.py, benchmarks/ |
+| Source/browser tests | test.py/check.ps1; реализации — tests/unit, integration, browser |
+| Frozen/installer checks | tests/integration/frozen и tests/installer; здесь остаются совместимые commands |
 
-Обычные quick/python/browser группы не собирают и не устанавливают MSI/PKG.
-Frozen smoke требует готовую release-сборку. Installer lifecycle требует явно доступную
-одноразовую Windows/VM; прочитайте [INSTALLER-TESTING.md](../docs/INSTALLER-TESTING.md).
-Локальные отчёты и cache находятся в storage, сборки — в release. Скрипты legacy
-проверок сохранены ради воспроизводимости; новый основной Windows installer — MSI.
+Безопасные команды проверки metadata и исходников:
 
-[Запуск проверок](../docs/TESTING.md) · [Разработка](../docs/DEVELOPMENT.md) ·
-[Карта проекта](../docs/CODE-MAP.md) · [Зависимости](../docs/DEPENDENCIES.md)
+```powershell
+.venv/Scripts/python.exe tools/build/project_metadata.py
+.venv/Scripts/python.exe tools/build/sync_dependencies.py --check
+.venv/Scripts/python.exe tools/test.py quick
+```
+
+Helper modules импортируются по tools.build.*, tools.packaging.* и tools.diagnostics.*.
+Legacy imports дают тот же canonical object; registry — config/tool-module-aliases.json.
+Скрипты с непосредственным созданием архивов/иконок, загрузками и benchmarks остаются
+явными CLI; их перенос проверяется syntax/inert probes, без запуска этих операций.
+Generated dependency headers намеренно сохраняют стабильные старые команды.
+
+Source/browser all не собирает и не устанавливает MSI/PKG. Native build/sign/install
+проверяется отдельно на этапе 9; frozen smoke требует готовую сборку, installer
+lifecycle — disposable систему. Данные/cache/reports находятся в storage, сборки —
+в release. tools/build является исходным кодом и не должен исключаться из snapshots
+как generated build directory; генерируемые файлы находятся в storage/build.
+
+[Структура tools](../docs/TOOLS-STRUCTURE.md) · [Тесты](../docs/TESTING.md) ·
+[Installer lifecycle](../docs/INSTALLER-TESTING.md) · [Разработка](../docs/DEVELOPMENT.md).

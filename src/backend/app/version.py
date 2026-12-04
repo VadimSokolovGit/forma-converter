@@ -1,5 +1,6 @@
-"""Application and distribution version, including frozen desktop builds."""
+"""Compatibility module alias; one canonical implementation and shared state."""
 
-from pathlib import Path
+import importlib
+import sys
 
-__version__ = Path(__file__).with_name("VERSION").read_text("utf-8").strip()
+sys.modules[__name__] = importlib.import_module('infrastructure.version')

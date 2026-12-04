@@ -2,17 +2,20 @@
 import os
 import platform
 from pathlib import Path
+import json
 
 from PyInstaller.config import CONF
 from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 root = Path(SPECPATH).resolve().parents[1]
 import sys
-sys.path.insert(0, str(root / 'tools'))
-version = (root / 'src/backend/app/VERSION').read_text('utf-8').strip()
+sys.path.insert(0, str(root / 'src/backend'))
+sys.path.insert(0, str(root))
+from tools.packaging.shell_integrations import mac_info
+version = (root / 'src/backend/infrastructure/VERSION').read_text('utf-8').strip()
 datas = [(str(root / 'src/frontend'), 'frontend'),
          (str(root / 'src/backend/resources'), 'resources')]
-datas += [(str(root / 'src/backend/app/VERSION'), 'app')]
+datas += [(str(root / 'src/backend/infrastructure/VERSION'), 'infrastructure')]
 binaries = []
 imports = ['webview.platforms.cocoa', 'uvicorn.logging', 'uvicorn.loops.auto',
            'uvicorn.protocols.http.h11_impl', 'uvicorn.lifespan.on']
@@ -24,6 +27,15 @@ for package in ('webview', 'imageio_ffmpeg', 'pillow_heif', 'pypdfium2_raw', 'pd
     binaries += package_binaries
     imports += package_imports
 imports += collect_submodules('PIL')
+imports += collect_submodules('app')
+imports += collect_submodules('forma_desktop')
+imports += collect_submodules('domain')
+imports += collect_submodules('infrastructure')
+imports += collect_submodules('services')
+imports += collect_submodules('api')
+imports += collect_submodules('desktop')
+imports += ['bootstrap']
+imports += list(json.loads((root / 'config/backend-module-aliases.json').read_text('utf-8')))
 imports += ['app.converters.' + name for name in
             ('images', 'pdf', 'ocr', 'pdf_word', 'data', 'media', 'office',
              'pdf_editor', 'compression', 'archives', 'markup', 'ebooks')]
@@ -35,7 +47,7 @@ analysis = Analysis([str(root / 'src/backend/desktop.py')],
               'tkinter', 'pytest', 'matplotlib', 'scipy'], noarchive=False)
 cache = CONF['code_cache'].get(id(analysis.pure), {})
 for name in tuple(cache):
-    if name.startswith(('app.', 'forma_desktop.')):
+    if name in ('bootstrap', 'api', 'desktop') or name.startswith(('app.', 'forma_desktop.', 'domain.', 'infrastructure.', 'services.', 'api.', 'desktop.')):
         cache.pop(name)
 pyz = PYZ(analysis.pure)
 identity = os.environ.get('FORMA_CODESIGN_IDENTITY') or None
@@ -47,6 +59,6 @@ app = BUNDLE(collection, name='Forma.app',
     icon=str(root / 'storage/build/macos/Forma.icns'),
     bundle_identifier='local.forma.converter', version=version,
     codesign_identity=identity,
-    info_plist={**__import__('shell_integrations').mac_info(), 'CFBundleDisplayName': 'Forma', 'CFBundleShortVersionString': version,
+    info_plist={**mac_info(), 'CFBundleDisplayName': 'Forma', 'CFBundleShortVersionString': version,
                 'LSMinimumSystemVersion': '15.0', 'NSHighResolutionCapable': True,
                 'NSPrincipalClass': 'NSApplication'})

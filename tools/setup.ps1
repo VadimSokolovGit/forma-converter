@@ -55,7 +55,7 @@ if ($pipExitCode -ne 0) {
     }
     if ($LASTEXITCODE -ne 0) { throw 'Could not install pip in .venv.' }
 }
-& $venvPython tools/sync_dependencies.py --check
+& $venvPython tools/build/sync_dependencies.py --check
 if ($LASTEXITCODE -ne 0) { throw 'Dependency metadata is out of date.' }
 $pythonMinor = & $venvPython -c 'import sys; print(sys.version_info.minor)'
 if ($pythonMinor -eq '12') {
@@ -65,6 +65,6 @@ if ($pythonMinor -eq '12') {
     & $venvPython -m pip install -r requirements/requirements.txt
 }
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed. Check your internet connection.' }
-& $venvPython tools\fetch_ocr_models.py
+& $venvPython tools\build\fetch_ocr_models.py
 if ($LASTEXITCODE -ne 0) { throw 'OCR model installation failed. Check your internet connection.' }
 Write-Host 'Forma is ready. Use the launcher in the project root.' -ForegroundColor Green

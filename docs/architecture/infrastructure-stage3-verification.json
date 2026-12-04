@@ -1,0 +1,2309 @@
+{
+  "date": "2026-11-02",
+  "stage": 3,
+  "status": "completed",
+  "application_version": "1.2.24",
+  "summary": {
+    "python_passed": 491,
+    "python_skipped": 1,
+    "node_passed": 74,
+    "browser_suites_passed": 16,
+    "ruff": "passed",
+    "dependencies": "passed",
+    "baseline_stage2_cases_preserved": 433,
+    "automatic_parameter_id_renames": 3,
+    "new_infrastructure_cases": 59,
+    "module_aliases": 49,
+    "infrastructure_python_files": 57,
+    "domain_python_files": 18,
+    "services_python_files": 2
+  },
+  "full_run": {
+    "path": "storage/test-results/runs/20261102-015931-24080",
+    "groups": [
+      {
+        "name": "dependencies",
+        "code": 0,
+        "seconds": 0.17
+      },
+      {
+        "name": "lint",
+        "code": 0,
+        "seconds": 0.27
+      },
+      {
+        "name": "python",
+        "code": 0,
+        "seconds": 311.38
+      },
+      {
+        "name": "javascript",
+        "code": 0,
+        "seconds": 1.36
+      },
+      {
+        "name": "test-preferences-ui",
+        "code": 0,
+        "seconds": 10.69
+      },
+      {
+        "name": "test-frontend-lifecycle-ui",
+        "code": 0,
+        "seconds": 7.48
+      },
+      {
+        "name": "test-localized-state-ui",
+        "code": 0,
+        "seconds": 10.22
+      },
+      {
+        "name": "test-presets-ui",
+        "code": 0,
+        "seconds": 7.73
+      },
+      {
+        "name": "test-archive-ui",
+        "code": 0,
+        "seconds": 8.22
+      },
+      {
+        "name": "test-compression-ui",
+        "code": 0,
+        "seconds": 12.89
+      },
+      {
+        "name": "test-target-size-ui",
+        "code": 0,
+        "seconds": 12.02
+      },
+      {
+        "name": "test-pdf-editor-ui",
+        "code": 0,
+        "seconds": 9.48
+      },
+      {
+        "name": "test-image-editor-ui",
+        "code": 0,
+        "seconds": 9.78
+      },
+      {
+        "name": "test-editor-text-ui",
+        "code": 0,
+        "seconds": 7.41
+      },
+      {
+        "name": "test-scan-editor-ui",
+        "code": 0,
+        "seconds": 15.0
+      },
+      {
+        "name": "test-shell-ui",
+        "code": 0,
+        "seconds": 10.06
+      },
+      {
+        "name": "test-ui",
+        "code": 0,
+        "seconds": 30.11
+      },
+      {
+        "name": "test-settings-ui",
+        "code": 0,
+        "seconds": 6.72
+      },
+      {
+        "name": "test-photo-ui",
+        "code": 0,
+        "seconds": 8.2
+      },
+      {
+        "name": "test-file-grid-ui",
+        "code": 0,
+        "seconds": 9.31
+      }
+    ],
+    "command": "NODE_PATH=config/ui-tests/node_modules; python tools/test.py all --browser msedge"
+  },
+  "initial_targeted_checks": {
+    "existing_cases_passed": 77,
+    "new_boundary_cases_passed": 59
+  },
+  "final_targeted_check": {
+    "path": "storage/architecture-stage3/final-cancellation-junit.xml",
+    "passed": 1,
+    "reason": "Owned-child cleanup verifies PID plus creation time and waits for complete marker; overlaps full-run case."
+  },
+  "python_cases": [
+    {
+      "id": "tests.test_api.test_static_and_catalog",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_rejects_invalid_uploads",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_options_validation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_cross_origin_and_host",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_request_size_before_multipart_parsing",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_corrupted_image_is_reported_and_cleaned",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_filename_paths_and_deletion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_history_survives_restart",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_expired_jobs_and_interrupted_jobs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_orphan_upload_is_removed_on_startup",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_file_limit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_inspect_image_without_extension",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_extensionless_png_converts_to_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_inspect_unknown_content_gives_actionable_error",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api.test_inspect_png_with_unknown_suffix",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_http_routes_and_creation_status_codes_are_preserved",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_factories_have_independent_job_services_and_shutdown",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_lifespan_releases_queue_on_exception",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_desktop_local_server_serves_assembled_api",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_api_assembly.test_failed_cleaner_does_not_prevent_queue_shutdown",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_catalog_and_selected_extraction[zip]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_catalog_and_selected_extraction[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_catalog_and_selected_extraction[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_folder_and_independent_archive_choices",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_unsafe_members_rejected_before_extraction",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_plain_gzip_single_member",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_empty_or_unknown_selection_does_not_extract_everything[selection0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_archive_preview.test_empty_or_unknown_selection_does_not_extract_everything[selection1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_backend_message_contract.test_backend_message_codes_are_declared_by_frontend",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_batch_launches_one_process_and_keeps_order",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_batch_failure_publishes_successful_outputs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_ocr_batch_restores_working_directory",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_zip_is_lazy_cached_and_preserves_duplicate_names",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_concurrent_archive_creation_protects_files_and_reuses_zip",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_failed_zip_can_be_retried_without_leaking_download_lock",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_text_zip_uses_compression",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_batch_and_archives.test_interrupted_zip_response_releases_download",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_comparison.test_original_survives_success_and_restart_with_provenance",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_comparison.test_arbitrary_pdf_page_and_zoom",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_comparison.test_retained_originals_share_retry_quota",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_comparison.test_original_indices_do_not_expose_arbitrary_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_archive_roundtrip[zip]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_archive_roundtrip[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_archive_roundtrip[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_archive_roundtrip[xz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_image_compression_keeps_format_and_pixels",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_pdf_compression",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_extract_rejects_traversal",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_rotation_is_not_undone_by_original_size_fallback",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression.test_pdf_compression_preserves_selected_rotation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression_budget.test_weighted_allocation_and_both_limits",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression_budget.test_no_unnecessary_budget_for_small_originals",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression_budget.test_actual_batch_budget_survives_parallel_grouping",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_compression_budget.test_unreachable_total_is_not_silently_ignored",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[webp]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[gif]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[bmp]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[tiff]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[ico]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_formats[avif]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_image_resize_limits_longest_side",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_merge_images_and_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[webp]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[tiff]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_exports[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_pdf_without_text_reports_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_multiframe_tiff_becomes_multipage_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_csv_xlsx_json_roundtrip",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_zip_duplicate_names",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_real_docx_to_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[mp3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[wav]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[flac]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[aac]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[ogg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[m4a]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[opus]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[aiff]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_audio_conversions[wma]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mp4]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mkv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mov]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[avi]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[webm]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[m4v]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[wmv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mpeg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[mpg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[3gp]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion.test_video_conversions[gif]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion_message_metadata.test_missing_worksheet_keeps_user_name_as_parameter",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion_message_metadata.test_damaged_icc_keeps_specific_failure_and_can_be_removed",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_conversion_message_metadata.test_svg_external_resource_rejection_has_same_code_in_preview_and_conversion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_source_paths_keep_web_storage_and_assets",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_frozen_paths_use_bundled_resources_and_user_storage",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_desktop_source_can_override_storage_for_testing",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_frozen_office_worker_is_not_started_as_python_module",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_source_office_worker_keeps_module_execution",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_single_instance_guard_releases_handle",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop.test_desktop_server_uses_free_port_and_stops",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_automatic_save_survives_job_deletion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_existing_names_and_repeated_save_do_not_overwrite",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_preferences_and_saved_files_survive_restart",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_manual_save_and_deleted_result_recovery",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_save_failure_does_not_fail_conversion",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_native_bridge_only_opens_known_results",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_cannot_choose_temporary_job_folder",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_auto_save_finishes_before_job_is_done",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_desktop_results.test_save_copies_bytes_instead_of_moving",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_domain_imports_only_pure_dependencies_and_has_no_io_calls",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_domain_can_import_without_app_engines_http_or_desktop",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[models]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[settings]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[input_files]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[job_status]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[execution_plan]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[compression_budget]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[failure_categories]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[notices]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[option_selection]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_cancellation_is_one_exception_across_state_rules_and_worker",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_domain_rule_errors_are_transport_free_and_legacy_request_status_survives[settings0-jpg-1-merge_pdf_only-400]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_domain_rule_errors_are_transport_free_and_legacy_request_status_survives[settings1-zip-2-compression_total_minimum-429]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_final_input_projection_uses_the_supplied_clock_and_does_not_mutate_history",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_old_history_and_preset_roundtrip_keep_ids_settings_and_status",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_domain_boundaries.test_packaging_discovers_the_domain_package",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.media-ffmpeg-media]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.ebooks-calibre-ebooks]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.markup-pandoc-markup]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[private diagnostic-engine_process_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[Invalid data found-media_read_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[Stream map '0:a' matches no streams-media_audio_missing]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_process_start_and_timeout_preserve_specific_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_engine_message_metadata.test_office_and_book_rejections_preserve_messages",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_error_keeps_legacy_args_and_copies_parameters",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_http_and_native_preserve_identical_preparation_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_native_legacy_error_shape_is_unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_failure_identity_does_not_replace_legacy_category",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_error_metadata.test_legacy_history_does_not_guess_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rendering[png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rendering[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rendering[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rejects_resources_and_bombs[<svg xmlns=\"http://www.w3.org/2000/svg\"><image href=\"file:///C:/secret.png\"/></svg>]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rejects_resources_and_bombs[<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"90000\" height=\"90000\"/>]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_svg_rejects_resources_and_bombs[<!DOCTYPE svg [<!ENTITY x SYSTEM \"file:///etc/passwd\">]><svg>&x;</svg>]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[tar]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[gz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[bz2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[xz]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[../outside]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[C:/secret]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[folder/../../secret]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[file.txt:stream]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_rejects_unsafe_paths[CON.txt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_archive_symlink_and_expansion_budget",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[html]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[epub]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_markdown_outputs_preserve_text[fb2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_html_sanitizes_active_content_and_remote_resources",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_extended_catalog_and_raw_failure",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_kindle_roundtrip[mobi]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_kindle_roundtrip[azw3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_extended_formats.test_epub_roundtrip_preserves_embedded_image",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[password OCR \\u0441\\u043b\\u0438\\u0448\\u043a\\u043e\\u043c \\u0431\\u043e\\u043b\\u044c\\u0448\\u043e\\u0439]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[\\u0443\\u0441\\u0442\\u0430\\u043d\\u043e\\u0432\\u0438\\u0442\\u0435 \\u0434\\u0432\\u0438\\u0436\\u043e\\u043a]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[\\u043d\\u0435\\u0442 \\u043b\\u0438\\u0441\\u0442\\u0430]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[pdf_password-password_protected]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[data_sheet_missing-sheet_missing]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[media_audio_missing-no_audio]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[data_encoding_write-encoding_error]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[worker_input_timeout-timeout]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[native_source_changed-source_changed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[media_copy_incompatible-container_incompatible]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[image_frames_limit-limit_exceeded]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_known_identity_ignores_words_and_locale[ocr_text_missing-ocr_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_exception_types_override_untrusted_diagnostic_words",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_component_action_is_the_platform_hint[win32]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_component_action_is_the_platform_hint[darwin]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_failure_categories.test_category_registry_is_disjoint",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_file_identity.test_reordered_and_removed_files_keep_settings_in_parallel",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_file_identity.test_old_history_migrates_to_stable_ids_and_keeps_file_options",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_file_identity.test_duplicate_or_incomplete_file_identity_rejected_before_reservation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_hint_metadata.test_component_hint_keeps_platform_and_installer_option[win32-hint_component_windows]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_hint_metadata.test_component_hint_keeps_platform_and_installer_option[darwin-hint_component_mac]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_hint_metadata.test_missing_ocr_admission_carries_nested_hint_and_preserves_detail",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_image_editor.test_original_resolution_and_transparency",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_image_editor.test_rejects_documents_and_corrupt_images",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_image_editor.test_native_edited_copy_is_granted_and_original_is_untouched",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_infrastructure_never_imports_legacy_transport_or_service_implementations",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_every_infrastructure_module_imports_without_legacy_or_http",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.archive_contents-infrastructure.engines.archive_contents]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.config-infrastructure.config]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.conversion_worker-infrastructure.workers.conversion]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.archives-infrastructure.engines.converters.archives]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.compression-infrastructure.engines.converters.compression]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.data-infrastructure.engines.converters.data]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.ebooks-infrastructure.engines.converters.ebooks]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.images-infrastructure.engines.converters.images]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.input_rotation-infrastructure.engines.converters.input_rotation]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.markup-infrastructure.engines.converters.markup]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.media-infrastructure.engines.converters.media]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.media_probe-infrastructure.engines.converters.media_probe]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.ocr-infrastructure.engines.converters.ocr]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.office-infrastructure.engines.converters.office]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf-infrastructure.engines.converters.pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf_editor-infrastructure.engines.converters.pdf_editor]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf_word-infrastructure.engines.converters.pdf_word]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.photo_settings-infrastructure.engines.converters.photo_settings]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.process-infrastructure.processes.runner]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.special_images-infrastructure.engines.converters.special_images]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.target_size-infrastructure.engines.converters.target_size]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.worker-infrastructure.processes.conversion]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.dependencies-infrastructure.engines.capabilities]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.execution-infrastructure.processes.execution]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.failure-domain.failure]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.image_editor-infrastructure.editors.images]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.inspection-infrastructure.files.inspection]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.installation-infrastructure.installation]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_downloads-infrastructure.storage.job_downloads]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_history-infrastructure.storage.job_history]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_scheduler-infrastructure.processes.job_scheduler]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.media_progress-infrastructure.engines.media_progress]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.ocr_resources-infrastructure.engines.ocr_resources]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.ocr_worker-infrastructure.workers.ocr]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.office_worker-infrastructure.workers.office]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.paths-infrastructure.paths]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_progress-infrastructure.engines.pdf_progress]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_text-infrastructure.engines.pdf_text]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_word_worker-infrastructure.workers.pdf_word]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.presets-infrastructure.storage.presets]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.preview-infrastructure.previews]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.process_tree-infrastructure.processes.process_tree]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.resources-infrastructure.processes.resources]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_editor-infrastructure.editors.scans]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_processing-infrastructure.editors.scan_processing]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_worker-infrastructure.workers.scan]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.temporary_files-infrastructure.storage.temporary_files]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.timeouts-infrastructure.processes.timeouts]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.version-infrastructure.version]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_scheduler_accepts_executor_port_and_preserves_cancel_state[True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_scheduler_accepts_executor_port_and_preserves_cancel_state[False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_real_owned_child_is_stopped_on_cancellation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_ocr_models_resolve_after_the_extra_package_level[False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_ocr_models_resolve_after_the_extra_package_level[True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_version_and_source_paths_have_one_canonical_location",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_old_and_new_worker_entrypoints_convert_in_an_owned_workspace[app.conversion_worker]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_infrastructure_boundaries.test_old_and_new_worker_entrypoints_convert_in_an_owned_workspace[infrastructure.workers.conversion]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_stable_eta_requires_time_and_samples_and_expires_on_stall",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_eta_hidden_for_unknown_duration_variable_speed_and_finalization",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_progress_snapshot_contains_fast_completed_and_failed_inputs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_raw_progress_clears_previous_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_real_fast_batch_preserves_every_state_size_and_timestamp",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_live_progress_identifies_running_and_waiting_and_cancel_rolls_back",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_real_parallel_callbacks_include_every_input_terminal_state",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_final_snapshot_recovers_states_when_progress_file_is_unavailable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_progress.test_failed_publication_does_not_leave_ready_input",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_individual_turns_follow_batch_indices_across_parallel_lanes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_pdf_turn_preserves_vector_pages_and_original",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_pdf_render_applies_turn",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_invalid_input_turns_rejected[angles0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_input_rotation.test_invalid_input_turns_rejected[angles1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_installer_layout.test_distribution_partition_is_complete_and_disjoint",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_installer_layout.test_component_advice_points_to_single_installer",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_installer_layout.test_ocr_models_without_native_engine_are_unavailable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_repository_validates_transition_before_mutating_snapshot",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[done]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[partial]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[failed]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[cancelled]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_cancellation_wins_race_with_final_publication",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_lifecycle.test_closed_scheduler_rejects_reservation_without_creating_directory",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_web_and_native_reject_same_request[../pdf-options0-400]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_web_and_native_reject_same_request[mp3-options1-400]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_web_and_native_reject_same_request[xlsx-options2-400]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_web_and_native_reject_same_request[zip-options3-429]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_missing_engine_has_same_message_and_no_job",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_job_preparation.test_filename_rules_are_transport_independent",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_file_no_copy_and_never_deleted",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_large_audio_over_http_limit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_sheet_list_and_export",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_uppercase_markup",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_modified_during_conversion_does_not_publish_results",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_extensionless_image_keeps_original_name",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_bridge_uses_dialog_grants",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_native_cancel_and_retry_preserve_original",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_modified_deleted_and_unknown_grants_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_local_inputs.test_disk_space_and_memory_admission",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_macos.test_mac_data_is_outside_readonly_application",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_macos.test_finder_receives_separate_path_argument",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_macos.test_mac_uses_cocoa_without_edge_runtime",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_macos.test_native_finder_service_provider",
+      "status": "skipped",
+      "reason": "Native Cocoa test requires macOS"
+    },
+    {
+      "id": "tests.test_media_modes.test_remux_preserves_encoded_video_and_all_audio_packets[mkv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_remux_preserves_encoded_video_and_all_audio_packets[mov]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_copy_rejects_incompatible_codecs_with_action",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_software_encoding_profiles[fast]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_software_encoding_profiles[balanced]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_software_encoding_profiles[quality]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_encoder_listing_is_not_enough_for_hardware_support",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_real_encode_falls_back_to_cpu_after_hardware_failure",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_failed_remux_falls_back_and_keeps_warning",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_invalid_processing_options_rejected[video_mode]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_invalid_processing_options_rejected[video_encoder]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_media_modes.test_invalid_processing_options_rejected[ocr_profile]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_native_message_metadata.test_result_error_retains_valueerror_and_legacy_args",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_native_message_metadata.test_registration_keeps_legacy_rows_names_and_separate_causes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_native_message_metadata.test_saved_error_metadata_survives_restart_and_clears_after_success",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_native_message_metadata.test_result_wrapper_preserves_underlying_pin_failure",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_real_bilingual_ocr[txt-png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_real_bilingual_ocr[txt-pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_real_bilingual_ocr[docx-png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_real_bilingual_ocr[docx-pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_mixed_pdf_preserves_digital_layout_and_scan",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_force_ocr_existing_text_layer",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_multipage_tiff_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_disabled_ocr_reports_how_to_enable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_invalid_ocr_options_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_ocr.test_ocr_assets_and_frozen_command",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_optional_components.test_missing_component_has_installation_advice",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_optional_components.test_external_ocr_models_discovered_in_frozen_base",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_optional_components.test_books_component_discovery",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_twenty_files_use_two_real_processes_and_keep_order",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_shared_budget_limits_heavy_work_and_memory[True-100]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_shared_budget_limits_heavy_work_and_memory[False-600]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_waiting_for_memory_is_cancellable",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_raw_remains_heavy_even_when_pillow_recognizes_its_container",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_parallel_conversion.test_one_failed_lane_cancels_siblings_and_releases_resources",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_mixed_document_reuses_single_text_analysis",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_text_only_pdf_does_not_import_ocr_or_word_dependencies",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_fast_ocr_is_explicit_and_recognizes_bilingual_text[png]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_fast_ocr_is_explicit_and_recognizes_bilingual_text[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_analysis.test_empty_pdf_page_does_not_need_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_edit_reorder_rotate_delete",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_edit_split",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_edit_invalid_pages",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_searchable_preserves_artwork[0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_editor.test_searchable_preserves_artwork[90]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_real_encrypted_pdf_preserves_failure_category_and_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_ocr_status_identity_survives_inline_and_process_adapter[False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_ocr_status_identity_survives_inline_and_process_adapter[True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_unexpected_ocr_failure_keeps_safe_status_text",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_ocr_message_metadata.test_worker_error_retains_specific_info_and_legacy_category",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_layout_pdf_becomes_editable_word",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_word_workers_are_isolated",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_scan_still_requires_ocr[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_scan_still_requires_ocr[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_password_protected_word_export",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_pdf_with_empty_user_password",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_frozen_pdf_word_worker_command",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_pdf_word.test_source_pdf_word_worker_command",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[png-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[png-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[png-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[jpg-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[jpg-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[jpg-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[webp-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[webp-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[webp-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[tiff-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[tiff-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[tiff-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[avif-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[avif-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_metadata_policy_and_orientation[avif-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_remove_profile_and_resize_exif",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_background_is_user_color",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_lab_to_srgb_changes_pixels_not_only_tag",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_invalid_background_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[L]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[LA]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[P]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_photo_settings.test_corrupt_icc_can_be_explicitly_removed",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_prepare_calibre.test_portable_wrapper_is_normalized_without_changing_engine_contents[]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_prepare_calibre.test_portable_wrapper_is_normalized_without_changing_engine_contents[Calibre Portable/]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_prepare_calibre.test_engine_extraction_rejects_escape_from_its_own_directory",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_save_reload_apply_delete",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_invalid_profiles_rejected[data0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_invalid_profiles_rejected[data1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_invalid_profiles_rejected[data2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_invalid_profiles_rejected[data3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_duplicate_concurrent_save_and_capacity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_corrupt_store_not_overwritten",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_presets.test_photo_print_dpi_affects_page_size_without_resizing",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_progress_messages.test_pdf_page_progress_serializes_real_page_numbers",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_release_version_is_shared_by_api_and_distribution",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_dependency_inputs_are_generated[requirements.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\nfastapi==0.143.3\\nuvicorn==0.54.0\\npython-multipart==0.0.32\\nPillow==13.0.0\\npillow-heif==1.8.1\\npypdf==6.21.1\\npypdfium2==5.14.0\\nimageio-ffmpeg==0.6.0\\nopenpyxl==3.1.5\\npython-docx==1.2.0\\npdf2docx==0.5.13\\nPyMuPDF==1.26.7\\nnumpy==2.2.6\\nopencv-python-headless==4.12.0.88\\ntesserocr==2.12.0\\ndocxcompose==2.2.0\\nfiletype==1.2.0\\npywin32==312; sys_platform == 'win32'\\nresvg-py==0.5.0\\nrawpy==0.27.1; sys_platform != 'darwin' or platform_machine != 'x86_64'\\nrawpy==0.25.1; sys_platform == 'darwin' and platform_machine == 'x86_64'\\npy7zr==1.1.4\\npypandoc_binary==1.17\\ndefusedxml==0.7.1\\npsutil==7.2.2\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_dependency_inputs_are_generated[requirements-dev.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements.txt\\npytest==9.1.1\\nhttpx==0.28.1\\nruff==0.17.1\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_dependency_inputs_are_generated[requirements-desktop.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements.txt\\npywebview==6.2.1\\npyinstaller==6.22.3\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_dependency_inputs_are_generated[requirements-macos.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements-desktop.txt\\npytest==9.1.1\\nhttpx==0.28.1\\nruff==0.17.1\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows-runtime]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows-dev]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[macos-arm64]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[macos-x86_64]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_frozen_build_includes_canonical_version[desktop]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_project_metadata.test_frozen_build_includes_canonical_version[macos]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_raw_preview.test_embedded_raw_preview_preserves_original_dimensions_and_orientation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_raw_preview.test_missing_raw_thumbnail_does_not_trigger_full_development",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_partial_batch_preserves_outputs_and_retries_only_errors",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_merge_failure_does_not_publish_incomplete_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_expiry_starts_after_completion_and_pins_prevent_cleanup",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_manual_save_does_not_block_other_job_operations",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_preview_pin_released_on_success_and_failure",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_download_response_releases_pin_even_if_transfer_fails",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_pdf_page_cache_avoids_full_file_reads_and_invalidates_changes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_third_preview_waits_for_capacity_instead_of_error",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_long_media_progress_is_allowed_but_stall_is_stopped",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_partial_success_autosaves_only_valid_outputs",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_media_height_fps_and_audio_bitrate_affect_actual_output",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_reliability.test_legacy_options_and_lossless_audio_keep_compatible_defaults",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_partial_retry_rotates_second_and_third_files[web]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_partial_retry_rotates_second_and_third_files[desktop]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_subset_keeps_archive_choices_and_recalculates_compression_plan",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_subset_uses_global_fallbacks_for_older_saved_options",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_retry_options.test_partial_retry_extracts_selected_members_of_correct_archives",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_blank_scan_preserves_legacy_notes_and_coded_notes_through_worker",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_auto_deskew_corrects_known_inclination",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_shadows_are_evened_without_destroying_ink",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_crop_and_black_white_are_explicit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_blank_page_does_not_get_guessed_rotation",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_scan_editor.test_api_and_invalid_parameters",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_service_message_metadata.test_unsafe_archive_keeps_identity_in_listing_and_failed_job",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_service_message_metadata.test_preview_and_profile_conflicts_keep_status_and_safe_codes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_service_message_metadata.test_closed_queue_transition_and_watchdog_are_explicit",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_all_flat_user_fields_roundtrip_through_groups",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_old_history_and_presets_keep_user_values_but_discard_derived_plan",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_incompatible_active_operation_rejected[options0-jpg-1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_incompatible_active_operation_rejected[options1-pdf-2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_incompatible_active_operation_rejected[options2-pdf-1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_incompatible_active_operation_rejected[options3-zip-2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_settings_models.test_inactive_profile_settings_retained_and_plan_separate",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_sheet_listing_and_named_export",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[csv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[tsv]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[json]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-8-sig]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-8]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_encoding_delimiter_and_quoting[cp1251]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-16]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_missing_sheet_is_actionable_and_publishes_nothing",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_invalid_options_are_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_sheet_export.test_csv_and_sparse_json_limits_before_building_rows",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_multiple_invocations_coalesce_and_grant_ids",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_cold_start_and_actions_are_separate",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_compression_accepts_multiple_arbitrary_files_for_archiving",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_compression_context_command_is_separate_and_quotes_file_paths",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_bad_requests_do_not_grant_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_os_manifests_quote_paths_and_preserve_default_apps",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_native_cocoa_policy_is_scoped_to_desktop",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_shell_integration.test_openwith_adds_candidates_without_changing_defaults",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_images_reach_actual_size_and_keep_format[png-18000]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_images_reach_actual_size_and_keep_format[jpg-60000]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_images_reach_actual_size_and_keep_format[webp-30000]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_already_small_keeps_original",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_unreachable_pdf_is_honest_and_preserves_pages",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_target_size.test_real_video_target",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_preview_pdf_and_image_without_retaining_upload",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_preview_protected_and_invalid_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_output_preview_and_before_after_sizes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_queued_and_running_cancel_then_retry",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_failed_job_retry_keeps_options_and_uses_new_id",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_retry_survives_restart",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_retry_cache_quota",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_tasks_and_previews.test_cancel_stops_real_process_and_its_child",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_release_deletes_only_owned_copy_after_last_grant",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_active_reader_protects_copy_after_grant_release",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_job_and_recovery_protect_copy_until_history_deleted",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_restart_cleans_orphan_from_old_editor_without_touching_other_files",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_failed_registration_does_not_leak_new_editor_copy",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_workspace_cleanup_preserves_live_owner_and_unknown_directories",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_temporary_files.test_managed_workspace_removed_on_exception",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_transport_messages.test_invalid_scan_survives_worker_http_and_native",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_transport_messages.test_editor_validation_and_request_rejections_have_safe_codes",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_transport_messages.test_native_validation_and_oserror_keep_safe_generic_text",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_warning_metadata.test_legacy_warning_consumer_still_receives_strings_and_drains_records",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_warning_metadata.test_deduplication_keeps_order_and_every_input_index",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_warning_metadata.test_real_worker_warnings_keep_both_sources_and_reload_history",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_json_output_cannot_collide_with_protocol[request]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_json_output_cannot_collide_with_protocol[progress]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_json_output_cannot_collide_with_protocol[result]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_protocol_cleaned_after_failure_or_cancel[Cancelled]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_worker_protocol.test_protocol_cleaned_after_failure_or_cancel[RuntimeError]",
+      "status": "passed"
+    }
+  ],
+  "baseline_id_renames": {
+    "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[app.converters.ebooks-calibre-ebooks]": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.ebooks-calibre-ebooks]",
+    "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[app.converters.markup-pandoc-markup]": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.markup-pandoc-markup]",
+    "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[app.converters.media-ffmpeg-media]": "tests.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.media-ffmpeg-media]"
+  },
+  "baseline_ids_missing_after_explicit_renames": [],
+  "new_test_ids": [
+    "tests.test_infrastructure_boundaries.test_every_infrastructure_module_imports_without_legacy_or_http",
+    "tests.test_infrastructure_boundaries.test_infrastructure_never_imports_legacy_transport_or_service_implementations",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.archive_contents-infrastructure.engines.archive_contents]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.config-infrastructure.config]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.conversion_worker-infrastructure.workers.conversion]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.archives-infrastructure.engines.converters.archives]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.compression-infrastructure.engines.converters.compression]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.data-infrastructure.engines.converters.data]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.ebooks-infrastructure.engines.converters.ebooks]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.images-infrastructure.engines.converters.images]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.input_rotation-infrastructure.engines.converters.input_rotation]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.markup-infrastructure.engines.converters.markup]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.media-infrastructure.engines.converters.media]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.media_probe-infrastructure.engines.converters.media_probe]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.ocr-infrastructure.engines.converters.ocr]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.office-infrastructure.engines.converters.office]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf-infrastructure.engines.converters.pdf]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf_editor-infrastructure.engines.converters.pdf_editor]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf_word-infrastructure.engines.converters.pdf_word]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.photo_settings-infrastructure.engines.converters.photo_settings]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.process-infrastructure.processes.runner]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.special_images-infrastructure.engines.converters.special_images]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.target_size-infrastructure.engines.converters.target_size]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.worker-infrastructure.processes.conversion]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.dependencies-infrastructure.engines.capabilities]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.execution-infrastructure.processes.execution]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.failure-domain.failure]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.image_editor-infrastructure.editors.images]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.inspection-infrastructure.files.inspection]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.installation-infrastructure.installation]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_downloads-infrastructure.storage.job_downloads]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_history-infrastructure.storage.job_history]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_scheduler-infrastructure.processes.job_scheduler]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.media_progress-infrastructure.engines.media_progress]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.ocr_resources-infrastructure.engines.ocr_resources]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.ocr_worker-infrastructure.workers.ocr]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.office_worker-infrastructure.workers.office]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.paths-infrastructure.paths]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_progress-infrastructure.engines.pdf_progress]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_text-infrastructure.engines.pdf_text]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_word_worker-infrastructure.workers.pdf_word]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.presets-infrastructure.storage.presets]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.preview-infrastructure.previews]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.process_tree-infrastructure.processes.process_tree]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.resources-infrastructure.processes.resources]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_editor-infrastructure.editors.scans]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_processing-infrastructure.editors.scan_processing]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_worker-infrastructure.workers.scan]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.temporary_files-infrastructure.storage.temporary_files]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.timeouts-infrastructure.processes.timeouts]",
+    "tests.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.version-infrastructure.version]",
+    "tests.test_infrastructure_boundaries.test_ocr_models_resolve_after_the_extra_package_level[False]",
+    "tests.test_infrastructure_boundaries.test_ocr_models_resolve_after_the_extra_package_level[True]",
+    "tests.test_infrastructure_boundaries.test_old_and_new_worker_entrypoints_convert_in_an_owned_workspace[app.conversion_worker]",
+    "tests.test_infrastructure_boundaries.test_old_and_new_worker_entrypoints_convert_in_an_owned_workspace[infrastructure.workers.conversion]",
+    "tests.test_infrastructure_boundaries.test_real_owned_child_is_stopped_on_cancellation",
+    "tests.test_infrastructure_boundaries.test_scheduler_accepts_executor_port_and_preserves_cancel_state[False]",
+    "tests.test_infrastructure_boundaries.test_scheduler_accepts_executor_port_and_preserves_cancel_state[True]",
+    "tests.test_infrastructure_boundaries.test_version_and_source_paths_have_one_canonical_location"
+  ],
+  "contracts": {
+    "stage2_working_snapshot_used": true,
+    "schemas_equal": [
+      "Job",
+      "Options",
+      "Preset",
+      "ScanSettings"
+    ],
+    "defaults_and_engine_matrix_equal": true,
+    "complete_openapi_equal": true,
+    "http_paths": 17
+  },
+  "packaging": {
+    "source_python_files_in_wheel": {
+      "app": 81,
+      "domain": 18,
+      "infrastructure": 57,
+      "services": 2,
+      "forma_desktop": 9
+    },
+    "single_version_in_wheel": true,
+    "pyinstaller_discovery_matches_source": true,
+    "spec_syntax_passed": true,
+    "wheel_sha256": "c2f2e9348682c7f05a60a47d05df532bc74292685723735ff55364dd60eb8d1e"
+  },
+  "dependencies": {
+    "project_dependencies_extras_and_version_unchanged": true,
+    "lock_body_sha256": {
+      "requirements-desktop-lock.txt": "e0f6c93cf2bf5b241b3f46b1c74ec6b6e8c97263930d6eb873b4b5ba04ba73c5",
+      "requirements-lock.txt": "4f18afc889ed96b07dcf45458bf8a95ef42fce786c4aa39e7399ba8d68cc5428",
+      "requirements-macos-arm64-lock.txt": "6c8ebddc8c9381f4fac54d0941d7e6b5011c15b11e3dfad2997847c2dbdb20f2",
+      "requirements-macos-x86_64-lock.txt": "2ca5d623b9d442ffb12d91fe22513c1ee125e0ea3da3e4f2071d09daadf6dbaa",
+      "requirements-runtime-lock.txt": "7ea14d4d45ed33d6dbc0187f7453ff651f18f0dd7633b0ac8d38671a7983321c"
+    }
+  },
+  "source_snapshot_before_migration": {
+    "path": "storage/architecture-stage3/before.zip",
+    "sha256": "fa052a3108109984147b728abfa40231b7deeb2c8a74bfee276d353f71f38036",
+    "includes_stage2_uncommitted_work": true
+  },
+  "additional_checks": {
+    "powershell_syntax": "passed",
+    "workflow_yaml": "passed",
+    "capability_provider_injection": "passed",
+    "alias_registry_matches_actual_shims": true
+  },
+  "version_source": "src/backend/infrastructure/VERSION",
+  "old_source_version_removed": true,
+  "source_sha256": {
+    "src/backend/infrastructure/__init__.py": "0274b64019f269d7679b3cbef21ce900d94836e21abbb6349a218d140a0bc5d8",
+    "src/backend/infrastructure/config.py": "26593436f3546ba8fe331a90168eb0a383ae4d1bfdc39ec2c555e6d7f8719f63",
+    "src/backend/infrastructure/editors/__init__.py": "0274b64019f269d7679b3cbef21ce900d94836e21abbb6349a218d140a0bc5d8",
+    "src/backend/infrastructure/editors/images.py": "920cdccd4f13502ebe20716acc09650b70cda89381a392008f46abe5c168c4f5",
+    "src/backend/infrastructure/editors/scan_processing.py": "202795db3d97861655cabc3b87aa97c39af7e7905983c3013aeb769914e80e70",
+    "src/backend/infrastructure/editors/scans.py": "ea83a501f3dde3f449e247443a832007b750a4704665e13a2ca749642be48cf1",
+    "src/backend/infrastructure/engines/__init__.py": "0274b64019f269d7679b3cbef21ce900d94836e21abbb6349a218d140a0bc5d8",
+    "src/backend/infrastructure/engines/archive_contents.py": "14b18120ae670b64cf2dec58bcd7b02d30ecb8ff423d31ef7bd76fec2ea0d574",
+    "src/backend/infrastructure/engines/capabilities.py": "822abc5be8b197dfe83a45b7ab1cd5d8ff6d2f2dd084641c14335d5eb0848c08",
+    "src/backend/infrastructure/engines/converters/__init__.py": "0274b64019f269d7679b3cbef21ce900d94836e21abbb6349a218d140a0bc5d8",
+    "src/backend/infrastructure/engines/converters/archives.py": "8355f0c796ce726364be24ed14c325dac3ac9e8e06417233b318c1df1db6d5b4",
+    "src/backend/infrastructure/engines/converters/compression.py": "abc022c33427fc843f821a971374d5cc785d84a650458698eaa28d6fa362c1dd",
+    "src/backend/infrastructure/engines/converters/data.py": "8f7ffc7829fc8338337a50d21775177e0870db725b2f304d2f01b625da2f5ab6",
+    "src/backend/infrastructure/engines/converters/ebooks.py": "79a9d9e2919bf6027ced0ad2b3a13378b4321962f1ea9fefbbe1766783ab72a7",
+    "src/backend/infrastructure/engines/converters/images.py": "96bf02646db30e4fe66261fd428ba3e4a279f66e83ab3f6169ffe59e9329c298",
+    "src/backend/infrastructure/engines/converters/input_rotation.py": "d60f7488ecf8a88d943c9b5d041408c789c7dc0d8cba3b2d4957bc31cc501ae1",
+    "src/backend/infrastructure/engines/converters/markup.py": "b50f4e35c303d287390b68bf5eca92d194e4c8dea631f429199f2836d0810d74",
+    "src/backend/infrastructure/engines/converters/media.py": "eb874ea1682351b390e829d84c08ea0fc2ec3d01df23bb3fbe5ac9e67b60c69f",
+    "src/backend/infrastructure/engines/converters/media_probe.py": "c95cd0c103e2c84928c5b8a091355a40502522fcc9b22f2fef65bebaf6970a53",
+    "src/backend/infrastructure/engines/converters/ocr.py": "e4edb9a495e4c5e53c9cc4ab91cc350fbff96f65442d295513e0c9a484c5b5c1",
+    "src/backend/infrastructure/engines/converters/office.py": "5fc528faafd7ed3f5efda20e1b28da75b3fb4a1dac043c41ffa80108a528fe50",
+    "src/backend/infrastructure/engines/converters/pdf.py": "575f029176dfdaa44fb175e7ece9733230e591a340f3f1845337f11975f3d42a",
+    "src/backend/infrastructure/engines/converters/pdf_editor.py": "b2a4d482138fb3b4305e5bedebda6097657cf394af0002723013d605a749dce9",
+    "src/backend/infrastructure/engines/converters/pdf_word.py": "31a7f691300f0d4c6b8e5e66ec856e9e45f5ff405649a72d23cef002772d1ea0",
+    "src/backend/infrastructure/engines/converters/photo_settings.py": "6c30fd38f319609e5174c643666ecb2cb0aed7c647102ae1efb3fae8d0a95477",
+    "src/backend/infrastructure/engines/converters/special_images.py": "9057a683ca83baf92cd67e76837574dc998be27db4acae2b5a53405b40f9363e",
+    "src/backend/infrastructure/engines/converters/target_size.py": "da2c25f8883a6ba4ed89f1164fad87bd3bff59882553345a3fd03063776ed4fc",
+    "src/backend/infrastructure/engines/media_progress.py": "380fe1494de18c6a82205771a8a659a543c1d02d5dcb0d86e8789f4052da6e83",
+    "src/backend/infrastructure/engines/ocr_resources.py": "51eb45242ae127ba45802f258af480b3188e4218fa94995407533863779eced5",
+    "src/backend/infrastructure/engines/pdf_progress.py": "6eef50aedb28fc31ff4d43f92e4c13b7e959b65b943bc7558b6439f75bdc672d",
+    "src/backend/infrastructure/engines/pdf_text.py": "e6839f63fbbf14232d1c739a290859f518ec83d5085a92ab6b005f0d23b86b55",
+    "src/backend/infrastructure/files/__init__.py": "0274b64019f269d7679b3cbef21ce900d94836e21abbb6349a218d140a0bc5d8",
+    "src/backend/infrastructure/files/inspection.py": "10de10b273593bb4d5e366fe409aebd391f6a048dccd9bfe86fe8f5151c5a0f0",
+    "src/backend/infrastructure/files/local_files.py": "0b9c2b2767bb9b91b18b89929c7f0e31d664035f777b93d2be9a1f60a94ac452",
+    "src/backend/infrastructure/installation.py": "adaf84c561fe6c856d076e367c38169c01e8dacc86d92d97ee0cbcabf292ccc8",
+    "src/backend/infrastructure/paths.py": "caa0cef4a7e09bfe196bba170f702f3a6fb63c5c9f3e97ff24236c855b021e44",
+    "src/backend/infrastructure/previews.py": "7bb55128350f9c87db53f79d1d6838e027db4187494ae41a1ad3e85092a038cf",
+    "src/backend/infrastructure/processes/__init__.py": "0274b64019f269d7679b3cbef21ce900d94836e21abbb6349a218d140a0bc5d8",
+    "src/backend/infrastructure/processes/conversion.py": "6e78b5f2131f91236e40a74fbf87d17ed8f2e34f3ef3e921e8d454f8941b2393",
+    "src/backend/infrastructure/processes/execution.py": "9655905c345287a412fb352346cf0bdba246921a78a710d80a5c2482d438c10e",
+    "src/backend/infrastructure/processes/job_scheduler.py": "d0ea6c8944dd46030300766103a8ce00a2115301c9361fe4d95821d059962123",
+    "src/backend/infrastructure/processes/process_tree.py": "974cab5a344011389d921683b5eda202742719f3fa1135629c7900203e1b4c37",
+    "src/backend/infrastructure/processes/resources.py": "e3fa275abbbb0e073511d637c1c18bff2cf9dbca87abff684655256ddae6705c",
+    "src/backend/infrastructure/processes/runner.py": "8b64c55db77ae78558df0b239a05c4ae21312810302aa51c70190c421de57d8a",
+    "src/backend/infrastructure/processes/timeouts.py": "2cdb949414c8b85c170ada6037def4524f590def7a21d305aa3c1d7fa3d66b83",
+    "src/backend/infrastructure/storage/__init__.py": "0274b64019f269d7679b3cbef21ce900d94836e21abbb6349a218d140a0bc5d8",
+    "src/backend/infrastructure/storage/job_downloads.py": "75e13a406a7dbb338405550d2988ebd694e0b3e8668c9935e82d2e9776532099",
+    "src/backend/infrastructure/storage/job_history.py": "976f17a0dcbb565b0362ced8e56fea41abc2e966d8c394417060943ef97184ab",
+    "src/backend/infrastructure/storage/presets.py": "2077e80329f2aa6e98c4550661050d73bc9ff9a00af9e12f1115b289013d991f",
+    "src/backend/infrastructure/storage/temporary_files.py": "ab4bdf01676b869d56192bbacb0998131c17af98d36d46ac87de3909f3d1cfdf",
+    "src/backend/infrastructure/VERSION": "3e5c1851b0dbbe43aa03d460b95975a70946a5da993dc6b345ec9e8c39755246",
+    "src/backend/infrastructure/version.py": "9bfdb102f3a472a33487dfc6ee4f88484110cc1048934ef61c427717cd173e56",
+    "src/backend/infrastructure/workers/__init__.py": "0274b64019f269d7679b3cbef21ce900d94836e21abbb6349a218d140a0bc5d8",
+    "src/backend/infrastructure/workers/conversion.py": "724c0dd8bfaeee646831379f44413cdab33f52ccaecb01d350e560141b253bc3",
+    "src/backend/infrastructure/workers/ocr.py": "23ac14ff778d34ac9aeed36c83fff350b0e396cd057585f1243cbdf90f92154f",
+    "src/backend/infrastructure/workers/office.py": "66d47fba984a5d70fe88bd8634ad99f5d388139696d454aaeaaf7f920b31ae9e",
+    "src/backend/infrastructure/workers/pdf_word.py": "c0e0446d6d26e2ecf23590c59b57961644cce866280a301fb1ad8d9f9098b690",
+    "src/backend/infrastructure/workers/scan.py": "80723660d6a4af9ef79edcab5825c67384334c07facc6055ab79e22eeff12740",
+    "src/backend/domain/__init__.py": "83baad72810e4b394392516684acd613a1f77bdeac8484509247df234abc8435",
+    "src/backend/domain/compression_budget.py": "1c850d115aae13f69e61319372ffaf21af4d0b6bd7a790db5a053c7b5c9f1712",
+    "src/backend/domain/errors.py": "753f3a2edea12808a4ece7ae8574f1684beaeb8e675b732a455f2c4b849bb1d1",
+    "src/backend/domain/execution_plan.py": "53b888aded3a7e46c44cc5b195d9ced7ed71f4ae80003f77955169cbc759bda0",
+    "src/backend/domain/failure.py": "2c347f3b6e00547f52b4e18c7385351ffdfc25ecd0e1accb5ddcb85ca4492719",
+    "src/backend/domain/failure_categories.py": "bc58c957180880db28fe08578ff19ba2f503d7a063cdaf845ed7e9292596978b",
+    "src/backend/domain/filenames.py": "41d7064391628a7c5f34370e8a24770743e966b1971288413f20dd09eba2f13e",
+    "src/backend/domain/formats.py": "7fe015a9d81f47b767edf63575bc441fec089f599b33890d2c8b97125d64b59f",
+    "src/backend/domain/history_policy.py": "e219fc1272c8f0a06abe8585379c2462fcd00d84570bafa0a5318312450f5bef",
+    "src/backend/domain/input_files.py": "b503cfe7a18a8e8f0cd5ed69e8679c04760fab2441eb01a7b8047680f7c7760e",
+    "src/backend/domain/input_progress.py": "30316f893149b92241dacc83a385117f82fa324603b50611ab961344530acba1",
+    "src/backend/domain/job_status.py": "628eac95fd69c7b5e91d873520b8b0abdcdb7fe4f139f96846c783863c8a3a60",
+    "src/backend/domain/models.py": "a20649a570d1fcf7cf08b2853c4e621845d1e4e4f9a6f183046063b1828542dc",
+    "src/backend/domain/notices.py": "078282b67f2cf1188f4ff325b24fac0e8fb209cd54eac62b6b99bf3e24b642bd",
+    "src/backend/domain/option_selection.py": "002ad18410804744158d401aadab16b8e1ae9833069022770589bdfee4611ed8",
+    "src/backend/domain/presets.py": "a2d5f9341f95283e7cca3948a1528ac1f92e7dd82f5aef46346b6eac37c7d030",
+    "src/backend/domain/scan_settings.py": "92dd0d043f9f1e9b37df824e1555afa2679a3e7383f1d8efc6da0289458e4c30",
+    "src/backend/domain/settings.py": "9756f6e433ddf71165cc7b28496bb454857134377df374ddb9af629c0e5028e5",
+    "src/backend/services/__init__.py": "51f8d99553f4837be9c158e0fd69d1e3711476fea9a61eceacacf02af4a24415",
+    "src/backend/services/ports.py": "db9de2ced7e68ae0c5b53f0e69d7c6477074018319dc48c60d38741286c42cab"
+  },
+  "alias_registry_sha256": "daeaa6bacb8bd0fc708bb95e0d5897e183af68c3cc4796611970a899a3e8fa01",
+  "limitations": [
+    "Native Cocoa test requires macOS and is skipped on this Windows host.",
+    "Existing Starlette/httpx deprecation warning.",
+    "No new native EXE/MSI/PKG, signing, native macOS CI or installer lifecycle; deferred to stage 9.",
+    "Application scenarios and bootstrap wiring remain in legacy app until stage 4; services currently contains ports only."
+  ]
+}

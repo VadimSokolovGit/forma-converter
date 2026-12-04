@@ -1,0 +1,2608 @@
+{
+  "date": "2026-11-03",
+  "status": "implemented_and_source_verified",
+  "feature": "SQLite table interchange and per-file table preview/selection",
+  "environment": {
+    "platform": "win32",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "browser": "Microsoft Edge"
+  },
+  "summary": {
+    "python_unique_passed": 590,
+    "python_skipped": 1,
+    "node_passed": 79,
+    "browser_suites_passed": 17,
+    "previous_python_ids_preserved": 565,
+    "new_python_cases": 26,
+    "ruff": "passed",
+    "dependency_metadata": "passed",
+    "dependencies_unchanged": true
+  },
+  "python_runs": [
+    {
+      "junit": "storage/test-results/runs/20261103-162522-37632/python/junit.xml",
+      "cases": 587
+    },
+    {
+      "junit": "storage/sqlite-feature/verified.xml",
+      "cases": 52
+    },
+    {
+      "junit": "storage/sqlite-feature/sqlite-final.xml",
+      "cases": 26
+    },
+    {
+      "junit": "storage/sqlite-feature/wal.xml",
+      "cases": 1
+    }
+  ],
+  "python_id_resolution": "Targeted JUnit omitted classnames; unique function names resolved from explicit test files. Overlaps counted once.",
+  "validation_sequence": "Complete Python regression followed by targeted affected-component reruns; final JavaScript and browser groups ran separately. The initial all-run command did not finish successfully and is not reported as a passing all-run.",
+  "node": {
+    "path": "storage/test-results/runs/20261103-163948-20568",
+    "results": [
+      {
+        "name": "javascript",
+        "code": 0,
+        "seconds": 1.09
+      }
+    ]
+  },
+  "browser": [
+    {
+      "path": "storage/test-results/runs/20261103-163949-2280",
+      "results": [
+        {
+          "name": "test-preferences-ui",
+          "code": 0,
+          "seconds": 13.56
+        },
+        {
+          "name": "test-frontend-lifecycle-ui",
+          "code": 0,
+          "seconds": 8.41
+        },
+        {
+          "name": "test-localized-state-ui",
+          "code": 0,
+          "seconds": 11.55
+        },
+        {
+          "name": "test-presets-ui",
+          "code": 0,
+          "seconds": 8.2
+        },
+        {
+          "name": "test-archive-ui",
+          "code": 0,
+          "seconds": 9.17
+        },
+        {
+          "name": "test-compression-ui",
+          "code": 0,
+          "seconds": 12.56
+        },
+        {
+          "name": "test-target-size-ui",
+          "code": 0,
+          "seconds": 12.03
+        },
+        {
+          "name": "test-pdf-editor-ui",
+          "code": 0,
+          "seconds": 10.09
+        },
+        {
+          "name": "test-image-editor-ui",
+          "code": 0,
+          "seconds": 11.0
+        },
+        {
+          "name": "test-editor-text-ui",
+          "code": 0,
+          "seconds": 8.66
+        },
+        {
+          "name": "test-scan-editor-ui",
+          "code": 0,
+          "seconds": 15.95
+        },
+        {
+          "name": "test-shell-ui",
+          "code": 0,
+          "seconds": 7.78
+        },
+        {
+          "name": "test-ui",
+          "code": 0,
+          "seconds": 37.2
+        }
+      ]
+    },
+    {
+      "path": "storage/test-results/runs/20261103-165230-36340",
+      "results": [
+        {
+          "name": "test-sqlite-ui",
+          "code": 0,
+          "seconds": 11.61
+        },
+        {
+          "name": "test-settings-ui",
+          "code": 0,
+          "seconds": 7.11
+        },
+        {
+          "name": "test-photo-ui",
+          "code": 0,
+          "seconds": 6.92
+        },
+        {
+          "name": "test-file-grid-ui",
+          "code": 0,
+          "seconds": 8.25
+        }
+      ]
+    }
+  ],
+  "features": [
+    "SQLite/.sqlite3/.db signature checks",
+    "read-only source transactions",
+    "per-file selection survives reorder and failed retry",
+    "preview up to 20 rows",
+    "SQLite to XLSX/CSV/TSV/JSON",
+    "XLSX/CSV/TSV/JSON to a new SQLite database",
+    "XLSX worksheet selection and multiple worksheets as tables",
+    "BLOB base64 export, exact large integer handling, NULL in JSON",
+    "empty/Unicode/quoted tables, explicit limits and no silent XLSX truncation",
+    "native WAL companion read verified, unchanged primary source",
+    "unrelated DB files still packable through HTTP and native grants"
+  ],
+  "source_snapshot": {
+    "zip": "storage/sqlite-feature/before.zip",
+    "files": 421
+  },
+  "changed_or_new_sha256": {
+    "config/test-suites.json": "aeaec38cebbccf373c6a0d897f1e39d4c7f47657538421426ebbcac0aeb414aa",
+    "tests/unit/frontend-structure.test.mjs": "be7fd457c63adfe5cb3062442ffe289958de4fcbbee7653c390264ce10f8f671",
+    "tests/unit/file-settings.test.mjs": "cef6869f85cd3724147471296326e048daab14ac9939245ae88de3e9f08ea264",
+    "tests/unit/file-inspection.test.mjs": "963ed2ca7411ead78b2440e9d7357881296d87c4fda6ab69b35959974585b0d0",
+    "tests/fixtures/sqlite.py": "5a521ed3fc68fc0500cefb6c287ab00f0c974a58368165da96cf95c13cbefd4d",
+    "tests/integration/test_sqlite.py": "f933fe6ad690dba5854a43d792494e277d1bd1176e07efd7d4f4ac528bef4cd7",
+    "tests/integration/test_api_assembly.py": "92ca114c3e0920810a0d52507ebd1ac5d30954bbbe109434825ddb99c5d69f64",
+    "src/frontend/index.html": "f657ef64fb783ea35eef51ad889c71d7da39a338dbc91f943e0e0ff0290baf9b",
+    "src/frontend/shared/ui.js": "bd0e78422845816acbcb4325966a915b0cf01ff9dd02f75378b8bd72d4db1f02",
+    "src/frontend/shared/styles/components/database.css": "bd28430451e54a52dd23b8a7caff5b3461395b7899932b2af3a32fd99fe085b6",
+    "src/frontend/shared/styles/app.css": "41fd52644cc2ed06f4d251cd59bbdaf426bf8c2cd8bba702dae29e6801a4ddb3",
+    "src/frontend/shared/server-errors.js": "c4d0c0a24b386d56497ab04c2c9b9a7c978db821749b3e5aff6f1887b531b68d",
+    "src/frontend/shared/i18n/ru-messages.js": "ffb5e49a149c4f5dc339420101f21ce5986d179e4659df597fb2c1f3cfa13731",
+    "src/frontend/shared/i18n/en-messages.js": "d313d7ac27517ad4b9593c67415a9b9d3688a7e0031c70de2328dbb3e93740e6",
+    "src/frontend/shared/file-settings.js": "d1f6e88b8c2ed05fbb8ecad002f805aec44ab63a867617de8d1e53c384955024",
+    "src/frontend/shared/file-inspection.js": "f676ce5da38802dda09f00548887ba77a09498e4ea106c56423424723e954ddb",
+    "src/frontend/shared/file-card.js": "aca86692cac99b6ca85ffdf9b213ce7484b8868f7a080c9a229e051f2bffcd2a",
+    "src/frontend/shared/api.js": "be0431fc5a9840654052d1d7e5eb8f73d3cdfbdb04012aee73c44821a2c3b999",
+    "src/backend/bootstrap.py": "63e4bb813f3c08cce9d9646d68f9ffc3ca616f8c880128c5c4138dcb70b3749a",
+    "src/backend/domain/settings.py": "7da6affc0d2f3dceb2160e24825cd1539a8d03d011554fd8b1c764f48d8479ca",
+    "src/backend/domain/input_files.py": "f0d9ff065e0b0b4aefe66577815574f7609a3c90e487eda2bc283776df6d02d7",
+    "src/backend/domain/formats.py": "9e4ec504b8e035565e461ba0d4c8c4d06a1f7f4408e9aadb1ae119e6455564ee",
+    "src/backend/services/ports.py": "61abc5e8ae231129a6272b70bc9fcd619bfdf7ab7e014e491db805990fff0692",
+    "src/backend/services/job_preparation.py": "d6433b7551a6e3735250adb791f490437b83bd5c9008a3d76dacac3bc6b75bec",
+    "src/backend/services/job_execution.py": "bf68c63d2bae294a73106c7b6d996cd7c615ba10f12cce314119d930e7ebc7b6",
+    "src/backend/services/inspection.py": "ab1300cbb59aa009082ddc5427ce916fff5013451c4717b8dacef5efe0a7d21e",
+    "src/backend/desktop/inputs.py": "9a60fa7bc25be9d93b8adb88c9bfba9a04de808999be90e12fac22eec172bd00",
+    "src/backend/desktop/bridge.py": "bc535c2680524d83a5cfe77ab52c403da540ea663c1a4d4c5dcf3c97abdc2856",
+    "src/backend/infrastructure/workers/conversion.py": "968f371294c142f1bfa4c880a0a16b5a571874ba4f44945de5e9fcc33ee667f1",
+    "tests/browser/test-sqlite-ui.cjs": "74c4f834db3e252d707cfef4427ae994652601c56106710db8ed12caec182e50",
+    "src/backend/infrastructure/files/local_files.py": "786dde9a62d493ffae245ce8b6e178bf2373965e7f7d31b50cfd22dd0d4a1b0c",
+    "src/backend/infrastructure/files/inspection.py": "a19389b9ec3dc5295a71efccf22add6e22a804bff6d17386efd8d72480c3d733",
+    "tests/browser/support/ui_test_server.py": "844a5bfdd920eaa7e63e2adb2d5bf164054f264b23aaa3495e24ed76e76ae563",
+    "src/backend/infrastructure/engines/capabilities.py": "5a68b4b8d3fadce50e8cf4be7c32a31782cc91d942fe40222fbb69e2a2d3cb91",
+    "src/frontend/features/conversion/database.js": "48cb2cbc7c4ea2169f04f6423b3e43a11e6d16b533a396f4d45d2350fe4bcf18",
+    "src/frontend/features/conversion/controller.js": "05484b52ed14f1ec4beee844e5ff1d7195bde83bfa60f8302caea53fdacd8707",
+    "src/frontend/features/conversion/files.js": "0ea4324bcaf1f3837712ed5066b6d303b22876a9d27d335f28c4df7d5d7e174b",
+    "src/frontend/features/conversion/warnings.js": "9758e26148e7884e0883ae93fc27c67293d352c9e0ad94d5c9cc9b13cd22d36b",
+    "src/backend/api/dependencies.py": "9563e5f066b7ec5a648a4a0765a2617f212a36ac16cf0aff351ad9f126c5ce00",
+    "src/backend/api/uploads.py": "1f97deebe3a436cb1db3237559889a44ecb5dfce43512c0f44577da16f175973",
+    "src/backend/infrastructure/engines/converters/sqlite_tables.py": "adac3b3db518470581ce9c5c2101f2bad8ceeee4bfa10074d6c739578f5196a8",
+    "src/backend/infrastructure/engines/converters/data.py": "874c055a16cb5466e8d61485879ad3a74e2b440ac01a75555c3db35199b5aa73"
+  },
+  "new_files": [
+    "src/backend/infrastructure/engines/converters/sqlite_tables.py",
+    "src/frontend/features/conversion/database.js",
+    "src/frontend/shared/styles/components/database.css",
+    "tests/browser/test-sqlite-ui.cjs",
+    "tests/fixtures/sqlite.py",
+    "tests/integration/test_sqlite.py"
+  ],
+  "python_cases": [
+    {
+      "id": "installer.test_installer_layout.test_component_advice_points_to_single_installer",
+      "status": "passed"
+    },
+    {
+      "id": "installer.test_installer_layout.test_distribution_partition_is_complete_and_disjoint",
+      "status": "passed"
+    },
+    {
+      "id": "installer.test_installer_layout.test_ocr_models_without_native_engine_are_unavailable",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_corrupted_image_is_reported_and_cleaned",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_cross_origin_and_host",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_expired_jobs_and_interrupted_jobs",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_extensionless_png_converts_to_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_file_limit",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_filename_paths_and_deletion",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_history_survives_restart",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_inspect_image_without_extension",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_inspect_png_with_unknown_suffix",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_inspect_unknown_content_gives_actionable_error",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_options_validation",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_orphan_upload_is_removed_on_startup",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_rejects_invalid_uploads",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_request_size_before_multipart_parsing",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api.test_static_and_catalog",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_assembly.test_desktop_local_server_serves_assembled_api",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_assembly.test_factories_have_independent_job_services_and_shutdown",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_assembly.test_failed_cleaner_does_not_prevent_queue_shutdown",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_assembly.test_http_routes_and_creation_status_codes_are_preserved",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_assembly.test_lifespan_releases_queue_on_exception",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_cli_entrypoints_do_not_load_a_window_or_start_services[module-desktop-arguments1]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_cli_entrypoints_do_not_load_a_window_or_start_services[module-web-arguments3]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_cli_entrypoints_do_not_load_a_window_or_start_services[script-desktop-arguments0]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_cli_entrypoints_do_not_load_a_window_or_start_services[script-web-arguments2]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_desktop_startup_uses_public_factory_and_cleans_loopback[False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_desktop_startup_uses_public_factory_and_cleans_loopback[True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_factory_accepts_assembled_queue_and_closes_it",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_inspection_service_uses_only_the_injected_port",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_legacy_factory_and_native_modules_share_canonical_state",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_native_worker_modes_dispatch_without_api_or_window[--conversion-worker-conversion]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_native_worker_modes_dispatch_without_api_or_window[--ocr-worker-ocr]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_native_worker_modes_dispatch_without_api_or_window[--office-worker-office]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_native_worker_modes_dispatch_without_api_or_window[--pdf-word-worker-pdf_word]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_native_worker_modes_dispatch_without_api_or_window[--scan-worker-scan]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_routes_do_not_import_native_or_engine_implementations",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_api_desktop_boundaries.test_secondary_desktop_invocation_focuses_existing_instance",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_archive_preview.test_catalog_and_selected_extraction[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_archive_preview.test_catalog_and_selected_extraction[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_archive_preview.test_catalog_and_selected_extraction[zip]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_archive_preview.test_empty_or_unknown_selection_does_not_extract_everything[selection0]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_archive_preview.test_empty_or_unknown_selection_does_not_extract_everything[selection1]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_archive_preview.test_folder_and_independent_archive_choices",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_archive_preview.test_plain_gzip_single_member",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_archive_preview.test_unsafe_members_rejected_before_extraction",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_batch_and_archives.test_batch_failure_publishes_successful_outputs",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_batch_and_archives.test_batch_launches_one_process_and_keeps_order",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_batch_and_archives.test_concurrent_archive_creation_protects_files_and_reuses_zip",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_batch_and_archives.test_failed_zip_can_be_retried_without_leaking_download_lock",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_batch_and_archives.test_interrupted_zip_response_releases_download",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_batch_and_archives.test_ocr_batch_restores_working_directory",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_batch_and_archives.test_text_zip_uses_compression",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_batch_and_archives.test_zip_is_lazy_cached_and_preserves_duplicate_names",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_comparison.test_arbitrary_pdf_page_and_zoom",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_comparison.test_original_indices_do_not_expose_arbitrary_files",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_comparison.test_original_survives_success_and_restart_with_provenance",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_comparison.test_retained_originals_share_retry_quota",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_archive_roundtrip[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_archive_roundtrip[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_archive_roundtrip[xz]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_archive_roundtrip[zip]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_extract_rejects_traversal",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_image_compression_keeps_format_and_pixels",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_pdf_compression",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_pdf_compression_preserves_selected_rotation",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression.test_rotation_is_not_undone_by_original_size_fallback",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression_budget.test_actual_batch_budget_survives_parallel_grouping",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression_budget.test_no_unnecessary_budget_for_small_originals",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression_budget.test_unreachable_total_is_not_silently_ignored",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_compression_budget.test_weighted_allocation_and_both_limits",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[aac]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[aiff]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[flac]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[m4a]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[mp3]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[ogg]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[opus]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[wav]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_audio_conversions[wma]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_csv_xlsx_json_roundtrip",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_formats[avif]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_formats[bmp]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_formats[gif]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_formats[ico]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_formats[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_formats[png]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_formats[tiff]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_formats[webp]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_image_resize_limits_longest_side",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_merge_images_and_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_multiframe_tiff_becomes_multipage_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_pdf_exports[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_pdf_exports[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_pdf_exports[png]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_pdf_exports[tiff]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_pdf_exports[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_pdf_exports[webp]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_pdf_without_text_reports_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_real_docx_to_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[3gp]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[avi]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[gif]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[m4v]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[mkv]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[mov]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[mp4]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[mpeg]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[mpg]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[webm]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_video_conversions[wmv]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion.test_zip_duplicate_names",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion_message_metadata.test_damaged_icc_keeps_specific_failure_and_can_be_removed",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion_message_metadata.test_missing_worksheet_keeps_user_name_as_parameter",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_conversion_message_metadata.test_svg_external_resource_rejection_has_same_code_in_preview_and_conversion",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop.test_desktop_server_uses_free_port_and_stops",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop.test_desktop_source_can_override_storage_for_testing",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop.test_frozen_office_worker_is_not_started_as_python_module",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop.test_frozen_paths_use_bundled_resources_and_user_storage",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop.test_single_instance_guard_releases_handle",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop.test_source_office_worker_keeps_module_execution",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop.test_source_paths_keep_web_storage_and_assets",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_auto_save_finishes_before_job_is_done",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_automatic_save_survives_job_deletion",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_cannot_choose_temporary_job_folder",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_existing_names_and_repeated_save_do_not_overwrite",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_manual_save_and_deleted_result_recovery",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_native_bridge_only_opens_known_results",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_preferences_and_saved_files_survive_restart",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_save_copies_bytes_instead_of_moving",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_desktop_results.test_save_failure_does_not_fail_conversion",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_cancellation_is_one_exception_across_state_rules_and_worker",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_domain_can_import_without_app_engines_http_or_desktop",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_domain_imports_only_pure_dependencies_and_has_no_io_calls",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_domain_rule_errors_are_transport_free_and_legacy_request_status_survives[settings0-jpg-1-merge_pdf_only-400]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_domain_rule_errors_are_transport_free_and_legacy_request_status_survives[settings1-zip-2-compression_total_minimum-429]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_final_input_projection_uses_the_supplied_clock_and_does_not_mutate_history",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[compression_budget]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[execution_plan]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[failure_categories]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[input_files]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[job_status]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[models]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[notices]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[option_selection]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[settings]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_old_history_and_preset_roundtrip_keep_ids_settings_and_status",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_domain_boundaries.test_packaging_discovers_the_domain_package",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.ebooks-calibre-ebooks]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.markup-pandoc-markup]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_engine_message_metadata.test_missing_components_reuse_platform_hint_identity[infrastructure.engines.converters.media-ffmpeg-media]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_engine_message_metadata.test_office_and_book_rejections_preserve_messages",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_engine_message_metadata.test_process_start_and_timeout_preserve_specific_identity",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[Invalid data found-media_read_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[Stream map '0:a' matches no streams-media_audio_missing]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_engine_message_metadata.test_real_process_exit_maps_diagnostics_to_safe_error[private diagnostic-engine_process_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_error_metadata.test_error_keeps_legacy_args_and_copies_parameters",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_error_metadata.test_failure_identity_does_not_replace_legacy_category",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_error_metadata.test_http_and_native_preserve_identical_preparation_identity",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_error_metadata.test_legacy_history_does_not_guess_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_error_metadata.test_native_legacy_error_shape_is_unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_rejects_unsafe_paths[../outside]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_rejects_unsafe_paths[C:/secret]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_rejects_unsafe_paths[CON.txt]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_rejects_unsafe_paths[file.txt:stream]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_rejects_unsafe_paths[folder/../../secret]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[7z]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[bz2]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[gz]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[tar]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[tgz]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_roundtrip_preserves_paths_and_bytes[xz]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_archive_symlink_and_expansion_budget",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_epub_roundtrip_preserves_embedded_image",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_extended_catalog_and_raw_failure",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_html_sanitizes_active_content_and_remote_resources",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_kindle_roundtrip[azw3]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_kindle_roundtrip[mobi]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_markdown_outputs_preserve_text[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_markdown_outputs_preserve_text[epub]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_markdown_outputs_preserve_text[fb2]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_markdown_outputs_preserve_text[html]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_markdown_outputs_preserve_text[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_markdown_outputs_preserve_text[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_svg_rejects_resources_and_bombs[<!DOCTYPE svg [<!ENTITY x SYSTEM \"file:///etc/passwd\">]><svg>&x;</svg>]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_svg_rejects_resources_and_bombs[<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"90000\" height=\"90000\"/>]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_svg_rejects_resources_and_bombs[<svg xmlns=\"http://www.w3.org/2000/svg\"><image href=\"file:///C:/secret.png\"/></svg>]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_svg_rendering[jpg]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_svg_rendering[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_extended_formats.test_svg_rendering[png]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_file_identity.test_duplicate_or_incomplete_file_identity_rejected_before_reservation",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_file_identity.test_old_history_migrates_to_stable_ids_and_keeps_file_options",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_file_identity.test_reordered_and_removed_files_keep_settings_in_parallel",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_every_owned_frontend_asset_is_served_from_canonical_tree",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/js/app.js-/app.js]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/js/docs.js-/docs.js]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/js/features/conversion/controller.js-/features/conversion/controller.js]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/js/features/preferences/en-messages.js-/shared/i18n/en-messages.js]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/js/features/preferences/ru-messages.js-/shared/i18n/ru-messages.js]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/js/shared/api.js-/shared/api.js]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/js/theme.js-/theme.js]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/styles/app.css-/shared/styles/app.css]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_legacy_asset_redirects_preserve_queries_and_return_canonical_bytes[/styles/components/base.css-/shared/styles/components/base.css]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_static_aliases_do_not_expose_missing_files_or_leave_frontend[/js/%2e%2e/%2e%2e/pyproject.toml]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_static_aliases_do_not_expose_missing_files_or_leave_frontend[/js/not-present.js]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_static_aliases_do_not_expose_missing_files_or_leave_frontend[/styles/%2e%2e/%2e%2e/%2e%2e/pyproject.toml]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_frontend_structure.test_static_aliases_do_not_expose_missing_files_or_leave_frontend[/styles/not-present.css]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_hint_metadata.test_component_hint_keeps_platform_and_installer_option[darwin-hint_component_mac]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_hint_metadata.test_component_hint_keeps_platform_and_installer_option[win32-hint_component_windows]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_hint_metadata.test_missing_ocr_admission_carries_nested_hint_and_preserves_detail",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_image_editor.test_native_edited_copy_is_granted_and_original_is_untouched",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_image_editor.test_original_resolution_and_transparency",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_image_editor.test_rejects_documents_and_corrupt_images",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_every_infrastructure_module_imports_without_legacy_or_http",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_infrastructure_never_imports_legacy_transport_or_service_implementations",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.archives-api.archives]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.capabilities-api.capabilities]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.dependencies-api.dependencies]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.editors-api.editors]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.errors-api.errors]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.files-api.files]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.jobs-api.jobs]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.middleware-api.middleware]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.presets-api.presets]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.responses-api.responses]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.api.uploads-api.uploads]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.archive_contents-infrastructure.engines.archive_contents]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.config-infrastructure.config]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.conversion_worker-infrastructure.workers.conversion]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.archives-infrastructure.engines.converters.archives]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.compression-infrastructure.engines.converters.compression]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.data-infrastructure.engines.converters.data]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.ebooks-infrastructure.engines.converters.ebooks]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.images-infrastructure.engines.converters.images]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.input_rotation-infrastructure.engines.converters.input_rotation]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.markup-infrastructure.engines.converters.markup]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.media-infrastructure.engines.converters.media]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.media_probe-infrastructure.engines.converters.media_probe]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.ocr-infrastructure.engines.converters.ocr]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.office-infrastructure.engines.converters.office]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf-infrastructure.engines.converters.pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf_editor-infrastructure.engines.converters.pdf_editor]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.pdf_word-infrastructure.engines.converters.pdf_word]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.photo_settings-infrastructure.engines.converters.photo_settings]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.process-infrastructure.processes.runner]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.special_images-infrastructure.engines.converters.special_images]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.target_size-infrastructure.engines.converters.target_size]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.converters.worker-infrastructure.processes.conversion]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.dependencies-infrastructure.engines.capabilities]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.execution-infrastructure.processes.execution]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.failure-domain.failure]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.image_editor-infrastructure.editors.images]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.inspection-infrastructure.files.inspection]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.installation-infrastructure.installation]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_downloads-infrastructure.storage.job_downloads]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_execution-bootstrap]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_history-infrastructure.storage.job_history]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.job_scheduler-infrastructure.processes.job_scheduler]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.jobs-bootstrap]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.main-api.main]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.media_progress-infrastructure.engines.media_progress]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.ocr_resources-infrastructure.engines.ocr_resources]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.ocr_worker-infrastructure.workers.ocr]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.office_worker-infrastructure.workers.office]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.paths-infrastructure.paths]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_progress-infrastructure.engines.pdf_progress]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_text-infrastructure.engines.pdf_text]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.pdf_word_worker-infrastructure.workers.pdf_word]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.presets-bootstrap]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.preview-infrastructure.previews]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.process_tree-infrastructure.processes.process_tree]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.resources-infrastructure.processes.resources]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_editor-infrastructure.editors.scans]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_processing-infrastructure.editors.scan_processing]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.scan_worker-infrastructure.workers.scan]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.temporary_files-infrastructure.storage.temporary_files]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.timeouts-infrastructure.processes.timeouts]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[app.version-infrastructure.version]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[forma_desktop.bridge-desktop.bridge]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[forma_desktop.inputs-desktop.inputs]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[forma_desktop.instance-desktop.instance]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[forma_desktop.macos_services-desktop.macos_services]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[forma_desktop.results-desktop.results]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[forma_desktop.server-desktop.server]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[forma_desktop.shell_intake-desktop.shell_intake]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_legacy_module_is_the_canonical_instance[forma_desktop.window-desktop.window]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_ocr_models_resolve_after_the_extra_package_level[False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_ocr_models_resolve_after_the_extra_package_level[True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_old_and_new_worker_entrypoints_convert_in_an_owned_workspace[app.conversion_worker]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_old_and_new_worker_entrypoints_convert_in_an_owned_workspace[infrastructure.workers.conversion]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_real_owned_child_is_stopped_on_cancellation",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_scheduler_accepts_executor_port_and_preserves_cancel_state[False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_scheduler_accepts_executor_port_and_preserves_cancel_state[True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_infrastructure_boundaries.test_version_and_source_paths_have_one_canonical_location",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_eta_hidden_for_unknown_duration_variable_speed_and_finalization",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_failed_publication_does_not_leave_ready_input",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_final_snapshot_recovers_states_when_progress_file_is_unavailable",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_live_progress_identifies_running_and_waiting_and_cancel_rolls_back",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_progress_snapshot_contains_fast_completed_and_failed_inputs",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_raw_progress_clears_previous_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_real_fast_batch_preserves_every_state_size_and_timestamp",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_real_parallel_callbacks_include_every_input_terminal_state",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_progress.test_stable_eta_requires_time_and_samples_and_expires_on_stall",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_rotation.test_individual_turns_follow_batch_indices_across_parallel_lanes",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_rotation.test_invalid_input_turns_rejected[angles0]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_rotation.test_invalid_input_turns_rejected[angles1]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_rotation.test_pdf_render_applies_turn",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_input_rotation.test_pdf_turn_preserves_vector_pages_and_original",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_lifecycle.test_cancellation_wins_race_with_final_publication",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_lifecycle.test_closed_scheduler_rejects_reservation_without_creating_directory",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_lifecycle.test_repository_validates_transition_before_mutating_snapshot",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[cancelled]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[done]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[failed]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_lifecycle.test_terminal_execution_cannot_be_restarted[partial]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_preparation.test_filename_rules_are_transport_independent",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_preparation.test_missing_engine_has_same_message_and_no_job",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_preparation.test_web_and_native_reject_same_request[../pdf-options0-400]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_preparation.test_web_and_native_reject_same_request[mp3-options1-400]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_preparation.test_web_and_native_reject_same_request[xlsx-options2-400]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_job_preparation.test_web_and_native_reject_same_request[zip-options3-429]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_disk_space_and_memory_admission",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_modified_deleted_and_unknown_grants_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_modified_during_conversion_does_not_publish_results",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_native_bridge_uses_dialog_grants",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_native_cancel_and_retry_preserve_original",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_native_extensionless_image_keeps_original_name",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_native_file_no_copy_and_never_deleted",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_native_large_audio_over_http_limit",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_native_sheet_list_and_export",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_local_inputs.test_native_uppercase_markup",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_macos.test_finder_receives_separate_path_argument",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_macos.test_mac_data_is_outside_readonly_application",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_macos.test_mac_uses_cocoa_without_edge_runtime",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_macos.test_native_finder_service_provider",
+      "status": "skipped"
+    },
+    {
+      "id": "integration.test_media_modes.test_copy_rejects_incompatible_codecs_with_action",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_encoder_listing_is_not_enough_for_hardware_support",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_failed_remux_falls_back_and_keeps_warning",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_invalid_processing_options_rejected[ocr_profile]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_invalid_processing_options_rejected[video_encoder]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_invalid_processing_options_rejected[video_mode]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_real_encode_falls_back_to_cpu_after_hardware_failure",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_remux_preserves_encoded_video_and_all_audio_packets[mkv]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_remux_preserves_encoded_video_and_all_audio_packets[mov]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_software_encoding_profiles[balanced]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_software_encoding_profiles[fast]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_media_modes.test_software_encoding_profiles[quality]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_native_message_metadata.test_registration_keeps_legacy_rows_names_and_separate_causes",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_native_message_metadata.test_result_error_retains_valueerror_and_legacy_args",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_native_message_metadata.test_result_wrapper_preserves_underlying_pin_failure",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_native_message_metadata.test_saved_error_metadata_survives_restart_and_clears_after_success",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_disabled_ocr_reports_how_to_enable",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_force_ocr_existing_text_layer",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_invalid_ocr_options_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_mixed_pdf_preserves_digital_layout_and_scan",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_multipage_tiff_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_ocr_assets_and_frozen_command",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_real_bilingual_ocr[docx-pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_real_bilingual_ocr[docx-png]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_real_bilingual_ocr[txt-pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_ocr.test_real_bilingual_ocr[txt-png]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_optional_components.test_books_component_discovery",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_optional_components.test_external_ocr_models_discovered_in_frozen_base",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_optional_components.test_missing_component_has_installation_advice",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_parallel_conversion.test_one_failed_lane_cancels_siblings_and_releases_resources",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_parallel_conversion.test_raw_remains_heavy_even_when_pillow_recognizes_its_container",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_parallel_conversion.test_shared_budget_limits_heavy_work_and_memory[False-600]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_parallel_conversion.test_shared_budget_limits_heavy_work_and_memory[True-100]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_parallel_conversion.test_twenty_files_use_two_real_processes_and_keep_order",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_parallel_conversion.test_waiting_for_memory_is_cancellable",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_analysis.test_empty_pdf_page_does_not_need_ocr",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_analysis.test_fast_ocr_is_explicit_and_recognizes_bilingual_text[pdf]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_analysis.test_fast_ocr_is_explicit_and_recognizes_bilingual_text[png]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_analysis.test_mixed_document_reuses_single_text_analysis",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_analysis.test_text_only_pdf_does_not_import_ocr_or_word_dependencies",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_editor.test_edit_invalid_pages",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_editor.test_edit_reorder_rotate_delete",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_editor.test_edit_split",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_editor.test_searchable_preserves_artwork[0]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_editor.test_searchable_preserves_artwork[90]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_ocr_message_metadata.test_ocr_status_identity_survives_inline_and_process_adapter[False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_ocr_message_metadata.test_ocr_status_identity_survives_inline_and_process_adapter[True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_ocr_message_metadata.test_real_encrypted_pdf_preserves_failure_category_and_message_identity",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_ocr_message_metadata.test_unexpected_ocr_failure_keeps_safe_status_text",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_ocr_message_metadata.test_worker_error_retains_specific_info_and_legacy_category",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_word.test_frozen_pdf_word_worker_command",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_word.test_layout_pdf_becomes_editable_word",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_word.test_password_protected_word_export",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_word.test_pdf_with_empty_user_password",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_word.test_scan_still_requires_ocr[docx]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_word.test_scan_still_requires_ocr[txt]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_word.test_source_pdf_word_worker_command",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_pdf_word.test_word_workers_are_isolated",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_background_is_user_color",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_corrupt_icc_can_be_explicitly_removed",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_invalid_background_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_lab_to_srgb_changes_pixels_not_only_tag",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[avif-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[avif-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[avif-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[jpg-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[jpg-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[jpg-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[png-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[png-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[png-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[tiff-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[tiff-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[tiff-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[webp-no_gps-False-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[webp-preserve-True-True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_metadata_policy_and_orientation[webp-remove-False-False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_remove_profile_and_resize_exif",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[LA]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[L]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_photo_settings.test_untagged_srgb_has_matching_rgb_channels[P]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_prepare_calibre.test_engine_extraction_rejects_escape_from_its_own_directory",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_prepare_calibre.test_portable_wrapper_is_normalized_without_changing_engine_contents[Calibre Portable/]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_prepare_calibre.test_portable_wrapper_is_normalized_without_changing_engine_contents[]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_presets.test_corrupt_store_not_overwritten",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_presets.test_duplicate_concurrent_save_and_capacity",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_presets.test_invalid_profiles_rejected[data0]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_presets.test_invalid_profiles_rejected[data1]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_presets.test_invalid_profiles_rejected[data2]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_presets.test_invalid_profiles_rejected[data3]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_presets.test_photo_print_dpi_affects_page_size_without_resizing",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_presets.test_save_reload_apply_delete",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_progress_messages.test_pdf_page_progress_serializes_real_page_numbers",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_raw_preview.test_embedded_raw_preview_preserves_original_dimensions_and_orientation",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_raw_preview.test_missing_raw_thumbnail_does_not_trigger_full_development",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_release_version.test_release_version_is_shared_by_api_and_distribution",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_download_response_releases_pin_even_if_transfer_fails",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_expiry_starts_after_completion_and_pins_prevent_cleanup",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_legacy_options_and_lossless_audio_keep_compatible_defaults",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_long_media_progress_is_allowed_but_stall_is_stopped",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_manual_save_does_not_block_other_job_operations",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_media_height_fps_and_audio_bitrate_affect_actual_output",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_merge_failure_does_not_publish_incomplete_pdf",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_partial_batch_preserves_outputs_and_retries_only_errors",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_partial_success_autosaves_only_valid_outputs",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_pdf_page_cache_avoids_full_file_reads_and_invalidates_changes",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_preview_pin_released_on_success_and_failure",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_reliability.test_third_preview_waits_for_capacity_instead_of_error",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_retry_options.test_partial_retry_extracts_selected_members_of_correct_archives",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_retry_options.test_partial_retry_rotates_second_and_third_files[desktop]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_retry_options.test_partial_retry_rotates_second_and_third_files[web]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_retry_options.test_subset_keeps_archive_choices_and_recalculates_compression_plan",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_retry_options.test_subset_uses_global_fallbacks_for_older_saved_options",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_scan_editor.test_api_and_invalid_parameters",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_scan_editor.test_auto_deskew_corrects_known_inclination",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_scan_editor.test_blank_page_does_not_get_guessed_rotation",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_scan_editor.test_blank_scan_preserves_legacy_notes_and_coded_notes_through_worker",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_scan_editor.test_crop_and_black_white_are_explicit",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_scan_editor.test_shadows_are_evened_without_destroying_ink",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_service_message_metadata.test_closed_queue_transition_and_watchdog_are_explicit",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_service_message_metadata.test_preview_and_profile_conflicts_keep_status_and_safe_codes",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_service_message_metadata.test_unsafe_archive_keeps_identity_in_listing_and_failed_job",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_cancellation_never_publishes_ready_outputs[False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_cancellation_never_publishes_ready_outputs[True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_job_creation_uses_size_and_clock_ports_without_real_files",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_native_scan_adapter_remains_usable_without_file_grants[False]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_native_scan_adapter_remains_usable_without_file_grants[True]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_partial_retry_selects_matching_ids_and_options_without_mutating_history",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_pipeline_partial_success_keeps_source_identity_and_final_progress",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_preparation_rejects_by_application_reason_without_http[names0-jpg-settings0-invalid-file_count]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_preparation_rejects_by_application_reason_without_http[names1-../jpg-settings1-invalid-unknown_target]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_preparation_rejects_by_application_reason_without_http[names2-zip-settings2-resource_limit-compression_total_minimum]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_preparation_rejects_by_application_reason_without_http[names3-jpg-settings3-engine_missing-preparation_engine_missing]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_profile_validation_and_write_are_one_repository_transaction",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_retry_copy_failure_removes_only_the_new_workspace",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_scan_service_decodes_validates_and_calls_only_the_injected_processor",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_services_import_in_isolation_without_bootstrap_or_infrastructure",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_services_boundaries.test_services_import_only_domain_ports_and_pure_libraries",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_settings_compatibility.test_old_history_and_presets_keep_user_values_but_discard_derived_plan",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[csv]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[json]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_all_sheets_have_distinct_names_and_keep_order[tsv]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_csv_and_sparse_json_limits_before_building_rows",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_csv_encoding_delimiter_and_quoting[cp1251]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-16]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-8-sig]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_csv_encoding_delimiter_and_quoting[utf-8]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_invalid_options_are_rejected",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_missing_sheet_is_actionable_and_publishes_nothing",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sheet_export.test_sheet_listing_and_named_export",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_shell_integration.test_bad_requests_do_not_grant_files",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_shell_integration.test_cold_start_and_actions_are_separate",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_shell_integration.test_compression_accepts_multiple_arbitrary_files_for_archiving",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_shell_integration.test_compression_context_command_is_separate_and_quotes_file_paths",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_shell_integration.test_multiple_invocations_coalesce_and_grant_ids",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_shell_integration.test_native_cocoa_policy_is_scoped_to_desktop",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_shell_integration.test_openwith_adds_candidates_without_changing_defaults",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_shell_integration.test_os_manifests_quote_paths_and_preserve_default_apps",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_api_creates_database_and_rejects_fake_db",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_api_detection_preview_and_worker_selection[db]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_api_detection_preview_and_worker_selection[sqlite3]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_api_detection_preview_and_worker_selection[sqlite]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_bound_selection_follows_identity_not_position",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_csv_import_preserves_strings_and_duplicate_headers",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_excel_long_cells_are_rejected_without_silent_truncation",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_excel_preserves_16_digit_identifiers_as_text",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_export_all_and_exact_values[csv]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_export_all_and_exact_values[json]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_export_all_and_exact_values[tsv]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_export_all_and_exact_values[xlsx]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_failed_retry_retains_table_selection",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_global_export_limits_clean_up_previous_outputs",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_import_failure_leaves_no_partial_database",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_invalid_empty_and_wal_are_actionable",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_json_import_preserves_storage_types_and_null",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_native_preview_uses_granted_id_and_keeps_original",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_native_wal_reads_committed_companion_without_changing_original",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_non_finite_database_values_are_actionable",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_non_sqlite_db_remains_packable_as_an_arbitrary_file",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_readonly_preview_quotes_and_limits",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_selection_failure_publishes_nothing[selection0-sqlite_selection]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_selection_failure_publishes_nothing[selection1-sqlite_selection]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_selection_failure_publishes_nothing[selection2-sqlite_table_missing]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_sqlite.test_xlsx_all_sheets_import_and_missing_sheet",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_target_size.test_already_small_keeps_original",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_target_size.test_images_reach_actual_size_and_keep_format[jpg-60000]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_target_size.test_images_reach_actual_size_and_keep_format[png-18000]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_target_size.test_images_reach_actual_size_and_keep_format[webp-30000]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_target_size.test_real_video_target",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_target_size.test_unreachable_pdf_is_honest_and_preserves_pages",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_tasks_and_previews.test_cancel_stops_real_process_and_its_child",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_tasks_and_previews.test_failed_job_retry_keeps_options_and_uses_new_id",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_tasks_and_previews.test_output_preview_and_before_after_sizes",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_tasks_and_previews.test_preview_pdf_and_image_without_retaining_upload",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_tasks_and_previews.test_preview_protected_and_invalid_files",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_tasks_and_previews.test_queued_and_running_cancel_then_retry",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_tasks_and_previews.test_retry_cache_quota",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_tasks_and_previews.test_retry_survives_restart",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_temporary_files.test_active_reader_protects_copy_after_grant_release",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_temporary_files.test_failed_registration_does_not_leak_new_editor_copy",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_temporary_files.test_job_and_recovery_protect_copy_until_history_deleted",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_temporary_files.test_managed_workspace_removed_on_exception",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_temporary_files.test_release_deletes_only_owned_copy_after_last_grant",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_temporary_files.test_restart_cleans_orphan_from_old_editor_without_touching_other_files",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_temporary_files.test_workspace_cleanup_preserves_live_owner_and_unknown_directories",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_transport_messages.test_editor_validation_and_request_rejections_have_safe_codes",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_transport_messages.test_invalid_scan_survives_worker_http_and_native",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_transport_messages.test_native_validation_and_oserror_keep_safe_generic_text",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_warning_metadata.test_deduplication_keeps_order_and_every_input_index",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_warning_metadata.test_legacy_warning_consumer_still_receives_strings_and_drains_records",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_warning_metadata.test_real_worker_warnings_keep_both_sources_and_reload_history",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_worker_protocol.test_json_output_cannot_collide_with_protocol[progress]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_worker_protocol.test_json_output_cannot_collide_with_protocol[request]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_worker_protocol.test_json_output_cannot_collide_with_protocol[result]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_worker_protocol.test_protocol_cleaned_after_failure_or_cancel[Cancelled]",
+      "status": "passed"
+    },
+    {
+      "id": "integration.test_worker_protocol.test_protocol_cleaned_after_failure_or_cancel[RuntimeError]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_backend_message_contract.test_backend_message_codes_are_declared_by_frontend",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_category_registry_is_disjoint",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_component_action_is_the_platform_hint[darwin]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_component_action_is_the_platform_hint[win32]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_exception_types_override_untrusted_diagnostic_words",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[data_encoding_write-encoding_error]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[data_sheet_missing-sheet_missing]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[image_frames_limit-limit_exceeded]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[media_audio_missing-no_audio]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[media_copy_incompatible-container_incompatible]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[native_source_changed-source_changed]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[ocr_text_missing-ocr_failed]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[pdf_password-password_protected]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_known_identity_ignores_words_and_locale[worker_input_timeout-timeout]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[\\u043d\\u0435\\u0442 \\u043b\\u0438\\u0441\\u0442\\u0430]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[\\u0443\\u0441\\u0442\\u0430\\u043d\\u043e\\u0432\\u0438\\u0442\\u0435 \\u0434\\u0432\\u0438\\u0436\\u043e\\u043a]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_failure_categories.test_unknown_legacy_text_stays_raw_with_generic_advice[password OCR \\u0441\\u043b\\u0438\\u0448\\u043a\\u043e\\u043c \\u0431\\u043e\\u043b\\u044c\\u0448\\u043e\\u0439]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_dependency_inputs_are_generated[requirements-desktop.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements.txt\\npywebview==6.2.1\\npyinstaller==6.22.3\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_dependency_inputs_are_generated[requirements-dev.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements.txt\\npytest==9.1.1\\nhttpx==0.28.1\\nruff==0.17.1\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_dependency_inputs_are_generated[requirements-macos.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\n-r requirements-desktop.txt\\npytest==9.1.1\\nhttpx==0.28.1\\nruff==0.17.1\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_dependency_inputs_are_generated[requirements.txt-# Generated from src/backend/pyproject.toml; run tools/sync_dependencies.py.\\nfastapi==0.143.3\\nuvicorn==0.54.0\\npython-multipart==0.0.32\\nPillow==13.0.0\\npillow-heif==1.8.1\\npypdf==6.21.1\\npypdfium2==5.14.0\\nimageio-ffmpeg==0.6.0\\nopenpyxl==3.1.5\\npython-docx==1.2.0\\npdf2docx==0.5.13\\nPyMuPDF==1.26.7\\nnumpy==2.2.6\\nopencv-python-headless==4.12.0.88\\ntesserocr==2.12.0\\ndocxcompose==2.2.0\\nfiletype==1.2.0\\npywin32==312; sys_platform == 'win32'\\nresvg-py==0.5.0\\nrawpy==0.27.1; sys_platform != 'darwin' or platform_machine != 'x86_64'\\nrawpy==0.25.1; sys_platform == 'darwin' and platform_machine == 'x86_64'\\npy7zr==1.1.4\\npypandoc_binary==1.17\\ndefusedxml==0.7.1\\npsutil==7.2.2\\n]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_frozen_build_includes_canonical_version[desktop]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_frozen_build_includes_canonical_version[macos]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[macos-arm64]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[macos-x86_64]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows-dev]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows-runtime]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_project_metadata.test_platform_locks_include_matching_direct_pins_and_hashes[windows]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_settings_models.test_all_flat_user_fields_roundtrip_through_groups",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_settings_models.test_inactive_profile_settings_retained_and_plan_separate",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_settings_models.test_incompatible_active_operation_rejected[options0-jpg-1]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_settings_models.test_incompatible_active_operation_rejected[options1-pdf-2]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_settings_models.test_incompatible_active_operation_rejected[options2-pdf-1]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_settings_models.test_incompatible_active_operation_rejected[options3-zip-2]",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_test_discovery.test_automatic_discovery_excludes_frozen_and_installer_programs",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_test_discovery.test_unit_collection_does_not_import_api_native_or_engines",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_tool_commands.test_legacy_tool_helpers_share_canonical_modules_and_project_root",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_tool_commands.test_macos_spec_bootstrap_does_not_shadow_third_party_packaging",
+      "status": "passed"
+    },
+    {
+      "id": "unit.test_tool_commands.test_old_and_canonical_metadata_and_packaging_help_work_outside_project",
+      "status": "passed"
+    }
+  ],
+  "initial_attempts": [
+    "SQLite target initially exceeded old format-length guard; corrected.",
+    "API and CSS exact catalogs updated to include the new route/component.",
+    "Archive compatibility regression from content validation in generic format detection fixed and tested.",
+    "Retry test corrected to use failed jobs, matching the existing API contract.",
+    "UI test now reads option textContent and waits for the exact created job ID before downloading its output."
+  ],
+  "limitations": [
+    "One Cocoa test skipped on Windows; existing Starlette/httpx warning remains.",
+    "No new frozen EXE/MSI/macOS PKG or signed installers were built for this feature; previous structural-refactor artifacts predate SQLite.",
+    "Real desktop InputService/DesktopApi exercised; new feature not tested in a newly frozen WebView2 build or on native macOS.",
+    "Data export only: no SQL editor, views/virtual tables, indexes, keys, constraints, triggers or encrypted databases.",
+    "BLOB becomes base64-prefixed text and is not automatically decoded on reverse import.",
+    "Uploaded standalone WAL-mode databases without their companion are rejected; use a consistent ordinary-journal backup.",
+    "SQLite read length limit is 8 MiB per value/encoded row; global limits and format-specific losses documented in docs/SQLITE.md."
+  ],
+  "screenshots": [
+    "storage/sqlite-feature/sqlite-dialog.png",
+    "storage/sqlite-feature/sqlite-dialog-mobile.png"
+  ],
+  "repository": {
+    "head_unchanged": "1adfe3033efd7ffe622cf2021bc898ea50fe8c64",
+    "commit_or_push": false
+  }
+}

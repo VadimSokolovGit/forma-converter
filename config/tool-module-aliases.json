@@ -1,0 +1,18 @@
+{
+  "tools.fetch_ocr_models": "tools.build.fetch_ocr_models",
+  "tools.installer_layout": "tools.packaging.installer_layout",
+  "tools.make_desktop_icon": "tools.build.make_desktop_icon",
+  "tools.msi_info": "tools.diagnostics.msi_info",
+  "tools.msi_layout": "tools.packaging.msi_layout",
+  "tools.package_desktop": "tools.packaging.package_desktop",
+  "tools.package_macos": "tools.packaging.package_macos",
+  "tools.prepare_calibre": "tools.build.prepare_calibre",
+  "tools.prepare_macos": "tools.build.prepare_macos",
+  "tools.prepare_msi_toolchain": "tools.packaging.prepare_msi_toolchain",
+  "tools.project_metadata": "tools.build.project_metadata",
+  "tools.shell_integrations": "tools.packaging.shell_integrations",
+  "tools.sync_dependencies": "tools.build.sync_dependencies",
+  "tools.vendor_swagger": "tools.build.vendor_swagger",
+  "tools.verify_msi_payload": "tools.diagnostics.verify_msi_payload",
+  "tools.verify_shell_package": "tools.diagnostics.verify_shell_package"
+}

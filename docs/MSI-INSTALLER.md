@@ -30,7 +30,7 @@ MSI устанавливается для текущего пользовате�
 прогресса. Проверка файлов и откат Windows Installer остаются включены.
 
 Исходники мастера: `deploy/msi/FormaUI.wxs`, `deploy/msi/InstallerHelper.cs`.
-Разбиение файлов: `tools/msi_layout.py`. Сборка: `tools/build-msi.ps1`.
+Разбиение файлов: `tools/packaging/msi_layout.py`. Сборка: `tools/packaging/build-msi.ps1`.
 Инструменты сборки находятся в `storage/toolchains`, версии и SHA-512 закреплены
 в `config/msi-toolchain.json`; .NET для этих инструментов в Windows не устанавливается.
 На клиенте .NET 8 не нужен; небольшой помощник использует .NET Framework Windows.

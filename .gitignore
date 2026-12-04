@@ -19,3 +19,6 @@ src/backend/resources/tessdata/*
 *.p12
 *.pfx
 *.key
+
+# Canonical build tools are source; generated build directories remain ignored.
+!tools/build/

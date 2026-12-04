@@ -12,7 +12,7 @@ on:
         description: Build installers and test install/upgrade/uninstall on a fresh runner
       version:
         default: ''
-        description: Optional version assertion; defaults to src/backend/app/VERSION
+        description: Optional version assertion; defaults to src/backend/infrastructure/VERSION
       baseline_url:
         description: HTTPS URL of an older Base installer; alternatively set FORMA_BASELINE_URL repository variable
       baseline_sha256:
@@ -37,16 +37,16 @@ jobs:
       - name: Install pinned test dependencies and engines
         shell: pwsh
         run: |
-          python tools/sync_dependencies.py --check
+          python tools/build/sync_dependencies.py --check
           if ($LASTEXITCODE) { throw 'Dependency metadata check failed' }
           python -m venv .venv
           ./.venv/Scripts/python.exe -m pip install --require-hashes -r requirements/requirements-desktop-lock.txt
           if ($LASTEXITCODE) { throw 'Dependency installation failed' }
           ./.venv/Scripts/python.exe -m pip check
           if ($LASTEXITCODE) { throw 'Dependency consistency check failed' }
-          ./.venv/Scripts/python.exe tools/prepare_calibre.py
+          ./.venv/Scripts/python.exe tools/build/prepare_calibre.py
           if ($LASTEXITCODE) { throw 'Calibre preparation failed' }
-          ./.venv/Scripts/python.exe tools/fetch_ocr_models.py
+          ./.venv/Scripts/python.exe tools/build/fetch_ocr_models.py
           if ($LASTEXITCODE) { throw 'OCR model preparation failed' }
           npm ci --prefix config/ui-tests --ignore-scripts
           if ($LASTEXITCODE) { throw 'Browser test dependencies failed' }
@@ -98,18 +98,18 @@ jobs:
       - name: Prepare and build application
         shell: pwsh
         run: |
-          python tools/sync_dependencies.py --check
+          python tools/build/sync_dependencies.py --check
           if ($LASTEXITCODE) { throw 'Dependency metadata check failed' }
           python -m venv .venv
           ./.venv/Scripts/python.exe -m pip install --require-hashes -r requirements/requirements-desktop-lock.txt
           if ($LASTEXITCODE) { throw 'Dependency installation failed' }
           ./.venv/Scripts/python.exe -m pip check
           if ($LASTEXITCODE) { throw 'Dependency consistency check failed' }
-          ./tools/build-desktop.ps1
+          ./tools/build/build-desktop.ps1
       - name: Verify packaged code and frozen conversions
         shell: pwsh
         run: |
-          ./.venv/Scripts/python.exe tools/smoke_reliability.py
+          ./.venv/Scripts/python.exe tests/integration/frozen/smoke_reliability.py
           if ($LASTEXITCODE) { throw 'Packaged application verification failed' }
       - name: Build installers
         shell: pwsh
@@ -118,9 +118,9 @@ jobs:
           MANUAL_VERSION: ${{ inputs.version }}
         run: |
           $version = if ($env:RELEASE_TAG -match '^v(\d+\.\d+\.\d+)$') { $Matches[1] } else { $env:MANUAL_VERSION }
-          if (-not $version) { $version = (Get-Content src/backend/app/VERSION -Raw).Trim() }
+          if (-not $version) { $version = (Get-Content src/backend/infrastructure/VERSION -Raw).Trim() }
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'A valid release version is required' }
-          ./tools/build-installer.ps1 -Version $version
+          ./tools/packaging/build-installer.ps1 -Version $version
       - uses: actions/upload-artifact@v4
         with:
           name: windows-installers
@@ -150,7 +150,7 @@ jobs:
         run: |
           $installer = @(Get-ChildItem -LiteralPath packages -Filter 'Forma-Setup-*-x64.msi')
           if ($installer.Count -ne 1) { throw 'Expected exactly one current offline installer' }
-          ./tools/test-installer.ps1 -DisposableWindows -Installer $installer[0].FullName -Baseline baseline.exe -ReportDirectory reports
+          ./tests/installer/test-installer.ps1 -DisposableWindows -Installer $installer[0].FullName -Baseline baseline.exe -ReportDirectory reports
       - uses: actions/upload-artifact@v4
         if: always()
         with:

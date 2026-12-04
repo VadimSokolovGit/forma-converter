@@ -1,0 +1,247 @@
+{
+  "date": "2026-11-02",
+  "stage": 2,
+  "status": "completed",
+  "baseline_commit": "1adfe3033efd7ffe622cf2021bc898ea50fe8c64",
+  "application_version": "1.2.24",
+  "summary": {
+    "python_passed": 432,
+    "python_skipped": 1,
+    "node_passed": 74,
+    "browser_suites_passed": 16,
+    "domain_cases_added": 17,
+    "baseline_python_cases_preserved": 416,
+    "final_targeted_passed": 30,
+    "domain_python_modules_including_package": 16,
+    "dependency_metadata": "passed",
+    "ruff": "passed"
+  },
+  "full_run": {
+    "path": "storage/test-results/runs/20261102-012958-23528",
+    "command": ".venv/Scripts/python.exe tools/test.py all --browser msedge (NODE_PATH set)",
+    "groups": [
+      {
+        "name": "dependencies",
+        "code": 0,
+        "seconds": 0.28
+      },
+      {
+        "name": "lint",
+        "code": 0,
+        "seconds": 0.26
+      },
+      {
+        "name": "python",
+        "code": 0,
+        "seconds": 321.5
+      },
+      {
+        "name": "javascript",
+        "code": 0,
+        "seconds": 1.44
+      },
+      {
+        "name": "test-preferences-ui",
+        "code": 0,
+        "seconds": 10.92
+      },
+      {
+        "name": "test-frontend-lifecycle-ui",
+        "code": 0,
+        "seconds": 9.3
+      },
+      {
+        "name": "test-localized-state-ui",
+        "code": 0,
+        "seconds": 11.3
+      },
+      {
+        "name": "test-presets-ui",
+        "code": 0,
+        "seconds": 7.7
+      },
+      {
+        "name": "test-archive-ui",
+        "code": 0,
+        "seconds": 8.42
+      },
+      {
+        "name": "test-compression-ui",
+        "code": 0,
+        "seconds": 12.73
+      },
+      {
+        "name": "test-target-size-ui",
+        "code": 0,
+        "seconds": 12.09
+      },
+      {
+        "name": "test-pdf-editor-ui",
+        "code": 0,
+        "seconds": 11.11
+      },
+      {
+        "name": "test-image-editor-ui",
+        "code": 0,
+        "seconds": 14.12
+      },
+      {
+        "name": "test-editor-text-ui",
+        "code": 0,
+        "seconds": 10.73
+      },
+      {
+        "name": "test-scan-editor-ui",
+        "code": 0,
+        "seconds": 16.22
+      },
+      {
+        "name": "test-shell-ui",
+        "code": 0,
+        "seconds": 9.55
+      },
+      {
+        "name": "test-ui",
+        "code": 0,
+        "seconds": 37.62
+      },
+      {
+        "name": "test-settings-ui",
+        "code": 0,
+        "seconds": 7.33
+      },
+      {
+        "name": "test-photo-ui",
+        "code": 0,
+        "seconds": 8.62
+      },
+      {
+        "name": "test-file-grid-ui",
+        "code": 0,
+        "seconds": 10.98
+      }
+    ]
+  },
+  "final_targeted_run": {
+    "path": "storage/architecture-stage2/final-junit.xml",
+    "files": [
+      "tests/test_domain_boundaries.py",
+      "tests/test_backend_message_contract.py",
+      "tests/test_project_metadata.py"
+    ],
+    "reason": "Rerun after recursive domain guard, message-code scanner and spec source-path refinements. Overlaps full-run cases; not additional distinct cases."
+  },
+  "baseline_test_ids_missing": [],
+  "new_test_ids": [
+    "tests.test_domain_boundaries.test_cancellation_is_one_exception_across_state_rules_and_worker",
+    "tests.test_domain_boundaries.test_domain_can_import_without_app_engines_http_or_desktop",
+    "tests.test_domain_boundaries.test_domain_imports_only_pure_dependencies_and_has_no_io_calls",
+    "tests.test_domain_boundaries.test_domain_rule_errors_are_transport_free_and_legacy_request_status_survives[settings0-jpg-1-merge_pdf_only-400]",
+    "tests.test_domain_boundaries.test_domain_rule_errors_are_transport_free_and_legacy_request_status_survives[settings1-zip-2-compression_total_minimum-429]",
+    "tests.test_domain_boundaries.test_final_input_projection_uses_the_supplied_clock_and_does_not_mutate_history",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[compression_budget]",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[execution_plan]",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[failure_categories]",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[input_files]",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[job_status]",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[models]",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[notices]",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[option_selection]",
+    "tests.test_domain_boundaries.test_legacy_exports_share_the_same_domain_objects[settings]",
+    "tests.test_domain_boundaries.test_old_history_and_preset_roundtrip_keep_ids_settings_and_status",
+    "tests.test_domain_boundaries.test_packaging_discovers_the_domain_package"
+  ],
+  "contracts": {
+    "baseline_commit": "1adfe3033efd7ffe622cf2021bc898ea50fe8c64",
+    "schemas_equal": [
+      "Job",
+      "Options",
+      "Preset",
+      "ScanSettings"
+    ],
+    "defaults_groups_matrix_and_filenames_equal": true,
+    "domain_modules_in_wheel": 16,
+    "wheel_sha256": "ef4f26d93c48c28820a9438285ba63078d499da6b73bf3ce12b89a604ee44486"
+  },
+  "dependencies": {
+    "project_metadata_unchanged": true,
+    "lock_bodies": {
+      "requirements-desktop-lock.txt": {
+        "body_unchanged": true,
+        "normalized_body_sha256": "e0f6c93cf2bf5b241b3f46b1c74ec6b6e8c97263930d6eb873b4b5ba04ba73c5"
+      },
+      "requirements-lock.txt": {
+        "body_unchanged": true,
+        "normalized_body_sha256": "4f18afc889ed96b07dcf45458bf8a95ef42fce786c4aa39e7399ba8d68cc5428"
+      },
+      "requirements-macos-arm64-lock.txt": {
+        "body_unchanged": true,
+        "normalized_body_sha256": "6c8ebddc8c9381f4fac54d0941d7e6b5011c15b11e3dfad2997847c2dbdb20f2"
+      },
+      "requirements-macos-x86_64-lock.txt": {
+        "body_unchanged": true,
+        "normalized_body_sha256": "2ca5d623b9d442ffb12d91fe22513c1ee125e0ea3da3e4f2071d09daadf6dbaa"
+      },
+      "requirements-runtime-lock.txt": {
+        "body_unchanged": true,
+        "normalized_body_sha256": "7ea14d4d45ed33d6dbc0187f7453ff651f18f0dd7633b0ac8d38671a7983321c"
+      }
+    }
+  },
+  "packaging": {
+    "python_wheel": "passed",
+    "domain_module_bytes_match_source": true,
+    "editable_install_refreshed_without_dependencies": true,
+    "pyinstaller_domain_discovery_count": 16,
+    "windows_and_macos_spec_syntax": "passed",
+    "native_builds_run": false
+  },
+  "limitations": [
+    "Native Cocoa test skipped on Windows.",
+    "Existing Starlette/httpx deprecation warning.",
+    "New frozen EXE/MSI/PKG and installer lifecycle deferred to stage 9; spec changes not verified in new native builds."
+  ],
+  "intentional_internal_change": "Domain validation raises RuleError without status_code; legacy request adapters preserve PreparationError and HTTP 400/429.",
+  "domain_sha256": {
+    "src/backend/domain/__init__.py": "83baad72810e4b394392516684acd613a1f77bdeac8484509247df234abc8435",
+    "src/backend/domain/compression_budget.py": "1c850d115aae13f69e61319372ffaf21af4d0b6bd7a790db5a053c7b5c9f1712",
+    "src/backend/domain/errors.py": "753f3a2edea12808a4ece7ae8574f1684beaeb8e675b732a455f2c4b849bb1d1",
+    "src/backend/domain/execution_plan.py": "53b888aded3a7e46c44cc5b195d9ced7ed71f4ae80003f77955169cbc759bda0",
+    "src/backend/domain/failure_categories.py": "bc58c957180880db28fe08578ff19ba2f503d7a063cdaf845ed7e9292596978b",
+    "src/backend/domain/filenames.py": "41d7064391628a7c5f34370e8a24770743e966b1971288413f20dd09eba2f13e",
+    "src/backend/domain/formats.py": "7fe015a9d81f47b767edf63575bc441fec089f599b33890d2c8b97125d64b59f",
+    "src/backend/domain/input_files.py": "b503cfe7a18a8e8f0cd5ed69e8679c04760fab2441eb01a7b8047680f7c7760e",
+    "src/backend/domain/input_progress.py": "30316f893149b92241dacc83a385117f82fa324603b50611ab961344530acba1",
+    "src/backend/domain/job_status.py": "628eac95fd69c7b5e91d873520b8b0abdcdb7fe4f139f96846c783863c8a3a60",
+    "src/backend/domain/models.py": "a20649a570d1fcf7cf08b2853c4e621845d1e4e4f9a6f183046063b1828542dc",
+    "src/backend/domain/notices.py": "078282b67f2cf1188f4ff325b24fac0e8fb209cd54eac62b6b99bf3e24b642bd",
+    "src/backend/domain/option_selection.py": "002ad18410804744158d401aadab16b8e1ae9833069022770589bdfee4611ed8",
+    "src/backend/domain/presets.py": "a30710f0a27ab2027da72cd68a323e6f967806a5db0b2882296a106ce6fc7ced",
+    "src/backend/domain/scan_settings.py": "92dd0d043f9f1e9b37df824e1555afa2679a3e7383f1d8efc6da0289458e4c30",
+    "src/backend/domain/settings.py": "9756f6e433ddf71165cc7b28496bb454857134377df374ddb9af629c0e5028e5"
+  },
+  "baseline_source_files_changed": [
+    "src/backend/app/compression_budget.py",
+    "src/backend/app/errors.py",
+    "src/backend/app/execution.py",
+    "src/backend/app/execution_plan.py",
+    "src/backend/app/failure_categories.py",
+    "src/backend/app/filenames.py",
+    "src/backend/app/formats.py",
+    "src/backend/app/input_files.py",
+    "src/backend/app/input_progress.py",
+    "src/backend/app/job_preparation.py",
+    "src/backend/app/job_status.py",
+    "src/backend/app/models.py",
+    "src/backend/app/notices.py",
+    "src/backend/app/option_selection.py",
+    "src/backend/app/presets.py",
+    "src/backend/app/scan_editor.py",
+    "src/backend/app/scan_worker.py",
+    "src/backend/app/settings.py",
+    "src/backend/pyproject.toml",
+    "tests/test_backend_message_contract.py",
+    "tests/test_settings_models.py",
+    "tools/smoke_reliability.py"
+  ]
+}

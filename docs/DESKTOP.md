@@ -158,17 +158,17 @@ Python, Pillow, PDFium, pdf2docx, Pandoc, resvg, LibRaw, py7zr, Calibre, FFmpeg 
 
 # Собрать Windows x64 приложение и ZIP:
 
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-desktop.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\build\build-desktop.ps1
 
 # Собрать установщик после desktop-сборки (нужен Inno Setup 6.7+):
 
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-installer.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\packaging\build-installer.ps1
 
 ```
 
 Сборка создаётся в `release/desktop/Forma`, архив — `release/Forma-Windows-x64.zip`. Промежуточные файлы находятся в `storage/build/desktop`. Собирать Windows-версию нужно на Windows.
 
-Сценарий установщика — `deploy/desktop/Forma.iss`, инструмент — [Inno Setup](https://jrsoftware.org/). `tools/build-installer.ps1` принимает `-Version N.N.N` и `-Compiler C:\путь\ISCC.exe`, проверяет подпись Microsoft у WebView2 bootstrapper. Bootstrapper сохраняется в `storage/installer-assets`. Установщик не имеет цифровой подписи издателя Forma.
+Сценарий установщика — `deploy/desktop/Forma.iss`, инструмент — [Inno Setup](https://jrsoftware.org/). `tools/packaging/build-installer.ps1` принимает `-Version N.N.N` и `-Compiler C:\путь\ISCC.exe`, проверяет подпись Microsoft у WebView2 bootstrapper. Bootstrapper сохраняется в `storage/installer-assets`. Установщик не имеет цифровой подписи издателя Forma.
 
 Полное окружение проверенной сборки зафиксировано в `requirements/requirements-desktop-lock.txt` (Windows, Python 3.12); файл также включает инструменты тестирования.
 
@@ -182,17 +182,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-installer.ps1
 
 ## Устройство десктопной версии
 
-- `src/backend/desktop.py` — точка входа, журнал, запуск и остановка.
+- `src/backend/desktop.py` — совместимый script launcher; `desktop/launcher.py` — журнал, запуск и остановка.
 
-- `src/backend/forma_desktop/server.py` — FastAPI/Uvicorn в отдельном потоке на свободном порту.
+- `src/backend/desktop/server.py` — FastAPI/Uvicorn в отдельном потоке на свободном порту.
 
-- `src/backend/forma_desktop/window.py` — окно pywebview, диалоги, ожидание незавершённых заданий.
+- `src/backend/desktop/window.py` — окно pywebview, диалоги, ожидание незавершённых заданий.
 
-- `src/backend/forma_desktop/instance.py` — один экземпляр для одной папки данных.
+- `src/backend/desktop/instance.py` — один экземпляр для одной папки данных.
 
-- `src/backend/forma_desktop/results.py` — постоянные копии, защита имён и настройки сохранения.
+- `src/backend/desktop/results.py` — постоянные копии, защита имён и настройки сохранения.
 
-- `src/backend/forma_desktop/bridge.py` — нативный выбор папки и действия с результатами по ID.
+- `src/backend/desktop/bridge.py` — нативный выбор папки и действия с результатами по ID.
 
 - `src/frontend/js/shared/desktop.js` — интерфейс настроек и связь с pywebview.
 
@@ -202,11 +202,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-installer.ps1
 
 - `src/backend/app/ocr_worker.py` — Tesseract, распознавание сканов и смешанные PDF.
 
-- `src/backend/resources/tessdata` — языковые модели, их проверяет `tools/fetch_ocr_models.py`.
+- `src/backend/resources/tessdata` — языковые модели, их проверяет `tools/build/fetch_ocr_models.py`.
 
 - `deploy/desktop/Forma.spec` — правила включения библиотек, DLL и интерфейса в PyInstaller.
 
-- `tools/build-desktop.ps1` — воспроизводимая сборка.
+- `tools/build/build-desktop.ps1` — воспроизводимая сборка.
 
 В собранной версии Office-обработчик запускается как `Forma.exe --office-worker ...`, чтобы не пытаться использовать `Forma.exe` как интерпретатор Python. Этот служебный режим не открывает дополнительное окно.
 
@@ -220,7 +220,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-installer.ps1
 
 - HTML, Markdown, EPUB и FB2 преобразуются через Pandoc; PDF верстается PyMuPDF Story. MOBI/AZW3 читает и пишет встроенный Calibre. DRM не снимается. Встроенные изображения книг поддерживаются; внешние ресурсы и сценарии HTML не переносятся.
 
-Для подготовки Calibre перед сборкой вызывается `tools/prepare_calibre.py`: официальный Portable 9.17.0 закреплён SHA-256 и распаковывается в `storage/engines`. Устанавливать его в систему не нужно. Новые движки и соответствующие исходные пакеты Calibre/Pandoc включаются в desktop-сборку; список проектов и версий — `docs/CONVERTERS.md`. Для запуска из исходников можно вместо подготовки указать `CALIBRE_PATH` и `PANDOC_PATH`.
+Для подготовки Calibre перед сборкой вызывается `tools/build/prepare_calibre.py`: официальный Portable 9.17.0 закреплён SHA-256 и распаковывается в `storage/engines`. Устанавливать его в систему не нужно. Новые движки и соответствующие исходные пакеты Calibre/Pandoc включаются в desktop-сборку; список проектов и версий — `docs/CONVERTERS.md`. Для запуска из исходников можно вместо подготовки указать `CALIBRE_PATH` и `PANDOC_PATH`.
 
 Сборка установщика сохраняет единственный EXE в соседнюю папку `../Установщик/`. Все команды сборки выполняются из «Код проекта».
 
+
+Текущее дерево, module aliases и проверки переноса: [API-DESKTOP.md](API-DESKTOP.md).

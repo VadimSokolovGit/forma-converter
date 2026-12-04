@@ -1,0 +1,329 @@
+{
+  "date": "2026-11-03",
+  "stage": 9,
+  "status": "completed",
+  "application_version": "1.2.24",
+  "summary": {
+    "python_passed": 564,
+    "python_skipped": 1,
+    "node_passed": 77,
+    "browser_suites_passed": 16,
+    "ruff": "passed",
+    "dependency_metadata": "passed",
+    "frozen_cli_suites_passed": 8,
+    "live_api_suites_passed": 4,
+    "native_webview2": "passed",
+    "msi_lifecycle": "passed",
+    "macos_native_jobs_passed": 6
+  },
+  "source_runs": [
+    "storage/test-results/runs/20261102-152619-10712",
+    "storage/test-results/runs/20261102-153223-25116",
+    "storage/test-results/runs/20261102-153515-4172"
+  ],
+  "groups": [
+    {
+      "name": "dependencies",
+      "code": 0,
+      "seconds": 0.19
+    },
+    {
+      "name": "lint",
+      "code": 0,
+      "seconds": 0.39
+    },
+    {
+      "name": "python",
+      "code": 0,
+      "seconds": 317.66
+    },
+    {
+      "name": "javascript",
+      "code": 0,
+      "seconds": 1.34
+    },
+    {
+      "name": "test-preferences-ui",
+      "code": 0,
+      "seconds": 13.91
+    },
+    {
+      "name": "test-frontend-lifecycle-ui",
+      "code": 0,
+      "seconds": 9.84
+    },
+    {
+      "name": "test-localized-state-ui",
+      "code": 0,
+      "seconds": 11.28
+    },
+    {
+      "name": "test-presets-ui",
+      "code": 0,
+      "seconds": 7.84
+    },
+    {
+      "name": "test-archive-ui",
+      "code": 0,
+      "seconds": 8.7
+    },
+    {
+      "name": "test-compression-ui",
+      "code": 0,
+      "seconds": 14.06
+    },
+    {
+      "name": "test-target-size-ui",
+      "code": 0,
+      "seconds": 13.05
+    },
+    {
+      "name": "test-pdf-editor-ui",
+      "code": 0,
+      "seconds": 10.55
+    },
+    {
+      "name": "test-image-editor-ui",
+      "code": 0,
+      "seconds": 10.99
+    },
+    {
+      "name": "test-editor-text-ui",
+      "code": 0,
+      "seconds": 9.22
+    },
+    {
+      "name": "test-scan-editor-ui",
+      "code": 0,
+      "seconds": 15.91
+    },
+    {
+      "name": "test-shell-ui",
+      "code": 0,
+      "seconds": 9.09
+    },
+    {
+      "name": "test-ui",
+      "code": 0,
+      "seconds": 36.86
+    },
+    {
+      "name": "test-settings-ui",
+      "code": 0,
+      "seconds": 7.3
+    },
+    {
+      "name": "test-photo-ui",
+      "code": 0,
+      "seconds": 8.02
+    },
+    {
+      "name": "test-file-grid-ui",
+      "code": 0,
+      "seconds": 10.88
+    }
+  ],
+  "python_preservation": {
+    "before_cases": 564,
+    "final_cases": 565,
+    "removed": [],
+    "added": [
+      "unit.test_tool_commands.test_macos_spec_bootstrap_does_not_shadow_third_party_packaging"
+    ]
+  },
+  "source_preservation": {
+    "snapshot_files": 738,
+    "changed": [
+      "tests/browser/test-scan-editor-ui.cjs",
+      "tests/unit/test_tool_commands.py",
+      "deploy/desktop/Forma.spec",
+      "deploy/macos/Forma.spec",
+      "docs/STRUCTURE-MIGRATION-PLAN.md",
+      "docs/reports/1.2.24/frozen-check.json"
+    ],
+    "runtime_unchanged": true
+  },
+  "verified_code_commit": "4a98af9390a43c1dec14386a42da5f92850fa587",
+  "windows_ci": {
+    "run_id": 41444682508,
+    "source_checks": "passed",
+    "release_jobs": "skipped by workflow condition; local MSI evidence separate"
+  },
+  "macos_ci": {
+    "run_id": 41444682590,
+    "jobs": [
+      "prepare",
+      "macos (macos-15, arm64)",
+      "macos (macos-15-intel, x86_64)",
+      "universal",
+      "verify-installer (macos-15-intel, x86_64)",
+      "verify-installer (macos-15, arm64)"
+    ],
+    "draft_release": "https://github.com/VadimSokolovGit/forma-converter/releases/tag/untagged-fd1cd9ba891528ab8443",
+    "asset": {
+      "name": "Forma-Setup-1.2.24-macOS.pkg",
+      "size": 1416887370,
+      "digest": "sha256:1c12b8f6e4871ae145fd3f42811a852814a209c9f6326c84ea418979cbcfe837",
+      "browser_download_url": "https://github.com/VadimSokolovGit/forma-converter/releases/download/untagged-fd1cd9ba891528ab8443/Forma-Setup-1.2.24-macOS.pkg"
+    }
+  },
+  "windows_artifacts": [
+    {
+      "path": "release/installers/structure-20261103/Forma-Setup-1.2.24-x64.msi",
+      "bytes": 800461256,
+      "sha256": "b8ffa64233ebfcd8f7aba1d30a6eaafe09a3603f97ec7ae584e109ed9431d694"
+    },
+    {
+      "path": "release/Forma-Windows-x64.zip",
+      "bytes": 588260964,
+      "sha256": "f808cdc03251517c3a076adf5ce8216d9232ef493b605642809981583af3ecee"
+    },
+    {
+      "path": "release/desktop/Forma/Forma.exe",
+      "bytes": 16759196,
+      "sha256": "db1ffffa5c9361043cabe446a50b5c79c2e8ad20b1b76387c3b8ff6b87aec4e7"
+    }
+  ],
+  "msi_lifecycle": {
+    "passed": true,
+    "stages": [
+      {
+        "stage": "base",
+        "seconds": 89.4043891,
+        "exit_code": 0,
+        "cached_msi_bytes": 800421792
+      },
+      {
+        "stage": "add-components",
+        "seconds": 85.20537,
+        "exit_code": 0,
+        "cached_msi_bytes": 800421792
+      },
+      {
+        "stage": "repair",
+        "seconds": 123.3117053,
+        "exit_code": 0,
+        "cached_msi_bytes": 800421792
+      },
+      {
+        "stage": "upgrade",
+        "seconds": 186.1835734,
+        "exit_code": 0,
+        "cached_msi_bytes": 800423936
+      },
+      {
+        "stage": "reject-downgrade",
+        "seconds": 29.069815799999997,
+        "exit_code": 1603,
+        "cached_msi_bytes": null
+      },
+      {
+        "stage": "remove",
+        "seconds": 77.2549531,
+        "exit_code": 0,
+        "cached_msi_bytes": null
+      }
+    ],
+    "user_data_preserved": true,
+    "installed_user_copy_untouched": true,
+    "test_directory": "C:\\Users\\Vadim\\Desktop\\Конвертер форматов\\Код проекта\\storage\\msi-test\\da3c9839"
+  },
+  "frozen": [
+    {
+      "name": "smoke_reliability",
+      "exit_code": 0,
+      "log": "storage/architecture-stage9/frozen/smoke_reliability.log"
+    },
+    {
+      "name": "smoke_compression",
+      "exit_code": 0,
+      "log": "storage/architecture-stage9/frozen/smoke_compression.log"
+    },
+    {
+      "name": "smoke_input_rotation",
+      "exit_code": 0,
+      "log": "storage/architecture-stage9/frozen/smoke_input_rotation.log"
+    },
+    {
+      "name": "smoke_pdf_editor",
+      "exit_code": 0,
+      "log": "storage/architecture-stage9/frozen/smoke_pdf_editor.log"
+    },
+    {
+      "name": "smoke_photo_settings",
+      "exit_code": 0,
+      "log": "storage/architecture-stage9/frozen/smoke_photo_settings.log"
+    },
+    {
+      "name": "smoke_local_files",
+      "exit_code": 0,
+      "log": "storage/architecture-stage9/frozen/smoke_local_files.log"
+    },
+    {
+      "name": "smoke_comparison",
+      "exit_code": 0,
+      "log": "storage/architecture-stage9/frozen/smoke_comparison.log"
+    },
+    {
+      "name": "smoke_presets",
+      "exit_code": 0,
+      "log": "storage/architecture-stage9/frozen/smoke_presets.log"
+    }
+  ],
+  "live": [
+    {
+      "name": "smoke_desktop",
+      "exit_code": 0,
+      "evidence": "Previous successful live check on the same EXE; retained smoke_desktop.log"
+    },
+    {
+      "name": "smoke_tasks",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke_extended",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke_desktop_saving",
+      "exit_code": 0
+    }
+  ],
+  "native_ui": {
+    "native_webview2_dom_loaded": true,
+    "canonical_module_graph_loaded": true,
+    "real_pywebview_bridge": true,
+    "locale_roundtrip": true,
+    "settings": {
+      "folder": "C:\\Users\\Vadim\\Desktop\\Конвертер форматов\\Код проекта\\storage\\architecture-stage9\\native-profile\\results",
+      "auto_save": true
+    },
+    "url": "http://127.0.0.1:64046/"
+  },
+  "bundle": {
+    "own_modules_match_source": 212,
+    "frontend_files_match_source": 69,
+    "exe_sha256": "db1ffffa5c9361043cabe446a50b5c79c2e8ad20b1b76387c3b8ff6b87aec4e7",
+    "version": "1.2.24"
+  },
+  "limitations": [
+    "Windows Cocoa case skipped; native platform suite ran on arm64 and Intel macOS CI.",
+    "Existing Starlette/httpx deprecation warning remains.",
+    "macOS ad-hoc signed; no Developer ID or Apple notarization. Windows Authenticode not performed.",
+    "No clean Windows VM/Sandbox run; TestMode lifecycle ran on current Windows host.",
+    "Same-version upgrade fixture tests mechanics, not a separate old-release-to-new-release migration.",
+    "macOS PKG is a private draft candidate; published installers and user installation were not replaced."
+  ],
+  "initial_failures": [
+    "Missing legacy frozen module fixed in both specs, followed by rebuild and passing frozen checks.",
+    "macOS tools/packaging namespace shadow fixed, followed by unit guard and native CI.",
+    "Browser undo race fixed in waits, exact image assertions retained.",
+    "Local all-run lacked NODE_PATH; Python/Node passed, browser suites rerun separately with correct env.",
+    "First quiet WiX attempt interrupted for diagnostics; verbose retry completed. Initial attempt not a pass."
+  ],
+  "evidence_root": "storage/architecture-stage9",
+  "completed_stages": 9,
+  "total_stages": 9,
+  "progress_percent": 100,
+  "last_notified_progress_threshold": 100
+}

@@ -42,7 +42,7 @@ jobs:
         shell: bash
         run: |
           python -m venv .venv
-          python tools/sync_dependencies.py --check
+          python tools/build/sync_dependencies.py --check
           .venv/bin/python -m pip install --require-hashes --only-binary=rawpy -r requirements/requirements-macos-${{ matrix.arch }}-lock.txt
           .venv/bin/python -m pip check
           mkdir -p storage/macos-tests
@@ -50,10 +50,10 @@ jobs:
       - name: Check platform integration
         shell: bash
         run: |
-          .venv/bin/python -m pytest tests/test_macos.py tests/test_photo_settings.py -c src/backend/pyproject.toml -q
+          .venv/bin/python -m pytest tests/integration/test_macos.py tests/integration/test_photo_settings.py -c src/backend/pyproject.toml -q
       - name: Build and verify native application and Installer component
         shell: bash
-        run: bash tools/build-macos.sh
+        run: bash tools/build/build-macos.sh
       - name: Save native component in draft release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,12 +82,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(python tools/project_metadata.py)
+          version=$(python tools/build/project_metadata.py)
           gh release download "macos-ci-${{ github.run_id }}" --pattern "Forma-$version-*.pkg" --dir storage/macos-components
       - name: Build single universal PKG
         shell: bash
         run: |
-          python tools/package_macos.py universal --components storage/macos-components --output release/installers/macos
+          python tools/packaging/package_macos.py universal --components storage/macos-components --output release/installers/macos
       - name: Save universal installer candidate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -123,7 +123,7 @@ jobs:
           mkdir -p storage/macos-tests
       - name: Verify automatic CPU selection, install and launch
         shell: bash
-        run: .venv/bin/python tools/test_macos_installer.py packages/*.pkg
+        run: .venv/bin/python tests/installer/macos/test_macos_installer.py packages/*.pkg
       - name: Save installed application checks
         if: always()
         env:
@@ -149,7 +149,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(python3 tools/project_metadata.py)
+          version=$(python3 tools/build/project_metadata.py)
           tag="macos-installer-v$version"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "$GITHUB_SHA" --title "Forma $version — установщик macOS" --notes 'Один автономный PKG для Apple Silicon и Intel. Требуется macOS 15+. Автоматический выбор процессора, установка в Программы. Подпись Developer ID и нотариализация Apple пока не настроены.'

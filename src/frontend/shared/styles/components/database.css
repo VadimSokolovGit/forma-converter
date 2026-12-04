@@ -1,0 +1,16 @@
+#database-dialog { width: min(960px, calc(100vw - 32px)); max-height: 90vh; padding: 0; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
+#database-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.database-body { padding: 20px 24px; }
+.database-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block: 16px; }
+.database-table-choice { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); min-height: 44px; }
+.database-table-choice label { flex: 1; overflow-wrap: anywhere; padding-block: 10px; }
+.database-table-choice input { width: 20px; height: 20px; }
+.database-preview { overflow: auto; max-height: 360px; border: 1px solid var(--border); margin-block: 16px; }
+.database-preview:empty { border: 0; }
+.database-preview table { border-collapse: collapse; width: 100%; font-size: var(--font-caption); }
+.database-preview caption { text-align: left; padding: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.database-preview th, .database-preview td { padding: 10px 12px; text-align: left; border: 1px solid var(--border); min-width: 100px; max-width: 300px; overflow-wrap: anywhere; }
+.database-preview th { position: sticky; top: 0; background: var(--surface); }
+.database-preview th small { display: block; color: var(--muted); font-weight: 400; }
+.database-open { text-align: left; align-self: flex-start; padding-block: 6px; }
+@media (max-width: 600px) { .database-body { padding: 12px; } }

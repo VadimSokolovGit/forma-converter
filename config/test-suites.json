@@ -1,31 +1,32 @@
 {
   "unit": [
-    "test_settings_models.py",
-    "test_failure_categories.py",
-    "test_error_metadata.py",
-    "test_backend_message_contract.py",
-    "test_project_metadata.py",
-    "test_installer_layout.py",
-    "test_job_preparation.py"
+    "tests/unit/test_backend_message_contract.py",
+    "tests/unit/test_failure_categories.py",
+    "tests/unit/test_project_metadata.py",
+    "tests/unit/test_settings_models.py",
+    "tests/unit/test_test_discovery.py",
+    "tests/unit/test_tool_commands.py"
   ],
   "browser": [
-    "test-preferences-ui.cjs",
-    "test-frontend-lifecycle-ui.cjs",
-    "test-localized-state-ui.cjs",
-    "test-presets-ui.cjs",
-    "test-archive-ui.cjs",
-    "test-compression-ui.cjs",
-    "test-target-size-ui.cjs",
-    "test-pdf-editor-ui.cjs",
-    "test-image-editor-ui.cjs",
-    "test-editor-text-ui.cjs",
-    "test-scan-editor-ui.cjs",
-    "test-shell-ui.cjs",
-    "test-ui.cjs"
+    "tests/browser/test-preferences-ui.cjs",
+    "tests/browser/test-frontend-lifecycle-ui.cjs",
+    "tests/browser/test-localized-state-ui.cjs",
+    "tests/browser/test-presets-ui.cjs",
+    "tests/browser/test-archive-ui.cjs",
+    "tests/browser/test-compression-ui.cjs",
+    "tests/browser/test-target-size-ui.cjs",
+    "tests/browser/test-pdf-editor-ui.cjs",
+    "tests/browser/test-pdf-crop-ui.cjs",
+    "tests/browser/test-image-editor-ui.cjs",
+    "tests/browser/test-editor-text-ui.cjs",
+    "tests/browser/test-scan-editor-ui.cjs",
+    "tests/browser/test-shell-ui.cjs",
+    "tests/browser/test-ui.cjs"
   ],
   "browser-extended": [
-    "test-settings-ui.cjs",
-    "test-photo-ui.cjs",
-    "test-file-grid-ui.cjs"
+    "tests/browser/test-sqlite-ui.cjs",
+    "tests/browser/test-settings-ui.cjs",
+    "tests/browser/test-photo-ui.cjs",
+    "tests/browser/test-file-grid-ui.cjs"
   ]
 }

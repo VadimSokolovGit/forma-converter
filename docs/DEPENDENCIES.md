@@ -26,8 +26,8 @@ Intel macOS сохраняет rawpy 0.25.1; остальные целевые �
 
 ```powershell
 .venv/Scripts/python.exe -m pip install --target storage/dependency-tools uv==0.13.6
-.venv/Scripts/python.exe tools/sync_dependencies.py --lock all --uv storage/dependency-tools/bin/uv.exe
-.venv/Scripts/python.exe tools/sync_dependencies.py --check
+.venv/Scripts/python.exe tools/build/sync_dependencies.py --lock all --uv storage/dependency-tools/bin/uv.exe
+.venv/Scripts/python.exe tools/build/sync_dependencies.py --check
 ```
 
 На macOS можно установить ту же версию uv в отдельное служебное окружение и
@@ -53,10 +53,10 @@ py -3.12 -m venv .venv
 и использует runtime-lock; при другом интерпретаторе сообщает о переходе на
 прямые зависимости без обещания воспроизводимого окружения.
 
-Единственная версия приложения находится в `src/backend/app/VERSION`.
+Единственная версия приложения находится в `src/backend/infrastructure/VERSION`.
 API и `desktop.py --version` читают её через `app.version`, setuptools включает
 её в metadata и wheel, оба PyInstaller spec включают файл в приложение.
-Python-tools читают её через `tools/project_metadata.py`, PowerShell — напрямую.
+Python-tools читают её через `tools/build/project_metadata.py`, PowerShell — напрямую.
 Версия обычного MSI должна совпадать с этим файлом; отдельные тестовые MSI могут
 иметь искусственную версию для проверки обновлений. Старые номера в именах
 baseline установщиков обозначают сохранённые исходные версии для upgrade-тестов.

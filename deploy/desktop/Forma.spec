@@ -1,5 +1,7 @@
 # PyInstaller: отдельная папка с exe, Python, библиотеками и локальными ресурсами.
 from pathlib import Path
+import json
+import sys
 from PyInstaller.building.datastruct import Tree
 from PyInstaller.utils.hooks import (
     collect_all, collect_data_files, collect_dynamic_libs, collect_submodules,
@@ -7,9 +9,10 @@ from PyInstaller.utils.hooks import (
 )
 
 root = Path(SPECPATH).resolve().parents[1]
+sys.path.insert(0, str(root / 'src/backend'))
 datas = [(str(root / 'src' / 'frontend'), 'frontend')]
 datas += [(str(root / 'src' / 'backend' / 'resources'), 'resources')]
-datas += [(str(root / 'src/backend/app/VERSION'), 'app')]
+datas += [(str(root / 'src/backend/infrastructure/VERSION'), 'infrastructure')]
 binaries = []
 hiddenimports = [
     'uvicorn.logging', 'uvicorn.loops.auto', 'uvicorn.protocols.http.h11_impl',
@@ -26,6 +29,15 @@ datas, binaries = collect_delvewheel_libs_directory('tesserocr', datas=datas, bi
 datas += collect_data_files('pythonnet')
 binaries += collect_dynamic_libs('pythonnet')
 hiddenimports += collect_submodules('PIL')
+hiddenimports += collect_submodules('app')
+hiddenimports += collect_submodules('forma_desktop')
+hiddenimports += collect_submodules('domain')
+hiddenimports += collect_submodules('infrastructure')
+hiddenimports += collect_submodules('services')
+hiddenimports += collect_submodules('api')
+hiddenimports += collect_submodules('desktop')
+hiddenimports += ['bootstrap']
+hiddenimports += list(json.loads((root / 'config/backend-module-aliases.json').read_text('utf-8')))
 hiddenimports += ['app.pdf_word_worker', 'app.ocr_worker', 'app.conversion_worker',
                   'app.pdf_text', 'app.converters.images', 'app.converters.pdf',
                   'app.converters.ocr', 'app.converters.pdf_word',
@@ -45,7 +57,7 @@ for package in ('resvg_py', 'rawpy', 'py7zr', 'pypandoc'):
 datas, binaries = collect_delvewheel_libs_directory('rawpy', datas=datas, binaries=binaries)
 calibre = root / 'storage' / 'engines' / 'Calibre'
 if not (calibre / 'ebook-convert.exe').is_file():
-    raise RuntimeError('Prepare Calibre Portable with tools/prepare_calibre.py before building.')
+    raise RuntimeError('Prepare Calibre Portable with tools/build/prepare_calibre.py before building.')
 
 analysis = Analysis(
     [str(root / 'src' / 'backend' / 'desktop.py')], pathex=[str(root / 'src' / 'backend')],
@@ -61,7 +73,7 @@ analysis.datas += Tree(str(calibre), prefix='resources/calibre', typecode='DATA'
 from PyInstaller.config import CONF
 project_code_cache = CONF['code_cache'].get(id(analysis.pure), {})
 for module in tuple(project_code_cache):
-    if module.startswith(('app.', 'forma_desktop.')):
+    if module in ('bootstrap', 'api', 'desktop') or module.startswith(('app.', 'forma_desktop.', 'domain.', 'infrastructure.', 'services.', 'api.', 'desktop.')):
         project_code_cache.pop(module)
 pyz = PYZ(analysis.pure)
 exe = EXE(

@@ -1,0 +1,304 @@
+source,target,action,stage,note
+src/backend/app/VERSION,src/backend/infrastructure/VERSION,move,3,"Единственный источник версии; одновременно обновить pyproject, package-data и metadata/build readers."
+src/backend/app/__init__.py,src/backend/app/__init__.py,compatibility,2-9,"Переходный пакет app; удалить только после аудита импортов, worker строк и упаковки."
+src/backend/app/api/__init__.py,src/backend/api/__init__.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/archives.py,src/backend/api/archives.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/capabilities.py,src/backend/api/capabilities.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/dependencies.py,src/backend/api/dependencies.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/editors.py,src/backend/api/editors.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/errors.py,src/backend/api/errors.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/files.py,src/backend/api/files.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/jobs.py,src/backend/api/jobs.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/middleware.py,src/backend/api/middleware.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/presets.py,src/backend/api/presets.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/responses.py,src/backend/api/responses.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/api/uploads.py,src/backend/api/uploads.py,move,5,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/archive_contents.py,src/backend/infrastructure/engines/archive_contents.py;src/backend/services/archives.py,split,3-4,Чтение/распаковка отдельно от сценария и ограничений выбора.
+src/backend/app/compression_budget.py,src/backend/domain/compression_budget.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/config.py,src/backend/infrastructure/config.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/conversion_worker.py,src/backend/infrastructure/workers/conversion_worker.py,move,3,Сохранить CLI flags frozen EXE и python -m через переходные entrypoints; обновить hiddenimports.
+src/backend/app/converters/__init__.py,src/backend/infrastructure/engines/converters/__init__.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/archives.py,src/backend/infrastructure/engines/converters/archives.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/compression.py,src/backend/infrastructure/engines/converters/compression.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/data.py,src/backend/infrastructure/engines/converters/data.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/ebooks.py,src/backend/infrastructure/engines/converters/ebooks.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/images.py,src/backend/infrastructure/engines/converters/images.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/input_rotation.py,src/backend/infrastructure/engines/converters/input_rotation.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/markup.py,src/backend/infrastructure/engines/converters/markup.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/media.py,src/backend/infrastructure/engines/converters/media.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/media_probe.py,src/backend/infrastructure/engines/converters/media_probe.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/ocr.py,src/backend/infrastructure/engines/converters/ocr.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/office.py,src/backend/infrastructure/engines/converters/office.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/pdf.py,src/backend/infrastructure/engines/converters/pdf.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/pdf_editor.py,src/backend/infrastructure/engines/converters/pdf_editor.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/pdf_word.py,src/backend/infrastructure/engines/converters/pdf_word.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/photo_settings.py,src/backend/infrastructure/engines/converters/photo_settings.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/process.py,src/backend/infrastructure/engines/converters/process.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/special_images.py,src/backend/infrastructure/engines/converters/special_images.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/target_size.py,src/backend/infrastructure/engines/converters/target_size.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/converters/worker.py,src/backend/infrastructure/engines/converters/worker.py,move,3,При вызове сценариев через callback/port не допускать concrete infrastructure импорт в services.
+src/backend/app/dependencies.py,src/backend/infrastructure/engines/capabilities.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/errors.py,src/backend/domain/errors.py;src/backend/services/errors.py;src/backend/api/errors.py,split,2,HTTP status_code отделить от domain ошибки; сохранить legacy metadata.
+src/backend/app/execution.py,src/backend/infrastructure/processes/execution.py;src/backend/domain/errors.py;src/backend/services/ports.py,split,3-4,Thread-local/file IPC в infrastructure; Cancelled и контракты прогресса вынести; исключить обратный импорт services из infra реализации.
+src/backend/app/execution_plan.py,src/backend/domain/execution_plan.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/failure.py,src/backend/services/failure.py,move,4,Зависимости только domain + services ports; конкретные IO/движки внедряет bootstrap.
+src/backend/app/failure_categories.py,src/backend/domain/failure_categories.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/filenames.py,src/backend/domain/filenames.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/formats.py,src/backend/domain/formats.py;src/backend/services/capabilities.py,split,2,"Матрица/engine_for в domain, доступность движков через port в services; импорт dependencies удалить."
+src/backend/app/image_editor.py,src/backend/infrastructure/editors/images.py;src/backend/services/editors/images.py,split,3-4,Pillow/байты отдельно от сценария редактирования и ограничений.
+src/backend/app/input_files.py,src/backend/domain/input_files.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/input_progress.py,src/backend/domain/input_progress.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/inspection.py,src/backend/infrastructure/files/inspection.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/installation.py,src/backend/infrastructure/installation.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/job_downloads.py,src/backend/infrastructure/storage/job_downloads.py;src/backend/services/job_downloads.py,split,3-4,ZIP/чтение/pins отдельно от сценария выдачи; сохранять защиту активного чтения.
+src/backend/app/job_execution.py,src/backend/services/job_execution.py,move,4,Зависимости только domain + services ports; конкретные IO/движки внедряет bootstrap.
+src/backend/app/job_history.py,src/backend/infrastructure/storage/job_history.py;src/backend/services/job_history.py,split,3-4,Файловое хранение/lock отдельно от восстановления состояний и retention policy.
+src/backend/app/job_preparation.py,src/backend/services/job_preparation.py,move,4,Зависимости только domain + services ports; конкретные IO/движки внедряет bootstrap.
+src/backend/app/job_scheduler.py,src/backend/infrastructure/processes/job_scheduler.py;src/backend/services/job_scheduler.py,split,3-4,ThreadPool/futures/events отдельно от допуска и постановки в очередь; не менять порядок блокировок.
+src/backend/app/job_status.py,src/backend/domain/job_status.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/jobs.py,src/backend/services/jobs.py;src/backend/bootstrap.py,split,4,Фасад сценариев отделить от сборки конкретных компонентов; wiring вынести в bootstrap.
+src/backend/app/local_files.py,src/backend/infrastructure/files/local_files.py;src/backend/services/local_inputs.py,split,3-4,Fingerprint/stat/psutil отдельно от admission и validate_formats.
+src/backend/app/main.py,src/backend/api/main.py;src/backend/bootstrap.py,split,5,Factory/middleware/router в api; сборка repository/engines/scheduler/services в bootstrap; старый app.main:app временный адаптер.
+src/backend/app/media_progress.py,src/backend/infrastructure/engines/media_progress.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/models.py,src/backend/domain/models.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/notices.py,src/backend/domain/notices.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/ocr_resources.py,src/backend/infrastructure/engines/ocr_resources.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/ocr_worker.py,src/backend/infrastructure/workers/ocr_worker.py,move,3,Сохранить CLI flags frozen EXE и python -m через переходные entrypoints; обновить hiddenimports.
+src/backend/app/office_worker.py,src/backend/infrastructure/workers/office_worker.py,move,3,Сохранить CLI flags frozen EXE и python -m через переходные entrypoints; обновить hiddenimports.
+src/backend/app/option_selection.py,src/backend/domain/option_selection.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/paths.py,src/backend/infrastructure/paths.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/pdf_progress.py,src/backend/infrastructure/engines/pdf_progress.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/pdf_text.py,src/backend/infrastructure/engines/pdf_text.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/pdf_word_worker.py,src/backend/infrastructure/workers/pdf_word_worker.py,move,3,Сохранить CLI flags frozen EXE и python -m через переходные entrypoints; обновить hiddenimports.
+src/backend/app/presets.py,src/backend/domain/presets.py;src/backend/services/presets.py;src/backend/infrastructure/storage/presets.py,split,2-4,"Разделить модели, сценарии и JSON/lock-хранилище."
+src/backend/app/preview.py,src/backend/infrastructure/previews.py;src/backend/services/previews.py,split,3-4,Рендер/IO отдельно от сценария и управления доступом к исходнику.
+src/backend/app/process_tree.py,src/backend/infrastructure/processes/process_tree.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/resources.py,src/backend/infrastructure/resources.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/scan_editor.py,src/backend/domain/scan_settings.py;src/backend/infrastructure/editors/scans.py;src/backend/services/editors/scans.py,split,2-4,"Модель ScanSettings, worker/process/semaphore и сценарий обработки разделить."
+src/backend/app/scan_processing.py,src/backend/infrastructure/editors/scan_processing.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/scan_worker.py,src/backend/infrastructure/workers/scan_worker.py,move,3,Сохранить CLI flags frozen EXE и python -m через переходные entrypoints; обновить hiddenimports.
+src/backend/app/settings.py,src/backend/domain/settings.py,move,2,"Проверить отсутствие IO, транспорта и concrete engines; Pydantic допустим, сохранённый JSON совместим."
+src/backend/app/temporary_files.py,src/backend/infrastructure/storage/temporary_files.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/timeouts.py,src/backend/infrastructure/processes/timeouts.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/app/version.py,src/backend/infrastructure/version.py,move,3,"Обновить импорты, относительные пути, тесты и упаковку."
+src/backend/desktop.py,src/backend/desktop/__main__.py,extract-with-shim,5,Старый desktop.py оставить CLI-launcher; одноимённый desktop package и импорт desktop явно проверить.
+src/backend/forma_desktop/__init__.py,src/backend/desktop/__init__.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/forma_desktop/bridge.py,src/backend/desktop/bridge.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/forma_desktop/inputs.py,src/backend/desktop/inputs.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/forma_desktop/instance.py,src/backend/desktop/instance.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/forma_desktop/macos_services.py,src/backend/desktop/macos_services.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/forma_desktop/results.py,src/backend/desktop/results.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/forma_desktop/server.py,src/backend/desktop/server.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/forma_desktop/shell_intake.py,src/backend/desktop/shell_intake.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/forma_desktop/window.py,src/backend/desktop/window.py,move,5,Native transport; services через внедрённые зависимости. Не импортировать desktop из api/domain/services.
+src/backend/pyproject.toml,src/backend/pyproject.toml,keep,2-8,"Обновить packages.find, VERSION package-data, pythonpath/markers; сохранять locks согласованными."
+src/backend/run.py,src/backend/run.py,keep,5,Стабильный web launcher; обновить app.main:app на api.main:app после переноса.
+src/frontend/js/app.js,src/frontend/app.js,move,6,Entrypoint в корне frontend; обновить HTML/CSP/preload и browser fixtures; theme до первого paint.
+src/frontend/js/docs.js,src/frontend/docs.js,move,6,Entrypoint в корне frontend; обновить HTML/CSP/preload и browser fixtures; theme до первого paint.
+src/frontend/js/features/archives/preview.js,src/frontend/features/archives/preview.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/compression/controller.js,src/frontend/features/compression/controller.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/compression/files.js,src/frontend/features/compression/files.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/compression/presentation.js,src/frontend/features/compression/presentation.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/conversion/controller.js,src/frontend/features/conversion/controller.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/conversion/files.js,src/frontend/features/conversion/files.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/conversion/format-options.js,src/frontend/features/conversion/format-options.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/conversion/format-picker.js,src/frontend/features/conversion/format-picker.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/conversion/settings-summary.js,src/frontend/features/conversion/settings-summary.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/conversion/warnings.js,src/frontend/features/conversion/warnings.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/history/controller.js,src/frontend/features/history/controller.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/images/editor.js,src/frontend/features/images/editor.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/images/scan.js,src/frontend/features/images/scan.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/images/source.js,src/frontend/features/images/source.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/pdf/editor.js,src/frontend/features/pdf/editor.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/preferences/en-messages.js,src/frontend/shared/i18n/en-messages.js,move,6,Каталоги общие: shared/i18n не должен импортировать feature preferences.
+src/frontend/js/features/preferences/language.js,src/frontend/features/preferences/language.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/preferences/ru-messages.js,src/frontend/shared/i18n/ru-messages.js,move,6,Каталоги общие: shared/i18n не должен импортировать feature preferences.
+src/frontend/js/features/preferences/theme-labels.js,src/frontend/features/preferences/theme-labels.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/profiles/controls.js,src/frontend/features/profiles/controls.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/profiles/data.js,src/frontend/features/profiles/data.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/settings/catalog.js,src/frontend/features/settings/catalog.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/settings/desktop.js,src/frontend/features/settings/desktop.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/features/settings/tabs.js,src/frontend/features/settings/tabs.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/api.js,src/frontend/shared/api.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/comparison-utils.js,src/frontend/shared/comparison-utils.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/desktop.js,src/frontend/shared/desktop.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/file-card.js,src/frontend/shared/file-card.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/file-inspection.js,src/frontend/shared/file-inspection.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/file-rotation.js,src/frontend/shared/file-rotation.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/file-settings.js,src/frontend/shared/file-settings.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/i18n.js,src/frontend/shared/i18n.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/input-progress.js,src/frontend/shared/input-progress.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/job-watcher.js,src/frontend/shared/job-watcher.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/lifecycle.js,src/frontend/shared/lifecycle.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/preview-queue.js,src/frontend/shared/preview-queue.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/previews.js,src/frontend/shared/previews.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/server-errors.js,src/frontend/shared/server-errors.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/shell-intake.js,src/frontend/shared/shell-intake.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/shared/ui.js,src/frontend/shared/ui.js,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/js/theme.js,src/frontend/theme.js,move,6,Entrypoint в корне frontend; обновить HTML/CSP/preload и browser fixtures; theme до первого paint.
+src/frontend/styles/api.css,src/frontend/shared/styles/api.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/app.css,src/frontend/shared/styles/app.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/archives.css,src/frontend/shared/styles/components/archives.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/base.css,src/frontend/shared/styles/components/base.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/compression.css,src/frontend/shared/styles/components/compression.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/controls.css,src/frontend/shared/styles/components/controls.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/converter.css,src/frontend/shared/styles/components/converter.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/dialogs.css,src/frontend/shared/styles/components/dialogs.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/files.css,src/frontend/shared/styles/components/files.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/images.css,src/frontend/shared/styles/components/images.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/jobs.css,src/frontend/shared/styles/components/jobs.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/pdf.css,src/frontend/shared/styles/components/pdf.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/settings.css,src/frontend/shared/styles/components/settings.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/components/shell.css,src/frontend/shared/styles/components/shell.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+src/frontend/styles/tokens.css,src/frontend/shared/styles/tokens.css,move,6,"Обновить импорты, относительные пути, тесты и упаковку."
+tests/__init__.py,tests/__init__.py,keep,-,Общие fixtures/пакет остаются в tests; узкие fixtures впоследствии рядом с suite.
+tests/api-errors.test.mjs,tests/unit/api-errors.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/comparison-utils.test.mjs,tests/unit/comparison-utils.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/compression-presentation.test.mjs,tests/unit/compression-presentation.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/conftest.py,tests/conftest.py,keep,-,Общие fixtures/пакет остаются в tests; узкие fixtures впоследствии рядом с suite.
+tests/conversion-warnings.test.mjs,tests/unit/conversion-warnings.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/file-inspection.test.mjs,tests/unit/file-inspection.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/file-settings.test.mjs,tests/unit/file-settings.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/format-options.test.mjs,tests/unit/format-options.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/format-picker.test.mjs,tests/unit/format-picker.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/frontend-lifecycle.test.mjs,tests/unit/frontend-lifecycle.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/i18n.test.mjs,tests/unit/i18n.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/input-progress.test.mjs,tests/unit/input-progress.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/job-ui.test.mjs,tests/unit/job-ui.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/ocr_fixture.py,tests/fixtures/ocr_fixture.py,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tests/pdf_layout_fixture.py,tests/fixtures/pdf_layout_fixture.py,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tests/presets.test.mjs,tests/unit/presets.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/preview-queue.test.mjs,tests/unit/preview-queue.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/settings-summary.test.mjs,tests/unit/settings-summary.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_api.py,tests/integration/test_api.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_api_assembly.py,tests/integration/test_api_assembly.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_archive_preview.py,tests/integration/test_archive_preview.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_backend_message_contract.py,tests/unit/test_backend_message_contract.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_batch_and_archives.py,tests/integration/test_batch_and_archives.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_comparison.py,tests/integration/test_comparison.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_compression.py,tests/integration/test_compression.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_compression_budget.py,tests/integration/test_compression_budget.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_conversion.py,tests/integration/test_conversion.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_conversion_message_metadata.py,tests/integration/test_conversion_message_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_desktop.py,tests/integration/test_desktop.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_desktop_results.py,tests/integration/test_desktop_results.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_engine_message_metadata.py,tests/integration/test_engine_message_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_error_metadata.py,tests/unit/test_error_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_extended_formats.py,tests/integration/test_extended_formats.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_failure_categories.py,tests/unit/test_failure_categories.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_file_identity.py,tests/integration/test_file_identity.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_hint_metadata.py,tests/integration/test_hint_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_image_editor.py,tests/integration/test_image_editor.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_input_progress.py,tests/integration/test_input_progress.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_input_rotation.py,tests/integration/test_input_rotation.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_installer_layout.py,tests/unit/test_installer_layout.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_job_lifecycle.py,tests/integration/test_job_lifecycle.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_job_preparation.py,tests/unit/test_job_preparation.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_local_inputs.py,tests/integration/test_local_inputs.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_macos.py,tests/integration/test_macos.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_media_modes.py,tests/integration/test_media_modes.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_native_message_metadata.py,tests/integration/test_native_message_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_ocr.py,tests/integration/test_ocr.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_optional_components.py,tests/integration/test_optional_components.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_parallel_conversion.py,tests/integration/test_parallel_conversion.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_pdf_analysis.py,tests/integration/test_pdf_analysis.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_pdf_editor.py,tests/integration/test_pdf_editor.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_pdf_ocr_message_metadata.py,tests/integration/test_pdf_ocr_message_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_pdf_word.py,tests/integration/test_pdf_word.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_photo_settings.py,tests/integration/test_photo_settings.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_prepare_calibre.py,tests/integration/test_prepare_calibre.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_presets.py,tests/integration/test_presets.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_progress_messages.py,tests/integration/test_progress_messages.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_project_metadata.py,tests/unit/test_project_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_raw_preview.py,tests/integration/test_raw_preview.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_reliability.py,tests/integration/test_reliability.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_retry_options.py,tests/integration/test_retry_options.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_scan_editor.py,tests/integration/test_scan_editor.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_service_message_metadata.py,tests/integration/test_service_message_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_settings_models.py,tests/unit/test_settings_models.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_sheet_export.py,tests/integration/test_sheet_export.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_shell_integration.py,tests/integration/test_shell_integration.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_target_size.py,tests/integration/test_target_size.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_tasks_and_previews.py,tests/integration/test_tasks_and_previews.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_temporary_files.py,tests/integration/test_temporary_files.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_transport_messages.py,tests/integration/test_transport_messages.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_warning_metadata.py,tests/integration/test_warning_metadata.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/test_worker_protocol.py,tests/integration/test_worker_protocol.py,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tests/ui-test-runtime.test.mjs,tests/unit/ui-test-runtime.test.mjs,move,7,"Исходная группировка, не доказательство изоляции: пересмотреть app.main imports, autouse и смешанные файлы."
+tools/README.md,tools/README.md,keep,8,Каталог инструментов остаётся на месте; обновить ссылки на новые папки.
+tools/benchmark-installer-extract.ps1,tools/diagnostics/benchmark-installer-extract.ps1,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/benchmark-installer-start.ps1,tools/diagnostics/benchmark-installer-start.ps1,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/benchmarks/README.md,tools/diagnostics/benchmarks/README.md,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/benchmarks/benchmark-batch.py,tools/diagnostics/benchmarks/benchmark-batch.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/benchmarks/benchmark-conversion.py,tools/diagnostics/benchmarks/benchmark-conversion.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/build-desktop.ps1,tools/build/build-desktop.ps1,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/build-installer.ps1,tools/packaging/build-installer.ps1,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/build-macos.sh,tools/build/build-macos.sh,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/build-msi.ps1,tools/packaging/build-msi.ps1,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/capture-css-baseline.cjs,tools/diagnostics/capture-css-baseline.cjs,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/check.ps1,tools/check.ps1,keep,-,Стабильные пользовательские команды остаются в корне tools; runner обновить для новых suites.
+tools/compare-css-captures.py,tools/diagnostics/compare-css-captures.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/fetch_ocr_models.py,tools/build/fetch_ocr_models.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/finalize-installer.ps1,tools/packaging/finalize-installer.ps1,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/installer_layout.py,tools/packaging/installer_layout.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/make_desktop_icon.py,tools/build/make_desktop_icon.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/msi_info.py,tools/diagnostics/msi_info.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/msi_layout.py,tools/packaging/msi_layout.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/package_desktop.py,tools/packaging/package_desktop.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/package_macos.py,tools/packaging/package_macos.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/prepare-webview2.ps1,tools/build/prepare-webview2.ps1,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/prepare_calibre.py,tools/build/prepare_calibre.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/prepare_macos.py,tools/build/prepare_macos.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/prepare_msi_toolchain.py,tools/packaging/prepare_msi_toolchain.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/project_metadata.py,tools/build/project_metadata.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/setup.cmd,tools/setup.cmd,keep,-,Стабильные пользовательские команды остаются в корне tools; runner обновить для новых suites.
+tools/setup.ps1,tools/setup.ps1,keep,-,Стабильные пользовательские команды остаются в корне tools; runner обновить для новых suites.
+tools/shell_integrations.py,tools/packaging/shell_integrations.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/smoke_comparison.py,tests/integration/frozen/smoke_comparison.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_compression.py,tests/integration/frozen/smoke_compression.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_desktop.py,tests/integration/frozen/smoke_desktop.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_desktop_saving.py,tests/integration/frozen/smoke_desktop_saving.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_extended.py,tests/integration/frozen/smoke_extended.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_input_rotation.py,tests/integration/frozen/smoke_input_rotation.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_installed_components.py,tests/integration/frozen/smoke_installed_components.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_local_files.py,tests/integration/frozen/smoke_local_files.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_pdf_editor.py,tests/integration/frozen/smoke_pdf_editor.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_photo_settings.py,tests/integration/frozen/smoke_photo_settings.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_presets.py,tests/integration/frozen/smoke_presets.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_reliability.py,tests/integration/frozen/smoke_reliability.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/smoke_tasks.py,tests/integration/frozen/smoke_tasks.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/start-desktop.ps1,tools/start-desktop.ps1,keep,-,Стабильные пользовательские команды остаются в корне tools; runner обновить для новых suites.
+tools/start.cmd,tools/start.cmd,keep,-,Стабильные пользовательские команды остаются в корне tools; runner обновить для новых suites.
+tools/sync_dependencies.py,tools/build/sync_dependencies.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-archive-ui.cjs,tests/browser/test-archive-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-compression-ui.cjs,tests/browser/test-compression-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-editor-text-ui.cjs,tests/browser/test-editor-text-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-file-grid-ui.cjs,tests/browser/test-file-grid-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-format-preview.cjs,tests/browser/test-format-preview.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-frontend-lifecycle-ui.cjs,tests/browser/test-frontend-lifecycle-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-image-editor-ui.cjs,tests/browser/test-image-editor-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-installer-sandbox.ps1,tests/installer/test-installer-sandbox.ps1,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-installer.ps1,tests/installer/test-installer.ps1,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-isolated-installer.ps1,tests/installer/test-isolated-installer.ps1,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-localized-state-ui.cjs,tests/browser/test-localized-state-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-msi-dialogs.ps1,tests/installer/test-msi-dialogs.ps1,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-msi-upgrade.ps1,tests/installer/test-msi-upgrade.ps1,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-msi.ps1,tests/installer/test-msi.ps1,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-pdf-editor-ui.cjs,tests/browser/test-pdf-editor-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-photo-ui.cjs,tests/browser/test-photo-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-preferences-ui.cjs,tests/browser/test-preferences-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-presets-ui.cjs,tests/browser/test-presets-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-scan-editor-ui.cjs,tests/browser/test-scan-editor-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-settings-ui.cjs,tests/browser/test-settings-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-shell-ui.cjs,tests/browser/test-shell-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-target-size-ui.cjs,tests/browser/test-target-size-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-ui.cjs,tests/browser/test-ui.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test-wide-layout.cjs,tests/browser/test-wide-layout.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/test.py,tools/test.py,keep,-,Стабильные пользовательские команды остаются в корне tools; runner обновить для новых suites.
+tools/test_macos.py,tests/integration/frozen/test_macos.py,move,7,"CLI/frozen scripts не pytest suites: явный runner, без случайного выполнения через discovery."
+tools/test_macos_installer.py,tests/installer/macos/test_macos_installer.py,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/ui-test-runtime.cjs,tests/browser/support/ui-test-runtime.cjs,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/ui_test_server.py,tests/browser/support/ui_test_server.py,move,7,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/vendor_swagger.py,tools/build/vendor_swagger.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/verify_msi_payload.py,tools/diagnostics/verify_msi_payload.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."
+tools/verify_shell_package.py,tools/diagnostics/verify_shell_package.py,move,8,"Обновить импорты, относительные пути, тесты и упаковку."

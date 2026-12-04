@@ -1,24 +1,13 @@
-"""Portable display filenames, independent of HTTP and native adapters."""
+"""Legacy filename adapter preserving request rejection errors."""
 
-import re
-from pathlib import Path
+from domain.errors import RuleError
+from domain.filenames import safe_name as domain_safe_name
 
-from app.errors import PreparationError
+from app.errors import preparation_from_rule
 
 
 def safe_name(value: str) -> str:
-    name = re.split(r"[/\\]", value)[-1]
-    name = re.sub(r'[\x00-\x1f<>:"|?*]', "_", name).strip(" .")
-    stem, suffix = Path(name).stem[:100], Path(name).suffix.lower()
-    if not stem or len(suffix) > 12:
-        raise PreparationError("Некорректное имя файла.", code="filename_invalid")
-    if stem.split(".")[0].upper() in {
-        "CON",
-        "PRN",
-        "AUX",
-        "NUL",
-        *[f"COM{i}" for i in range(1, 10)],
-        *[f"LPT{i}" for i in range(1, 10)],
-    }:
-        stem = "_" + stem
-    return stem + suffix
+    try:
+        return domain_safe_name(value)
+    except RuleError as error:
+        raise preparation_from_rule(error) from error

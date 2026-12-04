@@ -1,77 +1,25 @@
-"""References to user originals. Only native UI can grant access to these paths."""
+"""Legacy local-file access and application admission adapter."""
 
-import shutil
-from pathlib import Path
+import shutil as shutil
 
-import psutil
+from bootstrap import create_preparation
+from infrastructure.files import local_files as resources
+from infrastructure.files.local_files import GIB as GIB
+from infrastructure.files.local_files import MIB as MIB
+from infrastructure.files.local_files import file_limit as file_limit
+from infrastructure.files.local_files import fingerprint as fingerprint
+from infrastructure.files.local_files import psutil as psutil
+from infrastructure.files.local_files import validate_originals as validate_originals
+from services.errors import PreparationError as ServicePreparationError
+from services.local_inputs import LocalInputsService
 
-from app.errors import ConversionError
-from app.formats import AUDIO, VIDEO
-from app.job_preparation import validate_formats
-
-MIB = 1024 * 1024
-GIB = 1024 * MIB
-
-
-def file_limit(extension):
-    if extension in (*AUDIO, *VIDEO):
-        return 32 * GIB
-    available = psutil.virtual_memory().available
-    if extension in ("csv", "tsv", "json", "xlsx"):
-        return max(32 * MIB, min(256 * MIB, available // 20))
-    return max(64 * MIB, min(512 * MIB, available // 4))
-
-
-def fingerprint(path):
-    stat = path.stat()
-    if not path.is_file():
-        raise ConversionError("Выберите обычный файл, а не папку.", code="native_regular_file")
-    return {
-        "path": str(path.resolve()),
-        "size": stat.st_size,
-        "mtime": stat.st_mtime_ns,
-        "device": stat.st_dev,
-        "inode": stat.st_ino,
-    }
-
-
-def validate_originals(records):
-    for record in records:
-        try:
-            current = fingerprint(Path(record["path"]))
-        except OSError as exc:
-            raise ConversionError(
-                "Исходный файл перемещён, удалён или недоступен. Добавьте его заново.",
-                code="native_source_unavailable",
-            ) from exc
-        if any(current[key] != record[key] for key in current):
-            raise ConversionError(
-                "Исходный файл изменился после выбора. Добавьте его заново.", code="native_source_changed"
-            )
+from app.errors import preparation_from_service
 
 
 def check_admission(records, names, target, options, output_folder):
-    validate_originals(records)
-    validate_formats(names, target, options, check_engines=False)
-    total = 0
-    for record, name in zip(records, names, strict=True):
-        extension = Path(name).suffix[1:].lower()
-        limit = file_limit(extension)
-        if not record["size"] or record["size"] > limit:
-            raise ConversionError(
-                f"«{name}»: допустим непустой файл до {limit // MIB} МБ для этого типа.",
-                code="native_named_file_limit",
-                parameters={"name": name, "maximum": limit // MIB},
-            )
-        total += record["size"]
-    if total > 64 * GIB:
-        raise ConversionError(
-            "Общий размер задания превышает 64 ГБ. Разделите файлы на группы.", code="native_total_limit"
+    try:
+        return LocalInputsService(resources, create_preparation()).check_admission(
+            records, names, target, options, output_folder,
         )
-    # Originals are not copied. Allow space for temporary + final output and autosave.
-    required = total * (2 if options.video_mode == "copy" else 4) + 512 * MIB
-    if shutil.disk_usage(output_folder).free < required:
-        raise ConversionError(
-            "Недостаточно места для результатов. Освободите место на диске приложения.",
-            code="native_result_space",
-        )
+    except ServicePreparationError as error:
+        raise preparation_from_service(error) from error

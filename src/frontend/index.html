@@ -7,9 +7,9 @@
     <meta name="color-scheme" content="light dark">
     <title data-i18n="interface.formaFileTools">Forma — инструменты для файлов</title>
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
-    <link rel="stylesheet" href="/styles/app.css">
-    <script src="/js/theme.js"></script>
-    <script type="module" src="/js/app.js"></script>
+    <link rel="stylesheet" href="/shared/styles/app.css">
+    <script src="/theme.js"></script>
+    <script type="module" src="/app.js"></script>
   </head>
   <body class="converter-open">
     <header class="app-header">
@@ -361,6 +361,18 @@
       <div id="archive-preview-tree" data-i18n-aria-label="archives.treeLabel" role="group" aria-label="Файлы и папки архива"></div>
       <footer><span data-i18n="archives.help">Выберите файлы или целую папку. Распаковка начнётся после нажатия «Распаковать» в основном окне.</span><button id="archive-preview-apply" data-i18n="archives.apply" type="button" class="primary-button" disabled>Использовать выбор</button></footer>
     </dialog>
+    <dialog id="pdf-crop-dialog" aria-labelledby="pdf-crop-title" data-no-translate>
+      <header class="pdf-crop-heading"><div><h2 id="pdf-crop-title"></h2><p id="pdf-crop-name"></p></div><button id="pdf-crop-cancel" type="button" class="secondary-button" data-i18n="actions.cancel">Отмена</button></header>
+      <p id="pdf-crop-message" role="status"></p>
+      <div class="pdf-crop-preview"><div id="pdf-crop-stage" hidden><canvas id="pdf-crop-canvas" data-i18n-aria-label="pdf.cropImage" aria-label="Страница для обрезки" role="img"></canvas><div id="pdf-crop-selection" aria-hidden="true"></div></div></div>
+      <fieldset class="pdf-crop-fields"><legend data-i18n="pdf.cropMargins">Обрезать поля, %</legend>
+        <label><span data-i18n="pdf.cropLeft">Слева</span><input id="pdf-crop-left" type="number" min="0" max="99.9" step="0.01" inputmode="decimal"></label>
+        <label><span data-i18n="pdf.cropTop">Сверху</span><input id="pdf-crop-top" type="number" min="0" max="99.9" step="0.01" inputmode="decimal"></label>
+        <label><span data-i18n="pdf.cropRight">Справа</span><input id="pdf-crop-right" type="number" min="0" max="99.9" step="0.01" inputmode="decimal"></label>
+        <label><span data-i18n="pdf.cropBottom">Снизу</span><input id="pdf-crop-bottom" type="number" min="0" max="99.9" step="0.01" inputmode="decimal"></label>
+      </fieldset>
+      <footer class="pdf-crop-actions"><button id="pdf-crop-reset" type="button" class="secondary-button" data-i18n="pdf.cropReset">Вся страница</button><button id="pdf-crop-apply" type="button" class="primary-button" data-i18n="pdf.cropApply">Применить обрезку</button></footer>
+    </dialog>
     <dialog id="image-editor" aria-labelledby="image-editor-title" data-no-translate="">
       <header class="image-editor-header"><div><h2 id="image-editor-title" data-i18n="images.static.imageEditor">Редактор изображений</h2><p id="image-editor-name" data-no-translate></p></div><button id="image-editor-close" class="secondary-button" type="button" data-i18n="images.static.cancel">Отмена</button></header>
       <div id="image-editor-filmstrip" aria-label="Изображения для редактирования" data-i18n-aria-label="images.static.imagesToEdit"></div>
@@ -409,6 +421,20 @@
       <div class="preview-heading"><div><h2 id="preview-name"></h2><p id="preview-info"></p></div>
         <button id="close-preview" data-i18n-aria-label="preview.close" class="icon-button" aria-label="Закрыть предпросмотр">×</button>
       </div><div id="preview-pages"></div>
+    </dialog>
+    <dialog id="database-dialog" data-no-translate aria-labelledby="database-title">
+      <div class="preview-heading"><div><h2 id="database-title" data-i18n="database.title">Таблицы SQLite</h2><p id="database-name"></p></div>
+        <button type="button" id="database-close" class="icon-button" data-i18n-aria-label="database.close" aria-label="Закрыть таблицы SQLite">×</button>
+      </div>
+      <div class="database-body">
+        <p class="field-help" data-i18n="database.help">Выберите таблицы для экспорта. XLSX: отдельные листы; CSV, TSV и JSON: отдельные файлы. BLOB сохраняется текстом base64:…; индексы и связи не переносятся.</p>
+        <div class="database-actions"><button type="button" id="database-all" class="secondary-button" data-i18n="database.all">Выбрать все</button><button type="button" id="database-none" class="text-button" data-i18n="database.none">Снять выбор</button><span id="database-count" role="status"></span></div>
+        <div id="database-tables" role="group" data-i18n-aria-label="database.title" aria-label="Таблицы SQLite"></div>
+        <p id="database-status" role="status" class="field-help"></p>
+        <p id="database-error" class="job-error" role="alert" hidden></p><button type="button" id="database-retry" class="secondary-button" data-i18n="database.retry" hidden>Повторить</button>
+        <div id="database-preview" class="database-preview" tabindex="0" role="region" data-i18n-aria-label="database.preview" aria-label="Предпросмотр"></div>
+        <div class="database-actions"><button type="button" id="database-apply" class="primary-button" data-i18n="database.apply" disabled>Применить выбор</button><button type="button" id="database-cancel" class="text-button" data-i18n="actions.cancel">Отмена</button></div>
+      </div>
     </dialog>
     <div id="toast" class="toast" role="alert" hidden></div>
   </body>
